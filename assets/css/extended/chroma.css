@@ -8,10 +8,10 @@
 }
 
 /* comments */
-.md-content .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: #656e77; }
+.md-content .chroma :is(.c, .ch, .cm, .c1, .cs, .cpf) { color: #656e77; }
 
-/* keywords, decorators, attributes */
-.md-content .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nd, .na, .gh, .gu) { color: #015692; }
+/* keywords, decorators, attributes, template delimiters */
+.md-content .chroma :is(.cp, .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nd, .na, .gh, .gu) { color: #015692; }
 
 /* numbers, tags, built-ins, function and class names */
 .md-content .chroma :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .nt, .nb, .bp, .nc, .nf, .fm) { color: #b75501; }

@@ -1,10 +1,12 @@
 {{- /* Video from the page bundle. "autoplay" also mutes, as browsers block it otherwise. */ -}}
 {{- $src := .Get "src" -}}
-{{- $video := .Page.Resources.Get $src -}}
-{{- if not $video }}{{ errorf "video %q not found: %s" $src .Position }}{{ end -}}
 {{- $autoplay := eq (.Get "autoplay") "true" -}}
-<video class="html-video" src="{{ $video.RelPermalink }}" width="100%" preload="auto" playsinline
-  {{- if ne (.Get "controls") "false" }} controls{{ end }}
+{{- with .Page.Resources.Get $src -}}
+<video class="html-video" src="{{ .RelPermalink }}" width="100%" preload="auto" playsinline
+  {{- if ne ($.Get "controls") "false" }} controls{{ end }}
   {{- if $autoplay }} autoplay{{ end }}
-  {{- if or $autoplay (eq (.Get "muted") "true") }} muted{{ end }}
-  {{- if eq (.Get "loop") "true" }} loop{{ end }}></video>
+  {{- if or $autoplay (eq ($.Get "muted") "true") }} muted{{ end }}
+  {{- if eq ($.Get "loop") "true" }} loop{{ end }}></video>
+{{- else -}}
+  {{- errorf "video %q not found: %s" $src .Position -}}
+{{- end -}}

@@ -2,7 +2,7 @@
 name = "homepage"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
-requires-pixi = ">=0.67"
+requires-pixi = ">=0.68"
 
 [dependencies]
 hugo = "0.173.*"
