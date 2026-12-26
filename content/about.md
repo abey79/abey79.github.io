@@ -9,7 +9,7 @@ comments: false
 
 My name is **Antoine Beyeler**. I am a multidisciplinary engineer and entrepreneur with a PhD in flying robotics and interests in software, aviation, photography, generative art, plotters, and home automation. I live in Lausanne, Switzerland 🇨🇭.
 
-I work as a software engineer at [Rerun](https://rerun.com), where we build the data platform for physical AI. I joined to learn Rust :crab:, and did, just in time for coding agents to take over most of the typing.
+I work as a software engineer at [Rerun](https://rerun.com), where we build the data platform for physical AI.
 
 Earlier, with a few friends, I co-founded senseFly (now part of [EagleNXT](https://eaglenxt.com)), which soon became the leader of fixed-wing mapping drones for surveyors, farmers, humanitarians and many others. Until my departure in 2018, I led as CTO a team of up to 45 engineers and developed multiple generations of end-to-end mapping drone systems.
 
