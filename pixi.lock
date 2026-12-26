@@ -1,0 +1,39 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: osx-arm64
+  virtual-packages:
+  - __unix=0=0
+  - __osx=13.0
+  - __archspec=0=m1
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/hugo-0.173.1-hfc2019e_0.conda
+      osx-arm64:
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/hugo-0.173.1-h2ef8fd1_0.conda
+packages:
+- conda: https://conda.anaconda.org/conda-forge/linux-64/hugo-0.173.1-hfc2019e_0.conda
+  sha256: 54e8ca9187597c01fc3f699030f3ae521c5b443e8608e45a1be356fc6c35df66
+  md5: eefe36f212e402d55256c0083b6d8330
+  license: Apache-2.0
+  run_exports: {}
+  size: 30687762
+  timestamp: 1798144191587
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/hugo-0.173.1-h2ef8fd1_0.conda
+  sha256: ac4582725a014bfe1ab1b19ce8f5193ef07606df533490e4878b40a38de10e99
+  md5: b3ab9355feec36708ecf45ed9f64411f
+  depends:
+  - __osx >=13.0
+  license: Apache-2.0
+  run_exports: {}
+  size: 27959300
+  timestamp: 1798144194857

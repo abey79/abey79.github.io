@@ -24,14 +24,13 @@ jobs:
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
           persist-credentials: false
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - name: Setup pixi
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          hugo-version: '0.91.2'
-          extended: true
+          locked: true
 
       - name: Build
-        run: hugo --minify
+        run: pixi run build
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
@@ -47,7 +46,7 @@ jobs:
         env:
           HUGO_PARAMS_ENV: preview
           HUGO_PARAMS_COMMENTS: false  # Would post to the live comment threads
-        run: hugo --minify --environment preview --baseURL / --buildFuture --destination preview
+        run: pixi run build --environment preview --baseURL / --buildFuture --destination preview
 
       - name: Create the Cloudflare Pages project if needed
         if: ${{ env.PREVIEW == 'true' }}

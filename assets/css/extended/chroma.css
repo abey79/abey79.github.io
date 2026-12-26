@@ -1,0 +1,33 @@
+/* Code highlighting: StackOverflow Light palette, on Hugo's (Chroma) token classes.
+   Overrides the theme's dark palette, so start by resetting every token. */
+.md-content .chroma,
+.md-content .chroma span {
+    color: inherit;
+    background-color: transparent;
+    font-weight: inherit;
+}
+
+/* comments */
+.md-content .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: #656e77; }
+
+/* keywords, decorators, attributes */
+.md-content .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nd, .na, .gh, .gu) { color: #015692; }
+
+/* numbers, tags, built-ins, function and class names */
+.md-content .chroma :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .nt, .nb, .bp, .nc, .nf, .fm) { color: #b75501; }
+
+/* strings, variables */
+.md-content .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .nv, .vc, .vg, .vi, .vm) { color: #54790d; }
+
+/* prompts and output */
+.md-content .chroma :is(.gp, .go) { color: #535a60; }
+
+/* diffs */
+.md-content .chroma .gd { color: #c02d2e; }
+.md-content .chroma .gi { color: #2f6f44; }
+
+.md-content .chroma .ge { font-style: italic; }
+.md-content .chroma .gs { font-weight: 700; }
+
+/* highlighted lines */
+.md-content .chroma .hl { background-color: rgba(0, 0, 0, 0.07); }
