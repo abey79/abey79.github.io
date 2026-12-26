@@ -5,18 +5,19 @@
     <link>https://bylr.info/tags/vpype/</link>
     <description>Recent content in vpype on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Fri, 17 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/vpype/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <lastBuildDate>Fri, 17 Mar 2023 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bylr.info/tags/vpype/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>On vpype layers, their names, and the AxiDraw</title>
       <link>https://bylr.info/articles/2023/03/17/layer-names/</link>
       <pubDate>Fri, 17 Mar 2023 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2023/03/17/layer-names/</guid>
       <description>This article explores the topic of layers, their name, and how they can be used to control the AxiDraw plotting process.</description>
       <content:encoded><![CDATA[<p>The <a href="https://axidraw.com">AxiDraw</a> software, including the Inkscape plug-in, the AxiDraw CLI, and the Python module, offers a pretty neat way to control the plotting process with special escape codes in layer names. <em>vpype</em> doesn&rsquo;t have an explicit support for this feature <a href="https://github.com/abey79/vpype/issues/604">yet</a>, but it can give arbitrary names to layers using the <a href="https://vpype.readthedocs.io/en/latest/reference.html#name"><code>name</code></a> command&mdash;including ones that the AxiDraw understands.</p>
@@ -24,24 +25,23 @@
 <h2 id="svg-has-layers">SVG has layers?</h2>
 <p>Actually, no.</p>
 <p>Instead, SVG has groups, which can be nested or omitted altogether, which is not exactly the same thing. For this reason, the Inkscape project has introduced an <a href="https://inkscape.org/namespaces/inkscape/">XML namespace</a> named <a href="https://inkscape.org/namespaces/inkscape/"><code>inkscape</code></a> to support its layer feature. Amongst other thing, it defines the <code>inkscape:groupmode=&quot;layer&quot;</code> group attribute, to mark a top-level group as layer, and the <code>inskscape:label</code> attribute, to assign a label&mdash;or name&mdash;to the layer:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-svg" data-lang="svg"><span style="color:#999;font-weight:bold;font-style:italic">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34; ?&gt;</span>
-<span style="color:#000080">&lt;svg</span> <span style="color:#008080">xmlns=</span><span style="color:#d14">&#34;http://www.w3.org/2000/svg&#34;</span>
-     <span style="color:#008080">xmlns:inkscape=</span><span style="color:#d14">&#34;http://www.inkscape.org/namespaces/inkscape&#34;</span>
-     <span style="color:#008080">height=</span><span style="color:#d14">&#34;10.0cm&#34;</span> <span style="color:#008080">width=</span><span style="color:#d14">&#34;10.0cm&#34;</span><span style="color:#000080">&gt;</span>
-  <span style="color:#000080">&lt;g</span> <span style="color:#008080">inkscape:groupmode=</span><span style="color:#d14">&#34;layer&#34;</span> <span style="color:#008080">inkscape:label=</span><span style="color:#d14">&#34;my layer label&#34;</span> <span style="color:#000080">&gt;</span>
-      <span style="color:#998;font-style:italic">&lt;!-- first layer&#39;s content --&gt;</span>
-  <span style="color:#000080">&lt;/g&gt;</span>
-  <span style="color:#000080">&lt;g</span> <span style="color:#008080">inkscape:groupmode=</span><span style="color:#d14">&#34;layer&#34;</span> <span style="color:#008080">inkscape:label=</span><span style="color:#d14">&#34;my other layer&#34;</span> <span style="color:#000080">&gt;</span>
-      <span style="color:#998;font-style:italic">&lt;!-- second layer&#39;s content --&gt;</span>
-  <span style="color:#000080">&lt;/g&gt;</span>
-<span style="color:#000080">&lt;/svg&gt;</span>
-</code></pre></div><p>The Inkscape extension has become the <em>de facto</em> standard for SVG layer definition and naming, and is used by both <em>vpype</em> and the AxiDraw software.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="cp">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34; ?&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span>
+</span></span><span class="line"><span class="cl">     <span class="na">xmlns:inkscape=</span><span class="s">&#34;http://www.inkscape.org/namespaces/inkscape&#34;</span>
+</span></span><span class="line"><span class="cl">     <span class="na">height=</span><span class="s">&#34;10.0cm&#34;</span> <span class="na">width=</span><span class="s">&#34;10.0cm&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;g</span> <span class="na">inkscape:groupmode=</span><span class="s">&#34;layer&#34;</span> <span class="na">inkscape:label=</span><span class="s">&#34;my layer label&#34;</span> <span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">      <span class="c">&lt;!-- first layer&#39;s content --&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/g&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;g</span> <span class="na">inkscape:groupmode=</span><span class="s">&#34;layer&#34;</span> <span class="na">inkscape:label=</span><span class="s">&#34;my other layer&#34;</span> <span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">      <span class="c">&lt;!-- second layer&#39;s content --&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/g&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span>
+</span></span></code></pre></div><p>The Inkscape extension has become the <em>de facto</em> standard for SVG layer definition and naming, and is used by both <em>vpype</em> and the AxiDraw software.</p>
 <h2 id="vpype-has-layers"><em>vpype</em> has layers?</h2>
 <p><a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#lines-and-layers">Yes</a>.</p>
 <p>Layers are first-class citizens in <em>vpype</em>, and, like any good citizen, they are primarily identified by a non-zero, positive integer identification number, in this case called &ldquo;layer ID&rdquo;. When loading an SVG, <em>vpype</em> try to construct its layer based on their Inkscape label, if any, their SVG group <code>id</code> (<code>&lt;g id=&quot;...&quot;&gt;</code>) if any, or sequentially otherwise. For example, when <code>read</code>ing an Inkscape file with two layers named &ldquo;layer 4&rdquo; and &ldquo;some layer 6&rdquo;, <em>vpype</em> will assign layer IDs 4 and 6 to these layers<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. If the label and group ID lack numerical digits, then <em>vpype</em> will revert to using sequential IDs.</p>
 <p>One of the easiest ways to visualise layers and their IDs is to use the <a href="https://vpype.readthedocs.io/en/latest/reference.html#show"><code>show</code></a> and the viewer&rsquo;s layer menu:</p>
-<p><img loading="lazy" src="layer_menu.jpg" alt="vpype displaying a SVG and its layers"  />
-</p>
+<p><img alt="vpype displaying a SVG and its layers" decoding="async" height="1110" loading="lazy" src="/articles/2023/03/17/layer-names/layer_menu.jpg" width="1536"></p>
 <p>Both the layer ID and the label, if any, is shown.</p>
 <p>Many <em>vpype</em> commands operate on a layer-by-layer basis. They are known as <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#layer-processors">layer processors</a>. By default, they operate on <em>all</em> layers&mdash;for example <code>translate 0 2cm</code> translates the whole document by 2 cm vertically. For more control, the exact layer(s) on which the command should operate can be specified using the <code>--layer LID</code> option (or <code>-l LID</code> for short). For example, <code>translate -l 3 0 2cm</code> will translate <em>only</em> layer 3. Likewise, <code>translate -l 3,4 0 2cm</code> will translate both layer 3 and 4.</p>
 <h2 id="axidraw-escape-codes">AxiDraw escape codes</h2>
@@ -56,20 +56,20 @@
 </ul>
 <h2 id="naming-layers">Naming layers</h2>
 <p>Equipped with this understanding of how layers work, let&rsquo;s use the <a href="https://vpype.readthedocs.io/en/latest/reference.html#name"><code>name</code></a> command to control the AxiDraw. For example, the drawing speed for layer 3 can be specified this way:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype  <span style="color:#0086b3">read</span> multilayer.svg  name -l <span style="color:#099">3</span> <span style="color:#d14">&#34;+S30 my layer label&#34;</span>  write output.svg 
-</code></pre></div><p><em>vpype</em> 1.13 <a href="/articles/2023/03/13/annotated-release-notes-vpype-1.13/">introduced</a> a new <code>lid</code> built-in expression variable which comes in handy in this context. It can be used to match the AxiDraw layer number with <em>vpype</em>&rsquo;s layer ID:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype  <span style="color:#0086b3">read</span> multilayer.svg  name -l <span style="color:#099">3</span> <span style="color:#d14">&#34;%lid%+S30 my layer label&#34;</span>  write output.svg 
-</code></pre></div><p>In this case, layer 3 is renamed &ldquo;3+S30 my layer label&rdquo;. The nice thing is that this also works when renaming multiple layers at once. For example:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype  <span style="color:#0086b3">read</span> multilayer.svg  name -l 3,4 <span style="color:#d14">&#34;%lid%+S30&#34;</span>  write output.svg 
-</code></pre></div><p>Here, layer 3 and 4 are renamed &ldquo;3+S30&rdquo; and &ldquo;4+S30&rdquo;, respectively.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype  <span class="nb">read</span> multilayer.svg  name -l <span class="m">3</span> <span class="s2">&#34;+S30 my layer label&#34;</span>  write output.svg 
+</span></span></code></pre></div><p><em>vpype</em> 1.13 <a href="/articles/2023/03/13/annotated-release-notes-vpype-1.13/">introduced</a> a new <code>lid</code> built-in expression variable which comes in handy in this context. It can be used to match the AxiDraw layer number with <em>vpype</em>&rsquo;s layer ID:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype  <span class="nb">read</span> multilayer.svg  name -l <span class="m">3</span> <span class="s2">&#34;%lid%+S30 my layer label&#34;</span>  write output.svg 
+</span></span></code></pre></div><p>In this case, layer 3 is renamed &ldquo;3+S30 my layer label&rdquo;. The nice thing is that this also works when renaming multiple layers at once. For example:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype  <span class="nb">read</span> multilayer.svg  name -l 3,4 <span class="s2">&#34;%lid%+S30&#34;</span>  write output.svg 
+</span></span></code></pre></div><p>Here, layer 3 and 4 are renamed &ldquo;3+S30&rdquo; and &ldquo;4+S30&rdquo;, respectively.</p>
 <h2 id="empty-layers">Empty layers</h2>
 <p>To achieve certain behaviours with the AxiDraw, one may need to insert any empty layer with a specific name. For example, a final empty layer named &ldquo;+D1000&rdquo; makes the AxiDraw pause for one second in pen-up position at the final drawing location, before moving the head back to the home position.</p>
 <p>Interestingly, there is currently no explicit support in  <em>vpype</em> to create empty layers. The layer manipulation commands (like <a href="https://vpype.readthedocs.io/en/latest/reference.html#lmove"><code>lmove</code></a>, <a href="https://vpype.readthedocs.io/en/latest/reference.html#lcopy"><code>lcopy</code></a>, etc.) specifically remove layers they leave empty.</p>
 <p>While preparing this article, I realised that one command could be used to create an empty layer: <a href="https://vpype.readthedocs.io/en/latest/reference.html#random"><code>random</code></a>. Its purpose is to generate some random lines for debugging purposes, but the number of lines it generate can luckily be controlled. So here is how to create an empty layer with ID 5:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype  <span style="color:#000;font-weight:bold">[</span>...<span style="color:#000;font-weight:bold">]</span>  random -l <span style="color:#099">5</span> -n <span style="color:#099">0</span>  <span style="color:#000;font-weight:bold">[</span>...<span style="color:#000;font-weight:bold">]</span>
-</code></pre></div><p>The <code>-n 0</code> option tells <code>random</code> to generate 0 random lines, but it still creates the layer. This can be verified using the <a href="https://vpype.readthedocs.io/en/latest/reference.html#stat"><code>stat</code></a> command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype  random -l <span style="color:#099">5</span> -n <span style="color:#099">0</span>  stat
-</code></pre></div><p>This prints the following output:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype  <span class="o">[</span>...<span class="o">]</span>  random -l <span class="m">5</span> -n <span class="m">0</span>  <span class="o">[</span>...<span class="o">]</span>
+</span></span></code></pre></div><p>The <code>-n 0</code> option tells <code>random</code> to generate 0 random lines, but it still creates the layer. This can be verified using the <a href="https://vpype.readthedocs.io/en/latest/reference.html#stat"><code>stat</code></a> command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype  random -l <span class="m">5</span> -n <span class="m">0</span>  stat
+</span></span></code></pre></div><p>This prints the following output:</p>
 <pre tabindex="0"><code>========= Stats =========
 Current page size: None
 Layer 5
@@ -132,26 +132,24 @@ And here is the final result, ready to be plotted with the AxiDraw:
 ![adfas](example.jpg)
 
 -->
-<section class="footnotes" role="doc-endnotes">
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>Note that <a href="/articles/2023/03/13/annotated-release-notes-vpype-1.13/"><em>vpype</em> 1.13</a> introduced a minor change on how exactly this is done.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>
+</div>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>Annotated Release Notes: vpype 1.13</title>
       <link>https://bylr.info/articles/2023/03/13/annotated-release-notes-vpype-1.13/</link>
       <pubDate>Mon, 13 Mar 2023 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2023/03/13/annotated-release-notes-vpype-1.13/</guid>
-      <description>&lt;p&gt;&lt;em&gt;vpype&lt;/em&gt; 1.13 is out! 🎉&lt;/p&gt;
+      <description>&lt;p&gt;&lt;em&gt;vpype&lt;/em&gt; 1.13 is out! &amp;#x1f389;&lt;/p&gt;
 &lt;p&gt;The main improvement is Python 3.11 support, but it does come with a few other bells and whistles, so let&amp;rsquo;s dive in.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><em>vpype</em> 1.13 is out! 🎉</p>
+      <content:encoded><![CDATA[<p><em>vpype</em> 1.13 is out! &#x1f389;</p>
 <p>The main improvement is Python 3.11 support, but it does come with a few other bells and whistles, so let&rsquo;s dive in.</p>
 <h3 id="python-311-support">Python 3.11 support</h3>
 
@@ -162,17 +160,13 @@ And here is the final result, ready to be plotted with the AxiDraw:
 <p>Known issue:</p>
 <ul>
 <li>As of PySide 6.4.2, a refresh issue arises on macOS when the viewer window is resized by a window manager (#603)</li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>Python 3.11 was first released on October 22nd, 2022, and the current version is 3.11.2 as of this writing. So it was way overdue for <em>vpype</em> to support it.</p>
-<p>As usual, adding support for a newer Python means dropping an older one&mdash;bye bye Python 3.8! 👋 That said, if you <em>must</em> use Python 3.8, <em>vpype</em> 1.12.1 remains available and has been a rather stable release.</p>
+<p>As usual, adding support for a newer Python means dropping an older one&mdash;bye bye Python 3.8! &#x1f44b; That said, if you <em>must</em> use Python 3.8, <em>vpype</em> 1.12.1 remains available and has been a rather stable release.</p>
 <p>In the process of adapting <em>vpype</em> for 3.11, I had to update PySide6 to the last release (6.4.2 as of this writing). Unfortunately, it introduces a <a href="https://bugreports.qt.io/browse/QTBUG-107666">refresh glitch</a> on macOS when using a window manager:</p>
-<video preload="auto" width="100%"  autoplay loop playsinline class="html-video">
-    <source src="/articles/2023/03/13/annotated-release-notes-vpype-1.13/pyside6_glitch.mp4" type="video/mp4">
-  <span>Your browser doesn't support embedded videos, but don't worry, you can <a href="/articles/2023/03/13/annotated-release-notes-vpype-1.13/pyside6_glitch.mp4">download it</a> and watch it with your favorite video player!</span>
-</video>
+<video class="html-video" src="/articles/2023/03/13/annotated-release-notes-vpype-1.13/pyside6_glitch.mp4" width="100%" preload="auto" playsinline autoplay muted loop></video>
 <br/>
 <p>I waited for a fix, but this is taking too long, so I opted to make a release with this known issue.</p>
 <h3 id="lid-built-in-expression-variable"><code>lid</code> built-in expression variable</h3>
@@ -187,8 +181,8 @@ And here is the final result, ready to be plotted with the AxiDraw:
 <p>Many <em>vpype</em> commands operate on a layer-by-layer basis. They are known as <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#layer-processors">layer processors</a>. One example is the <a href="https://vpype.readthedocs.io/en/latest/reference.html#translate"><code>translate</code></a> command. By default, it appears to run on all layers at once, but what actually happens is that it is run once for each layer. You can control on which layer(s) it should actually run with the <code>--layer</code> option.</p>
 <p>Any <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#expression-substitution">expression</a> passed to such a command is <em>also</em> evaluated once per layer. This enables per-layer customisation of the command behaviour. This feature introduces the <code>lid</code> built-in variable, which is set to the ID of the layer that&rsquo;s being currently processed.</p>
 <p>Here is an example for illustration:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ vpype  <span style="color:#0086b3">read</span> file_with_many_layers.svg  name <span style="color:#d14">&#34;Layer %lid%&#34;</span>  write output.svg
-</code></pre></div><p>Here, the <a href="https://vpype.readthedocs.io/en/latest/reference.html#name"><code>name</code></a> command renames all layers (<code>--layer</code> is not used). But since <code>lid</code> is set by <em>vpype</em> to the current layer ID, the output SVG has its layers labelled &ldquo;Layer 1&rdquo;, &ldquo;Layer 2&rdquo;, etc. (the exact numbers depend on the input SVG&rsquo;s actual layer structure).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vpype  <span class="nb">read</span> file_with_many_layers.svg  name <span class="s2">&#34;Layer %lid%&#34;</span>  write output.svg
+</span></span></code></pre></div><p>Here, the <a href="https://vpype.readthedocs.io/en/latest/reference.html#name"><code>name</code></a> command renames all layers (<code>--layer</code> is not used). But since <code>lid</code> is set by <em>vpype</em> to the current layer ID, the output SVG has its layers labelled &ldquo;Layer 1&rdquo;, &ldquo;Layer 2&rdquo;, etc. (the exact numbers depend on the input SVG&rsquo;s actual layer structure).</p>
 <h3 id="layer-id-determination">Layer ID determination</h3>
 
 <blockquote class="extract">
@@ -210,15 +204,13 @@ And here is the final result, ready to be plotted with the AxiDraw:
 </blockquote>
 
 <p><a href="https://www.qt.io">Qt</a>, the GUI library behind PySide6, has an <a href="https://doc.qt.io/qt-6/qpa.html">abstraction layer</a> dedicated to the platform its running on. This is basically what enables Qt projects to seamlessly run on macOS, Linux, or Windows. There appears to be some technicalities involved with this when using OpenGL (as <em>vpype</em> does), which led the viewer to crash on Wayland-based Linux install. The workaround consisted of &ldquo;forcing&rdquo; Qt to use the <code>xcb</code> instead of <code>wayland</code> platform by setting an environment variable:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell"><span style="color:#0086b3">export</span> <span style="color:#008080">QT_QPA_PLATFORM</span><span style="color:#000;font-weight:bold">=</span>xcb
-</code></pre></div><p>With <em>vpype</em> 1.13, this is no longer needed as it automatically sets this environment variable when a Wayland-based Linux is detected.</p>]]></content:encoded>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">QT_QPA_PLATFORM</span><span class="o">=</span>xcb
+</span></span></code></pre></div><p>With <em>vpype</em> 1.13, this is no longer needed as it automatically sets this environment variable when a Wayland-based Linux is detected.</p>]]></content:encoded>
     </item>
-    
     <item>
       <title>Batch processing SVGs with DoIt and vpype</title>
       <link>https://bylr.info/articles/2022/11/10/batch-processing-doit-vpype/</link>
       <pubDate>Thu, 10 Nov 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/11/10/batch-processing-doit-vpype/</guid>
       <description>&lt;p&gt;&lt;a href=&#34;https://pydoit.org&#34;&gt;&lt;em&gt;doit&lt;/em&gt;&lt;/a&gt; (a.k.a. PyDoIt) is a fantastic Python-based tool to automate repetitive workflows. It works particularly well alongside &lt;a href=&#34;https://vpype.readthedocs.io&#34;&gt;&lt;em&gt;vpype&lt;/em&gt;&lt;/a&gt; to address mundane plotting-related tasks. This article explains in details how to automate an SVG optimisation and conversion workflow.&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><a href="https://pydoit.org"><em>doit</em></a> (a.k.a. PyDoIt) is a fantastic Python-based tool to automate repetitive workflows. It works particularly well alongside <a href="https://vpype.readthedocs.io"><em>vpype</em></a> to address mundane plotting-related tasks. This article explains in details how to automate an SVG optimisation and conversion workflow.</p>
@@ -236,17 +228,17 @@ And here is the final result, ready to be plotted with the AxiDraw:
 <p>You can do exactly that with <em>doit</em>&mdash;let&rsquo;s see how.</p>
 <h2 id="installing-doit">Installing <em>doit</em></h2>
 <p>Although <a href="https://pydoit.org/install.html">its documentation</a> sadly doesn&rsquo;t mention it, <a href="https://pypa.github.io/pipx/">pipx</a> is the best way to install <em>doit</em> (as for <a href="https://vpype.readthedocs.io/en/latest/install.html"><em>vpype</em></a>):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ pipx install doit
-</code></pre></div><p>You can check that the installation was successful by running this command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit --version
-0.36.0
-lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-packages/doit
-</code></pre></div><h2 id="basics">Basics</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ pipx install doit
+</span></span></code></pre></div><p>You can check that the installation was successful by running this command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit --version
+</span></span><span class="line"><span class="cl">0.36.0
+</span></span><span class="line"><span class="cl">lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-packages/doit
+</span></span></code></pre></div><h2 id="basics">Basics</h2>
 <p>As a starting point, let&rsquo;s assume you have a bunch of SVGs which need optimising before plotting, stored in a <code>originals</code> subdirectory. Save the optimisation commands in a <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#command-files">VPY file</a> named <code>optimize.vpy</code>, with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-perl" data-lang="perl">linemerge reloop linesort linesimplify
-</code></pre></div><p>Then, create a subdirectory named <code>processed</code>, which will contain the optimised SVGs:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ mkdir processed 
-</code></pre></div><p>Here is how your file hierarchy should look like:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-perl" data-lang="perl"><span class="line"><span class="cl"><span class="n">linemerge</span> <span class="n">reloop</span> <span class="n">linesort</span> <span class="n">linesimplify</span>
+</span></span></code></pre></div><p>Then, create a subdirectory named <code>processed</code>, which will contain the optimised SVGs:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ mkdir processed 
+</span></span></code></pre></div><p>Here is how your file hierarchy should look like:</p>
 <pre tabindex="0"><code>.
 ├── optimize.vpy
 ├── originals/
@@ -257,23 +249,23 @@ lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-package
 </code></pre><p>Our goal is to have <em>doit</em> automate the optimisation of the source SVGs in <code>originals</code>, and store the result in <code>processed</code>.</p>
 <p><em>doit</em> operates by loading a description of the task(s) it must execute, typically in a file named <code>dodo.py</code><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. As the name suggests, the content of this file is Python code.</p>
 <p>Create a <code>dodo.py</code> file with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>                                                            <span style="color:#998;font-style:italic"># (1)</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent                                       <span style="color:#998;font-style:italic"># (2)</span>
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))                         <span style="color:#998;font-style:italic"># (3)</span>
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>                                                <span style="color:#998;font-style:italic"># (4)</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():                                                      <span style="color:#998;font-style:italic"># (5)</span>
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>                                                   <span style="color:#998;font-style:italic"># (6)</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:                                                <span style="color:#998;font-style:italic"># (7)</span>
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)  <span style="color:#998;font-style:italic"># (8)</span>
-        <span style="color:#000;font-weight:bold">yield</span> {                                                           <span style="color:#998;font-style:italic"># (9)</span>
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,                                          <span style="color:#998;font-style:italic"># (10)</span>
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>   <span style="color:#998;font-style:italic"># (11)</span>
-            ],
-        }
-</code></pre></div><p>Let&rsquo;s examine this code line-by-line.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>                                                            <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>                                       <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>                         <span class="c1"># (3)</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>                                                <span class="c1"># (4)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>                                                      <span class="c1"># (5)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>                                                   <span class="c1"># (6)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>                                                <span class="c1"># (7)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>  <span class="c1"># (8)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>                                                           <span class="c1"># (9)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>                                          <span class="c1"># (10)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>   <span class="c1"># (11)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Let&rsquo;s examine this code line-by-line.</p>
 <ol>
 <li>The <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib</code></a> built-in module is great at file wrangling. Check <a href="https://realpython.com/python-pathlib/">this Real Python article</a> for a gentle yet thorough introduction.</li>
 <li>Here we use it to find our project directory, which is the parent of the present file, whose path is stored in the <code>__file__</code> variable by the Python interpreter.</li>
@@ -291,11 +283,11 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
 <p>The function <code>task_optimize()</code> produces a task <em>description</em>&mdash;it does not actually <em>run</em> the task. When we run <em>doit</em> (using the <code>doit</code> command), it loads the <code>dodo.py</code> file, notices that it contains a task function, and calls it to learn about that task. It&rsquo;s only <em>then</em> that it can decide which action(s) to actually execute, based on the task description. In this case, the actions are the <em>vpype</em> pipelines stored in the <code>&quot;actions&quot;</code> entries.</p>
 <p>Although this <code>dodo.py</code> file is not overly complicated, it can still feel like quite some work compared to, you know, just calling <em>vpype</em> manually. I certainly felt so when first using <em>doit</em>. So let&rsquo;s see what we gained by going through this effort.</p>
 <p>First and foremost, we now have a potent batch processing system. We can optimise all of our source SVGs by telling <em>doit</em> to execute the <code>optimize</code> task:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit optimize
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>Here is the result after running this command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit optimize
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>Here is the result after running this command:</p>
 <pre tabindex="0"><code>.
 ├── dodo.py
 ├── optimize.vpy
@@ -307,105 +299,105 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
     ├── dots_optimized.svg
     ├── halftone_optimized.svg
     └── hline_optimized.svg
-</code></pre><p><em>doit</em> indeed created properly-named, optimised versions of the source SVGs in the <code>processed</code> directory! 🎉</p>
+</code></pre><p><em>doit</em> indeed created properly-named, optimised versions of the source SVGs in the <code>processed</code> directory! &#x1f389;</p>
 <p>Since we only have just one task defined, we don&rsquo;t even need to specify its name:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>You can also specify a specific sub-task to execute:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit optimize:halftone
-.  optimize:halftone
-</code></pre></div><p>Pretty neat already&mdash;but there is a lot more to gain with a little more effort!</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>You can also specify a specific sub-task to execute:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span></code></pre></div><p>Pretty neat already&mdash;but there is a lot more to gain with a little more effort!</p>
 <h2 id="handling-targets-and-dependencies">Handling targets and dependencies</h2>
 <p>Playing with the commands above, you may notice that each call of the <code>optimize</code> task triggers the processing of the corresponding SVGs&mdash;even if said SVGs were already processed before. The reason for this is that <em>doit</em> doesn&rsquo;t yet know what the task inputs and outputs are, so it cannot check whether that output exists or is outdated. So, to be on the safe side, it <em>always</em> executes <em>all specified tasks</em> every time.</p>
-<p>By letting <em>doit</em> know about tasks' inputs and outputs, <em>doit</em> can be much smarter about what it actually needs to do.</p>
+<p>By letting <em>doit</em> know about tasks&rsquo; inputs and outputs, <em>doit</em> can be much smarter about what it actually needs to do.</p>
 <p>In <em>doit</em> parlance, the file(s) a task uses as input are called <em>dependencies</em> (<code>&quot;file_dep&quot;</code> entry). Likewise, the file(s) created as output are called <em>targets</em> (<code>&quot;targets&quot;</code> entry). By specifying what these are in the <code>dodo.py</code> file, <em>doit</em> can decide whether the target of a given task needs to be generated or not, saving a lot of time when repeating the workflow.</p>
 <p>Update the <code>dodo.py</code> file as follows:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],         <span style="color:#998;font-style:italic"># (1)</span>
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],      <span style="color:#998;font-style:italic"># (2)</span>
-        }
-</code></pre></div><ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>         <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>      <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><ol>
 <li>The <code>&quot;targets&quot;</code> entry is a list of all the files generated by the sub-task. In our case, there is only one, whose path is stored in the <code>optimized</code> variable.</li>
 <li>The <code>&quot;file_dep&quot;</code> entry is a list of all the files the sub-task depends on. In our case, both the source SVG and the VPY file are involved to create an optimised SVG, so we list them both.</li>
 </ol>
 <p>It would be easy to forget the VPY file in the <code>&quot;file_dep&quot;</code> entry. That would be a mistake. All the optimised SVGs should be regenerated when the VPY file is modified. For <em>doit</em> to realise this, we must list the VPY file as a dependency.</p>
 <p>With the modification above, <em>doit</em> now knows when to run optimisation sub-tasks and when they can be skipped.</p>
 <p>Let&rsquo;s experiment with a clean slate by deleting all the processed files:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ rm processed/*.svg
-</code></pre></div><p><em>doit</em> must now execute all sub-tasks:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>Notice the dot (<code>.</code>) prefixing each line and how the execution is relatively slow.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ rm processed/*.svg
+</span></span></code></pre></div><p><em>doit</em> must now execute all sub-tasks:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>Notice the dot (<code>.</code>) prefixing each line and how the execution is relatively slow.</p>
 <p>Now, this is what happens if we run <em>doit</em> again:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
--- optimize:dots
--- optimize:halftone
--- optimize:hline
-</code></pre></div><p>Execution time is now much faster and each line is now prefixed with <code>--</code>, indicating that <em>doit</em> skipped the corresponding sub-task.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span></code></pre></div><p>Execution time is now much faster and each line is now prefixed with <code>--</code>, indicating that <em>doit</em> skipped the corresponding sub-task.</p>
 <p>Let&rsquo;s see what happens if one of the source file is modified.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34; &#34;</span> &gt;&gt; originals/halftone.svg
-$ doit
--- optimize:dots
-.  optimize:halftone
--- optimize:hline
-</code></pre></div><p>We first append a single space to the <code>halftone.svg</code> (which is harmless on a valid SVG) to simulate a change<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. As expected, <em>doit</em> rebuilds the of <code>halftone.svg</code> without running the other tasks! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34; &#34;</span> &gt;&gt; originals/halftone.svg
+</span></span><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span></code></pre></div><p>We first append a single space to the <code>halftone.svg</code> (which is harmless on a valid SVG) to simulate a change<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. As expected, <em>doit</em> rebuilds the of <code>halftone.svg</code> without running the other tasks! &#x1f389;</p>
 <p>We now have a setup able to automatically process large batches of files and be smart about if/when any sub-task must be repeated. You have a thousand SVGs to process? It&rsquo;s coffee time while the CPUs churn through them<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>. You add just one to the list? Instant results, thanks to <em>doit</em>!</p>
 <h2 id="cleaning-up">Cleaning up</h2>
 <p>The files created by the <code>optimize</code> task can be considered &ldquo;temporary&rdquo;. When missing, they are automatically recreated by <em>doit</em>, and are overwritten by a new version when the input file (or the VPY file) change. In that sense, they matter much less than the source SVGs and the <code>dodo.py</code> file, which collectively form the &ldquo;recipe&rdquo; to build the optimised SVGs<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>.</p>
 <p>The ability to delete these files may occasionally be useful. For example, to force a complete rebuild of the optimised files, to make an archive with only the true source files, or simply to free some disk space.</p>
 <p><em>doit</em> provides this feature with a single modification to the <code>dodo.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,                  <span style="color:#998;font-style:italic"># (1)</span>
-        }
-</code></pre></div><ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>                  <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><ol>
 <li>Tell <em>doit</em> that target files should be deleted when running <code>doit clean</code>.</li>
 </ol>
 <p>Let&rsquo;s see this in action:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit clean
-optimize:hline - removing file <span style="color:#d14">&#39;.../processed/hline_optimized.svg&#39;</span>
-optimize:halftone - removing file <span style="color:#d14">&#39;.../processed/halftone_optimized.svg&#39;</span>
-optimize:dots - removing file <span style="color:#d14">&#39;.../processed/dots_optimized.svg&#39;</span>
-</code></pre></div><p>Works as expected! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit clean
+</span></span><span class="line"><span class="cl">optimize:hline - removing file <span class="s1">&#39;.../processed/hline_optimized.svg&#39;</span>
+</span></span><span class="line"><span class="cl">optimize:halftone - removing file <span class="s1">&#39;.../processed/halftone_optimized.svg&#39;</span>
+</span></span><span class="line"><span class="cl">optimize:dots - removing file <span class="s1">&#39;.../processed/dots_optimized.svg&#39;</span>
+</span></span></code></pre></div><p>Works as expected! &#x1f389;</p>
 <h2 id="multiple-tasks">Multiple tasks</h2>
 <p>Although <em>doit</em> already shines dealing with a single task, it reveals its true power when multiple tasks are involved&mdash;even more so when they depend on each other.</p>
 <p>For the illustration purposes, let&rsquo;s imagine that we need to convert the optimised SVGs to HPGL, so that we may plot them on a shiny &lsquo;83 <a href="http://www.hpmuseum.net/display_item.php?hw=74">HP 7475a</a>. We&rsquo;ll add a second task for this<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup>.</p>
 <p>First, let&rsquo;s start by creating a new <code>hpgl</code> subdirectory to store the HPGL files:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ mkdir hpgl
-</code></pre></div><p>Since we cleaned the optimised SVGs in the previous steps, this how your project directory should look:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ mkdir hpgl
+</span></span></code></pre></div><p>Since we cleaned the optimised SVGs in the previous steps, this how your project directory should look:</p>
 <pre tabindex="0"><code>.
 ├── dodo.py
 ├── hpgl/
@@ -416,49 +408,49 @@ optimize:dots - removing file <span style="color:#d14">&#39;.../processed/dots_o
 │   └── hline.svg
 └── processed/
 </code></pre><p>Now, update the <code>dodo.py</code> file with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">optimized_path</span>(source: pathlib<span style="color:#000;font-weight:bold">.</span>Path):                              <span style="color:#998;font-style:italic"># (1)</span>
-    <span style="color:#d14">&#34;&#34;&#34;derive optimized path from source path&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">hpgl_path</span>(source: pathlib<span style="color:#000;font-weight:bold">.</span>Path):                                   <span style="color:#998;font-style:italic"># (2)</span>
-    <span style="color:#d14">&#34;&#34;&#34;derive HPGL path from source path&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;hpgl&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;.hpgl&#34;</span>)
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> optimized_path(source)                             <span style="color:#998;font-style:italic"># (3)</span>
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-        }
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_hpgl</span>():
-    <span style="color:#d14">&#34;&#34;&#34;convert to HPGL&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:                                             <span style="color:#998;font-style:italic"># (4)</span>
-        optimized <span style="color:#000;font-weight:bold">=</span> optimized_path(source)                             <span style="color:#998;font-style:italic"># (5)</span>
-        hpgl <span style="color:#000;font-weight:bold">=</span> hpgl_path(source)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39; write -d hp7475a -p a4 -q -c &#39;</span><span style="color:#d14">{</span>hpgl<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [optimized],                                   <span style="color:#998;font-style:italic"># (6)</span>
-            <span style="color:#d14">&#34;targets&#34;</span>: [hpgl],                                         <span style="color:#998;font-style:italic"># (7)</span>
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-        }
-</code></pre></div><p>Let&rsquo;s examine the changes one-by-one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">):</span>                              <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;derive optimized path from source path&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">hpgl_path</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">):</span>                                   <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;derive HPGL path from source path&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;hpgl&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;.hpgl&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>                             <span class="c1"># (3)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_hpgl</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;convert to HPGL&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>                                             <span class="c1"># (4)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>                             <span class="c1"># (5)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">hpgl</span> <span class="o">=</span> <span class="n">hpgl_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39; write -d hp7475a -p a4 -q -c &#39;</span><span class="si">{</span><span class="n">hpgl</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>                                   <span class="c1"># (6)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">hpgl</span><span class="p">],</span>                                         <span class="c1"># (7)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Let&rsquo;s examine the changes one-by-one.</p>
 <ol>
 <li>To clean things up and avoid code duplication, we factored in <code>optimized_path()</code> the code to derive the path of an optimised SVG from a source SVG.</li>
 <li>We do the same to derive the path of an HPGL output from a source SVG in the <code>hpgl_path()</code> function. Note that neither of these function names start with <code>task_</code>, so they aren&rsquo;t interpreted as tasks by <em>doit</em>.</li>
@@ -470,100 +462,97 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
 </ol>
 <p>These two tasks collectively form a &ldquo;pipeline&rdquo;. The output (or <em>target</em>) of the first task corresponds to the input (or <em>dependency</em>) of the second. <em>doit</em> understands that thanks to the <code>&quot;file_dep&quot;</code> and <code>&quot;targets&quot;</code> entries being properly populated&mdash;and can now be smart about it!</p>
 <p>Let&rsquo;s take it for a spin by executing the <code>hpgl</code> task:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit hpgl
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-.  hpgl:dots
-.  hpgl:halftone
-.  hpgl:hline
-</code></pre></div><p><em>doit</em> knows that it needs optimised SVGs to create HPGL file, so it automatically executes the <code>optimize</code> task.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span><span class="line"><span class="cl">.  hpgl:dots
+</span></span><span class="line"><span class="cl">.  hpgl:halftone
+</span></span><span class="line"><span class="cl">.  hpgl:hline
+</span></span></code></pre></div><p><em>doit</em> knows that it needs optimised SVGs to create HPGL file, so it automatically executes the <code>optimize</code> task.</p>
 <p>Let&rsquo;s remove a single HPGL file to test what happens. This can be done using the <code>doit clean</code> command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit clean hpgl:hline
-hpgl:hline - removing file <span style="color:#d14">&#39;.../hpgl/hline.hpgl&#39;</span>
-</code></pre></div><p>This is what happens when we run the <code>hpgl</code> task again:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit hpgl
--- optimize:dots
--- optimize:halftone
--- optimize:hline
--- hpgl:dots
--- hpgl:halftone
-.  hpgl:hline
-</code></pre></div><p>The optimised version of <code>hline.svg</code> is still present and up-to-date, so the corresponding task is skipped. Only the HPGL conversion is executed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit clean hpgl:hline
+</span></span><span class="line"><span class="cl">hpgl:hline - removing file <span class="s1">&#39;.../hpgl/hline.hpgl&#39;</span>
+</span></span></code></pre></div><p>This is what happens when we run the <code>hpgl</code> task again:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span><span class="line"><span class="cl">-- hpgl:dots
+</span></span><span class="line"><span class="cl">-- hpgl:halftone
+</span></span><span class="line"><span class="cl">.  hpgl:hline
+</span></span></code></pre></div><p>The optimised version of <code>hline.svg</code> is still present and up-to-date, so the corresponding task is skipped. Only the HPGL conversion is executed.</p>
 <p>Now, let&rsquo;s change one of the source files, like we did earlier:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34; &#34;</span> &gt;&gt; originals/dots.svg  
-$ doit hpgl
-.  optimize:dots
--- optimize:halftone
--- optimize:hline
-.  hpgl:dots
--- hpgl:halftone
--- hpgl:hline
-</code></pre></div><p><em>doit</em> correctly runs both the <code>optimize</code> and <code>hpgl</code> sub-tasks for the corresponding file! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34; &#34;</span> &gt;&gt; originals/dots.svg  
+</span></span><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span><span class="line"><span class="cl">.  hpgl:dots
+</span></span><span class="line"><span class="cl">-- hpgl:halftone
+</span></span><span class="line"><span class="cl">-- hpgl:hline
+</span></span></code></pre></div><p><em>doit</em> correctly runs both the <code>optimize</code> and <code>hpgl</code> sub-tasks for the corresponding file! &#x1f389;</p>
 <h2 id="helper-tasks">Helper tasks</h2>
 <p>Tasks don&rsquo;t <em>have</em> to be part of an intricate pipeline with carefully specified targets and dependencies. They can also be just a nice little helper that encapsulate a useful shell command.</p>
 <p>Consider for example this task, which can readily be added to our <code>dodo.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_show</span>():
-    <span style="color:#d14">&#34;&#34;&#34;display SVG&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [<span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read </span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14"> show&#34;</span>],
-        }
-</code></pre></div><p>Its action consist of loading the source SVG and displaying it with <em>vpype</em>. This isn&rsquo;t necessarily part of your workflow, but is convenient to have handy:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit show:dots
-</code></pre></div><p>The corresponding SVG is displayed by the <em>vpype</em> viewer:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_show</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;display SVG&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&#34;vpype read </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> show&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Its action consist of loading the source SVG and displaying it with <em>vpype</em>. This isn&rsquo;t necessarily part of your workflow, but is convenient to have handy:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit show:dots
+</span></span></code></pre></div><p>The corresponding SVG is displayed by the <em>vpype</em> viewer:</p>
 <img src="/batch-processing-doit-vpype/dots.png"alt="*vpype* viewer display a SVGs containing many dots arranged in a circle"width="80%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>This example is taken from <a href="https://github.com/abey79/vpype-perspective"><em>vpype-perspective</em></a>, where all the README&rsquo;s figures are made from VPYs files stored in the repository&rsquo;s <a href="https://github.com/abey79/vpype-perspective/tree/main/examples/figures"><code>examples/figures</code></a> subdirectory. The conversion of these VPYs into SVGs is handled by <em>doit</em> using this <a href="https://github.com/abey79/vpype-perspective/blob/main/examples/dodo.py"><code>dodo.py</code></a> file. It&rsquo;s a nice example of what can be done with <em>doit</em>.</p>
 <h2 id="final-words">Final words</h2>
 <p>If you made it that far, I hope you are convinced of how useful <em>doit</em> is for workflow automation.</p>
 <p>In this article, I focused on <em>vpype</em>, but <em>doit</em> can be used for entirely different things. As a matter of fact, I used it to automate my <a href="https://twitter.com/abey79/status/1528735353741484033">#plotloop machine</a>, which I&rsquo;ve described in my <a href="/articles/2022/12/22/automatic-plotloop-machine/">next article</a>.</p>
-
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-  <iframe src="https://www.youtube.com/embed/w_PPPImmEN8" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allowfullscreen title="The Automatic #plotloop Machine"></iframe>
-</div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/w_PPPImmEN8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="The Automatic #plotloop Machine"></iframe>
+		</div>
 
 <br/>
 <p>One of <em>doit</em> drawbacks is the fact that its <code>dodo.py</code> file is written in Python. Creating one requires at least <em>some</em> Python basics&mdash;or willingness to acquire them. This might put off people uninterested by code.</p>
-<p>But this is also its greatest strength. You wield the full power of Python when writing your <code>dodo.py</code> file, without any of the constraints of configuration languages such as <a href="https://yaml.org">YAML</a> or <a href="https://toml.io/en/">TOML</a>. This extends the possibilities <em>much</em> further than what was covered here, and makes learning <em>doit</em> a great investment! 🎯</p>
-<p>Ready to take the plunge? I&rsquo;m happy to help&mdash;just share details of your workflow in the comments 👇, on <a href="https://twitter.com/abey79">Twitter</a>/<a href="https://mastodon.social/@abey79">Mastodon</a>, or on the <a href="https://discord.com/invite/XHP3dBg">Drawingbots Discord</a>.</p>
-<p><em><strong>Edit</strong>: TIL what &ldquo;dolt&rdquo; (lowercase L) means 😅, and changed DoIt (uppercase i) into <em>doit</em>, consistently with their documentation.</em></p>
+<p>But this is also its greatest strength. You wield the full power of Python when writing your <code>dodo.py</code> file, without any of the constraints of configuration languages such as <a href="https://yaml.org">YAML</a> or <a href="https://toml.io/en/">TOML</a>. This extends the possibilities <em>much</em> further than what was covered here, and makes learning <em>doit</em> a great investment! &#x1f3af;</p>
+<p>Ready to take the plunge? I&rsquo;m happy to help&mdash;just share details of your workflow in the comments &#x1f447;, on <a href="https://twitter.com/abey79">Twitter</a>/<a href="https://mastodon.social/@abey79">Mastodon</a>, or on the <a href="https://discord.com/invite/XHP3dBg">Drawingbots Discord</a>.</p>
+<p><em><strong>Edit</strong>: TIL what &ldquo;dolt&rdquo; (lowercase L) means &#x1f605;, and changed DoIt (uppercase i) into <em>doit</em>, consistently with their documentation.</em></p>
 <p><em><strong>Edit</strong>: Added a link to the Automatic #plotloop Machine article and updated the video.</em></p>
-<section class="footnotes" role="doc-endnotes">
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>The file may also have a different name, or be located elsewhere, but then its path should be provided to <code>doit</code>. Using <code>dodo.py</code> is simpler because this file is automatically detected and loaded by <em>doit</em>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:2" role="doc-endnote">
+<li id="fn:2">
 <p>The code actually generates full paths.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:3" role="doc-endnote">
+<li id="fn:3">
 <p>If you are used to <code>make</code> and similar systems, you might be tempted to <code>touch originals/halftone.svg</code> to trigger a rebuild instead of modifying the file&rsquo;s content. This doesn&rsquo;t work with <em>doit</em> as it uses a local database and file hashes instead of modification date to track dependencies.&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:4" role="doc-endnote">
+<li id="fn:4">
 <p>By the way, you can parallelise the processing of large batches using <code>doit -n 8 optimize</code>, where <code>8</code> is the number of CPU cores to use.&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:5" role="doc-endnote">
+<li id="fn:5">
 <p>This bears strong similarities with software build systems, where compiled object files are created from source code by the compiler. As a matter of fact, <em>doit</em> can serve as a build system.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:6" role="doc-endnote">
+<li id="fn:6">
 <p>This example is slightly over-engineered. <em>vpype</em> can optimise and export to HPGL in one command, so technically a single <em>doit</em> task is needed. Even if multiple commands were required (<em>vpype</em> or otherwise), they can all be listed in a single <em>doit</em> task&mdash;the <code>&quot;actions&quot;</code> entry is a list which can contain multiple items. It is still a relevant illustration for the many instances were multiple <em>doit</em> tasks are indeed useful.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>]]></content:encoded>
+</div>]]></content:encoded>
     </item>
-    
     <item>
       <title>Annotated Release Notes: vpype 1.12</title>
       <link>https://bylr.info/articles/2022/10/25/annotated-release-notes-vpype-1.12/</link>
       <pubDate>Tue, 25 Oct 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/10/25/annotated-release-notes-vpype-1.12/</guid>
-      <description>&lt;p&gt;&lt;em&gt;vpype&lt;/em&gt; 1.12 is out! 🎉&lt;/p&gt;
+      <description>&lt;p&gt;&lt;em&gt;vpype&lt;/em&gt; 1.12 is out! &amp;#x1f389;&lt;/p&gt;
 &lt;p&gt;No ground-breaking features, but an improved &amp;ldquo;quality-of-life&amp;rdquo;, especially for Apple-silicon Mac owners, and few other goodies.&lt;/p&gt;
 &lt;p&gt;Let&amp;rsquo;s dive in.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><em>vpype</em> 1.12 is out! 🎉</p>
+      <content:encoded><![CDATA[<p><em>vpype</em> 1.12 is out! &#x1f389;</p>
 <p>No ground-breaking features, but an improved &ldquo;quality-of-life&rdquo;, especially for Apple-silicon Mac owners, and few other goodies.</p>
 <p>Let&rsquo;s dive in.</p>
 <h2 id="migration-to-pyside6">Migration to PySide6</h2>
@@ -576,7 +565,7 @@ $ doit hpgl
 </blockquote>
 
 <p>PySide2 is the official Python wrapper for <a href="https://doc.qt.io/qt-5/">Qt 5</a>, the GUI toolkit I use for the viewer. As Qt 5 doesn&rsquo;t officially support Apple-silicon Macs, PySide2 – and thus <em>vpype</em> until now – were notoriously difficult to install on these computers. This is resolved with the transition to PySide6, which wraps <a href="https://www.qt.io/product/qt6">Qt 6</a> and officially supports Apple-silicon Macs.</p>
-<p>This took me waaaay too long. I actually feel bad for <a href="https://github.com/abey79/vpype/issues/320">the struggle</a> incurred to <em>vpype</em> users 😅 All things considered, the migration wasn&rsquo;t that complicated, but there were still <a href="https://github.com/abey79/vpype/pull/552">a few pitfalls</a> to figure out due to Qt 6 breaking changes around the OpenGL-based widget.</p>
+<p>This took me waaaay too long. I actually feel bad for <a href="https://github.com/abey79/vpype/issues/320">the struggle</a> incurred to <em>vpype</em> users &#x1f605; All things considered, the migration wasn&rsquo;t that complicated, but there were still <a href="https://github.com/abey79/vpype/pull/552">a few pitfalls</a> to figure out due to Qt 6 breaking changes around the OpenGL-based widget.</p>
 <p>Migrating to PySide6 is also a major step towards supporting Python 3.11, which brings a <a href="https://docs.python.org/3.11/whatsnew/3.11.html">host of novelties</a> as well as a significant performance bumps. I&rsquo;m hoping this will happen by the next release, which means <em>vpype</em> 1.12 might well be the last to support Python 3.8.</p>
 <h2 id="other-fixes-and-improvements">Other fixes and improvements</h2>
 
@@ -598,10 +587,10 @@ $ doit hpgl
 </blockquote>
 
 <p>This addresses an oversight introduced with expressions in <a href="/articles/2022/03/03/annotated-release-notes-vpype-1.9/"><em>vpype</em> 1.9</a>. The units available for length CLI options are also available as scaling factor in expressions. For example, this creates a 10x15 cm rectangle:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype rect <span style="color:#099">0</span> <span style="color:#099">0</span> 10cm <span style="color:#d14">&#39;%15*cm%&#39;</span> show
-</code></pre></div><p>The expression works because the <code>cm</code> variable is made available by the interpreter, and set to the conversion factor between centimetres and pixels. This would however break for inches, because <code>in</code> is a <a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">reserved keyword</a> in Python. The variable <code>inch</code> is now available instead. Either form can be used in CLI options, but <code>inch</code> must be used in expressions:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">vpype circle 5in 5inch <span style="color:#d14">&#39;%3*inch%&#39;</span> show
-</code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype rect <span class="m">0</span> <span class="m">0</span> 10cm <span class="s1">&#39;%15*cm%&#39;</span> show
+</span></span></code></pre></div><p>The expression works because the <code>cm</code> variable is made available by the interpreter, and set to the conversion factor between centimetres and pixels. This would however break for inches, because <code>in</code> is a <a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">reserved keyword</a> in Python. The variable <code>inch</code> is now available instead. Either form can be used in CLI options, but <code>inch</code> must be used in expressions:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vpype circle 5in 5inch <span class="s1">&#39;%3*inch%&#39;</span> show
+</span></span></code></pre></div>
 <blockquote class="extract">
   <p><ul>
 <li>Fixed a viewer issue where fitting the view to the document would not adjust when page size changes (<em>vsketch</em> only) (#564)</li>
@@ -618,7 +607,7 @@ $ doit hpgl
 </p>
 </blockquote>
 
-<p>Supporting all of the SVG standard subtleties is <em>hard</em>. Not only <a href="https://github.com/meerk40t/svgelements">svgelements</a> does a great job at it, but <a href="https://github.com/tatarize">@tatarize</a>&rsquo;s reactivity when edge cases appear is unmatched. In this instance, <a href="https://drawingbots.net">Drawingbots</a>' Discord user <em>apur</em> wanted to plot <a href="https://matplotlib.org">Matplotlib</a>-generated SVGs of <a href="https://www.latex-project.org">LaTeX</a> equations. They included unusual <code>&lt;use&gt;</code> elements, which didn&rsquo;t import properly. This is now fixed and I eagerly await the next niche corner case! 🤗</p>
+<p>Supporting all of the SVG standard subtleties is <em>hard</em>. Not only <a href="https://github.com/meerk40t/svgelements">svgelements</a> does a great job at it, but <a href="https://github.com/tatarize">@tatarize</a>&rsquo;s reactivity when edge cases appear is unmatched. In this instance, <a href="https://drawingbots.net">Drawingbots</a>&rsquo; Discord user <em>apur</em> wanted to plot <a href="https://matplotlib.org">Matplotlib</a>-generated SVGs of <a href="https://www.latex-project.org">LaTeX</a> equations. They included unusual <code>&lt;use&gt;</code> elements, which didn&rsquo;t import properly. This is now fixed and I eagerly await the next niche corner case! 🤗</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -627,7 +616,7 @@ $ doit hpgl
 </p>
 </blockquote>
 
-<p><a href="https://plausible.io">Plausible</a> is a privacy-focused, <a href="https://gdpr-info.eu">GDPR</a>-compliant web statistics service. As I did for this site, I migrated from Google Analytics with my projects' documentation web sites. This is a paid service, so that neither your or I are the product.</p>
+<p><a href="https://plausible.io">Plausible</a> is a privacy-focused, <a href="https://gdpr-info.eu">GDPR</a>-compliant web statistics service. As I did for this site, I migrated from Google Analytics with my projects&rsquo; documentation web sites. This is a paid service, so that neither your or I are the product.</p>
 <h2 id="mystery-changes">Mystery changes</h2>
 
 <blockquote class="extract">
@@ -651,24 +640,22 @@ $ doit hpgl
 </blockquote>
 
 <p>Shoutout to these two great dev tools: <a href="https://python-poetry.org">Poetry</a> (Python dependency management) and <a href="https://just.systems">just</a> (<a href="https://www.gnu.org/software/make/">make</a> replacement for useful commands). I use them on a daily basis!</p>
-<section class="footnotes" role="doc-endnotes">
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>plotter not included&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>]]></content:encoded>
+</div>]]></content:encoded>
     </item>
-    
     <item>
       <title>Annotated Release Notes: vpype 1.11</title>
       <link>https://bylr.info/articles/2022/07/06/annotated-release-notes-vpype-1.11/</link>
       <pubDate>Wed, 06 Jul 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/07/06/annotated-release-notes-vpype-1.11/</guid>
-      <description>This release further solidifies the block commands which were overhauled in vpype 1.9. It also introduces several changes revolving around the &amp;ldquo;plotting with paint&amp;rdquo; use-case, which typically requires the brush to be regularly dipped in a paint well. This can be achieved by inserting &amp;ldquo;dipping&amp;rdquo; patterns at regular intervals determined by the cumulative drawing distance. vpype 1.11 makes this process much easier.
-Thanks a lot to Andee Collard for his useful feedback and providing this article&amp;rsquo;s banner!</description>
+      <description>&lt;p&gt;This release further solidifies the block commands which were overhauled in &lt;a href=&#34;https://bylr.info/articles/2022/03/03/annotated-release-notes-vpype-1.9/&#34;&gt;&lt;em&gt;vpype&lt;/em&gt; 1.9&lt;/a&gt;. It also introduces several changes revolving around the &amp;ldquo;plotting with paint&amp;rdquo; use-case, which typically requires the brush to be regularly dipped in a paint well. This can be achieved by inserting &amp;ldquo;dipping&amp;rdquo; patterns at regular intervals determined by the cumulative drawing distance. &lt;em&gt;vpype&lt;/em&gt; 1.11 makes this process much easier.&lt;/p&gt;
+&lt;p&gt;Thanks a lot to &lt;a href=&#34;https://www.andeecollard.com/&#34;&gt;Andee Collard&lt;/a&gt; for his useful feedback and providing this article&amp;rsquo;s banner!&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p>This release further solidifies the block commands which were overhauled in <a href="/articles/2022/03/03/annotated-release-notes-vpype-1.9/"><em>vpype</em> 1.9</a>. It also introduces several changes revolving around the &ldquo;plotting with paint&rdquo; use-case, which typically requires the brush to be regularly dipped in a paint well. This can be achieved by inserting &ldquo;dipping&rdquo; patterns at regular intervals determined by the cumulative drawing distance. <em>vpype</em> 1.11 makes this process much easier.</p>
 <p>Thanks a lot to <a href="https://www.andeecollard.com/">Andee Collard</a> for his useful feedback and providing this article&rsquo;s banner!</p>
 <h2 id="painting-with-a-plotter">Painting with a plotter</h2>
@@ -716,24 +703,24 @@ Thanks a lot to Andee Collard for his useful feedback and providing this article
 </p>
 </blockquote>
 
-<p>This is yet another issue highlighted by to the &ldquo;plotting with paint&rdquo; workflow. When the source layers included the destination layer (as is the case for <code>lmove all 2</code>), the order of the source layers would not be respected (e.g. for a 3-layer pipeline and the<code>lmove all 2</code> command, layer 2 would end up with its original content, then layer 1, then layer 3). With this fix, the destination layer will now include the source layers' content in the correct order (e.g. in the previous example, layer 2 would end up with the content of layer 1, then layer 2, then layer 3).</p>
+<p>This is yet another issue highlighted by to the &ldquo;plotting with paint&rdquo; workflow. When the source layers included the destination layer (as is the case for <code>lmove all 2</code>), the order of the source layers would not be respected (e.g. for a 3-layer pipeline and the<code>lmove all 2</code> command, layer 2 would end up with its original content, then layer 1, then layer 3). With this fix, the destination layer will now include the source layers&rsquo; content in the correct order (e.g. in the previous example, layer 2 would end up with the content of layer 1, then layer 2, then layer 3).</p>
 <br/>
 <p>Collectively, these changes enable the &ldquo;plotting with paint&rdquo; workflow using the following pipeline:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ vpype <span style="color:#d14">\
-</span><span style="color:#d14"></span>      <span style="color:#0086b3">read</span> input.svg <span style="color:#d14">\
-</span><span style="color:#d14"></span>      forlayer <span style="color:#d14">\
-</span><span style="color:#d14"></span>        lmove %_lid% <span style="color:#099">1</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>        splitdist 1m <span style="color:#d14">\
-</span><span style="color:#d14"></span>        forlayer <span style="color:#d14">\
-</span><span style="color:#d14"></span>          lmove %_lid% <span style="color:#d14">&#34;%_lid*2%&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>          <span style="color:#0086b3">read</span> -l <span style="color:#d14">&#34;%_lid*2-1%&#34;</span> dip_%_name%.svg <span style="color:#d14">\
-</span><span style="color:#d14"></span>        end <span style="color:#d14">\
-</span><span style="color:#d14"></span>      lmove all %_lid% <span style="color:#d14">\
-</span><span style="color:#d14"></span>      name -l %_lid% %_name% <span style="color:#d14">\
-</span><span style="color:#d14"></span>      color -l %_lid% %_color% <span style="color:#d14">\
-</span><span style="color:#d14"></span>    end <span style="color:#d14">\
-</span><span style="color:#d14"></span>    write output.svg
-</code></pre></div><p>For this to work, the layers in <code>input.svg</code> must be named after their respective color and, for each such color, a file named <code>dip_COLORNAME.svg</code> must exist. For example, if <code>input.svg</code> has two layers named &ldquo;red&rdquo; and &ldquo;blue&rdquo;, then the <code>dip_red.svg</code> and <code>dip_blue.svg</code> files must exist.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vpype <span class="se">\
+</span></span></span><span class="line"><span class="cl">      <span class="nb">read</span> input.svg <span class="se">\
+</span></span></span><span class="line"><span class="cl">      forlayer <span class="se">\
+</span></span></span><span class="line"><span class="cl">        lmove %_lid% <span class="m">1</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">        splitdist 1m <span class="se">\
+</span></span></span><span class="line"><span class="cl">        forlayer <span class="se">\
+</span></span></span><span class="line"><span class="cl">          lmove %_lid% <span class="s2">&#34;%_lid*2%&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">          <span class="nb">read</span> -l <span class="s2">&#34;%_lid*2-1%&#34;</span> dip_%_name%.svg <span class="se">\
+</span></span></span><span class="line"><span class="cl">        end <span class="se">\
+</span></span></span><span class="line"><span class="cl">      lmove all %_lid% <span class="se">\
+</span></span></span><span class="line"><span class="cl">      name -l %_lid% %_name% <span class="se">\
+</span></span></span><span class="line"><span class="cl">      color -l %_lid% %_color% <span class="se">\
+</span></span></span><span class="line"><span class="cl">    end <span class="se">\
+</span></span></span><span class="line"><span class="cl">    write output.svg
+</span></span></code></pre></div><p>For this to work, the layers in <code>input.svg</code> must be named after their respective color and, for each such color, a file named <code>dip_COLORNAME.svg</code> must exist. For example, if <code>input.svg</code> has two layers named &ldquo;red&rdquo; and &ldquo;blue&rdquo;, then the <code>dip_red.svg</code> and <code>dip_blue.svg</code> files must exist.</p>
 <p>The following figure illustrates the results for synthetic data.</p>
 <figure class="square-corner">
     <img loading="lazy" src="/vpype_111/paint_workflow.svg"
@@ -785,7 +772,7 @@ Thanks a lot to Andee Collard for his useful feedback and providing this article
 </p>
 </blockquote>
 
-<p>Thanks a lot, <a href="https://linktr.ee/jimmyis">Jimmy Kirkus-Lamont</a> and <a href="https://github.com/ithinkido">@ithinkido</a>! ❤️</p>
+<p>Thanks a lot, <a href="https://linktr.ee/jimmyis">Jimmy Kirkus-Lamont</a> and <a href="https://github.com/ithinkido">@ithinkido</a>! &#x2764;&#xfe0f;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -794,7 +781,7 @@ Thanks a lot to Andee Collard for his useful feedback and providing this article
 </p>
 </blockquote>
 
-<p>I can now check if two layers or documents have the same content and metadata using the equality operator <code>==</code>. This is immensely useful when writing tests. I have no idea why it took so long… 🤷</p>
+<p>I can now check if two layers or documents have the same content and metadata using the equality operator <code>==</code>. This is immensely useful when writing tests. I have no idea why it took so long… &#x1f937;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -815,16 +802,26 @@ Thanks a lot to Andee Collard for his useful feedback and providing this article
 <p>With <a href="/articles/2022/03/03/annotated-release-notes-vpype-1.9/"><em>vpype</em> 1.9</a>, a number of APIs migrated from the <code>vpype</code> package to the <code>vpype_cli</code> package. The former APIs still worked but emitted <a href="/articles/2022/03/03/annotated-release-notes-vpype-1.9/#other-changes">deprecation warnings</a>. They are now gone forever.</p>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>Annotated Release Notes: vpype 1.10</title>
       <link>https://bylr.info/articles/2022/04/07/annotated-release-notes-vpype-1.10/</link>
       <pubDate>Thu, 07 Apr 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/04/07/annotated-release-notes-vpype-1.10/</guid>
-      <description>I originally intended vpype 1.10 to be a &amp;lsquo;quick-and-dirty&amp;rsquo;, bug-fix-only release but it ended up being quite substantial, so let&amp;rsquo;s dive in.
-New features and improvements   Improved support for layer pen width and opacity in the viewer (#448)
- The &amp;ldquo;Pen Width&amp;rdquo; and &amp;ldquo;Pen Opacity&amp;rdquo; menus are now named &amp;ldquo;Default Pen Width&amp;rdquo; and &amp;ldquo;Default Pen Opacity&amp;rdquo;. The layer opacity is now used for display by default. It can be overridden by the default pen opacity by checking the &amp;ldquo;Override&amp;rdquo; item from the &amp;ldquo;Default Pen Opacity&amp;rdquo; menu.</description>
+      <description>&lt;p&gt;I originally intended &lt;a href=&#34;https://github.com/abey79/vpype/releases/tag/1.10.0&#34;&gt;&lt;em&gt;vpype&lt;/em&gt; 1.10&lt;/a&gt; to be a &amp;lsquo;quick-and-dirty&amp;rsquo;, bug-fix-only release but it ended up being quite substantial, so let&amp;rsquo;s dive in.&lt;/p&gt;
+&lt;h2 id=&#34;new-features-and-improvements&#34;&gt;New features and improvements&lt;/h2&gt;
+
+&lt;blockquote class=&#34;extract&#34;&gt;
+  &lt;p&gt;&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Improved support for layer pen width and opacity in the viewer (#448)&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The &amp;ldquo;Pen Width&amp;rdquo; and &amp;ldquo;Pen Opacity&amp;rdquo; menus are now named &amp;ldquo;Default Pen Width&amp;rdquo; and &amp;ldquo;Default Pen Opacity&amp;rdquo;.&lt;/li&gt;
+&lt;li&gt;The layer opacity is now used for display by default. It can be overridden by the default pen opacity by checking the &amp;ldquo;Override&amp;rdquo; item from the &amp;ldquo;Default Pen Opacity&amp;rdquo; menu.&lt;/li&gt;
+&lt;li&gt;The layer pen width is now used for display by default as well. Likewise, it can be overridden by checking the &amp;ldquo;Override&amp;rdquo; item from the &amp;ldquo;Default Pen Width&amp;rdquo; menu.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
       <content:encoded><![CDATA[<p>I originally intended <a href="https://github.com/abey79/vpype/releases/tag/1.10.0"><em>vpype</em> 1.10</a> to be a &lsquo;quick-and-dirty&rsquo;, bug-fix-only release but it ended up being quite substantial, so let&rsquo;s dive in.</p>
 <h2 id="new-features-and-improvements">New features and improvements</h2>
 
@@ -838,8 +835,7 @@ New features and improvements   Improved support for layer pen width and opacity
 <li>The layer pen width is now used for display by default as well. Likewise, it can be overridden by checking the &ldquo;Override&rdquo; item from the &ldquo;Default Pen Width&rdquo; menu.</li>
 </ul>
 </li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>This alone is reason to upgrade, and, if we&rsquo;re being honest, it should have been done in the previous release. The display logic of the viewer is now as follows:</p>
@@ -869,7 +865,7 @@ New features and improvements   Improved support for layer pen width and opacity
 </p>
 </blockquote>
 
-<p>Good news for Calcomp Artisan&rsquo;s owners! Let this be a reminder that I welcome this kind of contribution. Though I&rsquo;d like to, I can&rsquo;t own every single type of vintage plotter! 😅</p>
+<p>Good news for Calcomp Artisan&rsquo;s owners! Let this be a reminder that I welcome this kind of contribution. Though I&rsquo;d like to, I can&rsquo;t own every single type of vintage plotter! &#x1f605;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -882,8 +878,8 @@ New features and improvements   Improved support for layer pen width and opacity
 </blockquote>
 
 <p>I recently came across a SVG with a <code>viewBox</code> defined but no <code>width</code>/<code>height</code> attributes:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-svg" data-lang="svg"><span style="color:#000080">&lt;svg</span> <span style="color:#008080">xmlns=</span><span style="color:#d14">&#34;http://www.w3.org/2000/svg&#34;</span> <span style="color:#008080">viewBox=</span><span style="color:#d14">&#34;0 0 1191.26 1684.49&#34;</span><span style="color:#000080">&gt;</span>...<span style="color:#000080">&lt;/svg&gt;</span>
-</code></pre></div><p>In such an instance, using the <code>read</code> command used to default to an A4 page size, while the <code>vpype.read_svg()</code> API (and friends) would default to a 1000x1000px page size. This is both inconsistent and missing the opportunity to fallback on the <code>viewBox</code>. <em>vpype</em> now fully delegates this fallback logic to <a href="https://github.com/meerk40t/svgelements"><code>svgelements</code></a>, which does a good job at making the most of the available information. Also, if everything is missing (or <code>width</code>/<code>height</code> are expressed in percents), <em>vpype</em> consistently falls back to 1000x1000px.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">viewBox=</span><span class="s">&#34;0 0 1191.26 1684.49&#34;</span><span class="nt">&gt;</span>...<span class="nt">&lt;/svg&gt;</span>
+</span></span></code></pre></div><p>In such an instance, using the <code>read</code> command used to default to an A4 page size, while the <code>vpype.read_svg()</code> API (and friends) would default to a 1000x1000px page size. This is both inconsistent and missing the opportunity to fallback on the <code>viewBox</code>. <em>vpype</em> now fully delegates this fallback logic to <a href="https://github.com/meerk40t/svgelements"><code>svgelements</code></a>, which does a good job at making the most of the available information. Also, if everything is missing (or <code>width</code>/<code>height</code> are expressed in percents), <em>vpype</em> consistently falls back to 1000x1000px.</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -893,25 +889,25 @@ New features and improvements   Improved support for layer pen width and opacity
 </blockquote>
 
 <p>This one is a bit niche. <em>vpype</em> adds some metadata to the SVG, including the date and time at which it was generated (note the <code>&lt;dc:date&gt;</code> tag):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ vpype line 1cm 1cm 5cm 3cm layout a6 write -f svg -
-&lt;?xml <span style="color:#008080">version</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;1.0&#34;</span> <span style="color:#008080">encoding</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;utf-8&#34;</span> ?&gt;
-&lt;svg <span style="color:#008080">xmlns</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://www.w3.org/2000/svg&#34;</span> xmlns:cc<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://creativecommons.org/ns&#34;</span> xmlns:dc<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://purl.org/dc/elements/1.1/&#34;</span> xmlns:ev<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://www.w3.org/2001/xml-events&#34;</span> xmlns:inkscape<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://www.inkscape.org/namespaces/inkscape&#34;</span> xmlns:rdf<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://www.w3.org/1999/02/22-rdf-syntax-ns&#34;</span> xmlns:sodipodi<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd&#34;</span> xmlns:xlink<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;http://www.w3.org/1999/xlink&#34;</span> <span style="color:#008080">baseProfile</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;tiny&#34;</span> <span style="color:#008080">height</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;14.8cm&#34;</span> <span style="color:#008080">version</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;1.2&#34;</span> <span style="color:#008080">viewBox</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;0 0 396.85039370078744 559.3700787401575&#34;</span> <span style="color:#008080">width</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;10.5cm&#34;</span>&gt;
-  &lt;metadata&gt;
-    &lt;rdf:RDF&gt;
-      &lt;cc:Work&gt;
-        &lt;dc:format&gt;image/svg+xml&lt;/dc:format&gt;
-        &lt;dc:source&gt;vpype line 1cm 1cm 5cm 3cm layout a6 write -f svg -
-&lt;/dc:source&gt;
-        &lt;dc:date&gt;2022-04-07T10:15:00.532842&lt;/dc:date&gt;
-      &lt;/cc:Work&gt;
-    &lt;/rdf:RDF&gt;
-  &lt;/metadata&gt;
-  &lt;defs/&gt;
-  &lt;g <span style="color:#008080">fill</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;none&#34;</span> <span style="color:#008080">id</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;layer1&#34;</span> inkscape:groupmode<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;layer&#34;</span> inkscape:label<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;1&#34;</span> <span style="color:#008080">stroke</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;#0000ff&#34;</span> <span style="color:#008080">style</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;display:inline&#34;</span>&gt;
-    &lt;line <span style="color:#008080">x1</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;122.8346&#34;</span> <span style="color:#008080">x2</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;274.0157&#34;</span> <span style="color:#008080">y1</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;241.8898&#34;</span> <span style="color:#008080">y2</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;317.4803&#34;</span>/&gt;
-  &lt;/g&gt;
-&lt;/svg&gt;
-</code></pre></div><p>This is all well and good until you automate the generation of SVGs under a version control system, which is what I did for <a href="https://github.com/abey79/vpype-perspective">vpype-perspective</a>&rsquo;s documentation figures. A <a href="https://pydoit.org">PyDoIt</a> <a href="https://github.com/abey79/vpype-perspective/blob/main/examples/dodo.py"><code>dodo.py</code></a> files converts any <code>.vpy</code> file it finds into corresponding SVGs – basically a Python-powered, overcharged <code>Makefile</code>. (This is a rather neat process which, by the way, should get its own article someday.) In this kind of setup, having a ever-changing date in the SVG yields many unwanted VCS diffs which can now be avoided using this option.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vpype line 1cm 1cm 5cm 3cm layout a6 write -f svg -
+</span></span><span class="line"><span class="cl">&lt;?xml <span class="nv">version</span><span class="o">=</span><span class="s2">&#34;1.0&#34;</span> <span class="nv">encoding</span><span class="o">=</span><span class="s2">&#34;utf-8&#34;</span> ?&gt;
+</span></span><span class="line"><span class="cl">&lt;svg <span class="nv">xmlns</span><span class="o">=</span><span class="s2">&#34;http://www.w3.org/2000/svg&#34;</span> xmlns:cc<span class="o">=</span><span class="s2">&#34;http://creativecommons.org/ns&#34;</span> xmlns:dc<span class="o">=</span><span class="s2">&#34;http://purl.org/dc/elements/1.1/&#34;</span> xmlns:ev<span class="o">=</span><span class="s2">&#34;http://www.w3.org/2001/xml-events&#34;</span> xmlns:inkscape<span class="o">=</span><span class="s2">&#34;http://www.inkscape.org/namespaces/inkscape&#34;</span> xmlns:rdf<span class="o">=</span><span class="s2">&#34;http://www.w3.org/1999/02/22-rdf-syntax-ns&#34;</span> xmlns:sodipodi<span class="o">=</span><span class="s2">&#34;http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd&#34;</span> xmlns:xlink<span class="o">=</span><span class="s2">&#34;http://www.w3.org/1999/xlink&#34;</span> <span class="nv">baseProfile</span><span class="o">=</span><span class="s2">&#34;tiny&#34;</span> <span class="nv">height</span><span class="o">=</span><span class="s2">&#34;14.8cm&#34;</span> <span class="nv">version</span><span class="o">=</span><span class="s2">&#34;1.2&#34;</span> <span class="nv">viewBox</span><span class="o">=</span><span class="s2">&#34;0 0 396.85039370078744 559.3700787401575&#34;</span> <span class="nv">width</span><span class="o">=</span><span class="s2">&#34;10.5cm&#34;</span>&gt;
+</span></span><span class="line"><span class="cl">  &lt;metadata&gt;
+</span></span><span class="line"><span class="cl">    &lt;rdf:RDF&gt;
+</span></span><span class="line"><span class="cl">      &lt;cc:Work&gt;
+</span></span><span class="line"><span class="cl">        &lt;dc:format&gt;image/svg+xml&lt;/dc:format&gt;
+</span></span><span class="line"><span class="cl">        &lt;dc:source&gt;vpype line 1cm 1cm 5cm 3cm layout a6 write -f svg -
+</span></span><span class="line"><span class="cl">&lt;/dc:source&gt;
+</span></span><span class="line"><span class="cl">        &lt;dc:date&gt;2022-04-07T10:15:00.532842&lt;/dc:date&gt;
+</span></span><span class="line"><span class="cl">      &lt;/cc:Work&gt;
+</span></span><span class="line"><span class="cl">    &lt;/rdf:RDF&gt;
+</span></span><span class="line"><span class="cl">  &lt;/metadata&gt;
+</span></span><span class="line"><span class="cl">  &lt;defs/&gt;
+</span></span><span class="line"><span class="cl">  &lt;g <span class="nv">fill</span><span class="o">=</span><span class="s2">&#34;none&#34;</span> <span class="nv">id</span><span class="o">=</span><span class="s2">&#34;layer1&#34;</span> inkscape:groupmode<span class="o">=</span><span class="s2">&#34;layer&#34;</span> inkscape:label<span class="o">=</span><span class="s2">&#34;1&#34;</span> <span class="nv">stroke</span><span class="o">=</span><span class="s2">&#34;#0000ff&#34;</span> <span class="nv">style</span><span class="o">=</span><span class="s2">&#34;display:inline&#34;</span>&gt;
+</span></span><span class="line"><span class="cl">    &lt;line <span class="nv">x1</span><span class="o">=</span><span class="s2">&#34;122.8346&#34;</span> <span class="nv">x2</span><span class="o">=</span><span class="s2">&#34;274.0157&#34;</span> <span class="nv">y1</span><span class="o">=</span><span class="s2">&#34;241.8898&#34;</span> <span class="nv">y2</span><span class="o">=</span><span class="s2">&#34;317.4803&#34;</span>/&gt;
+</span></span><span class="line"><span class="cl">  &lt;/g&gt;
+</span></span><span class="line"><span class="cl">&lt;/svg&gt;
+</span></span></code></pre></div><p>This is all well and good until you automate the generation of SVGs under a version control system, which is what I did for <a href="https://github.com/abey79/vpype-perspective">vpype-perspective</a>&rsquo;s documentation figures. A <a href="https://pydoit.org">PyDoIt</a> <a href="https://github.com/abey79/vpype-perspective/blob/main/examples/dodo.py"><code>dodo.py</code></a> files converts any <code>.vpy</code> file it finds into corresponding SVGs – basically a Python-powered, overcharged <code>Makefile</code>. (This is a rather neat process which, by the way, should get its own article someday.) In this kind of setup, having a ever-changing date in the SVG yields many unwanted VCS diffs which can now be avoided using this option.</p>
 <h2 id="bug-fixes">Bug fixes</h2>
 
 <blockquote class="extract">
@@ -921,7 +917,7 @@ New features and improvements   Improved support for layer pen width and opacity
 </p>
 </blockquote>
 
-<p>One word: inexcusable 🙄</p>
+<p>One word: inexcusable &#x1f644;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -957,7 +953,7 @@ New features and improvements   Improved support for layer pen width and opacity
 </p>
 </blockquote>
 
-<p>The ruler of <em>vpype</em>&rsquo;s viewer is supposed to be 20px wide, but it turns out that either of the horizontal or the vertical one was 21px wide instead. Which one? It depends on the platform and my Intel/AMD- and M1-based laptops disagreed on the matter! 😲</p>
+<p>The ruler of <em>vpype</em>&rsquo;s viewer is supposed to be 20px wide, but it turns out that either of the horizontal or the vertical one was 21px wide instead. Which one? It depends on the platform and my Intel/AMD- and M1-based laptops disagreed on the matter! &#x1f632;</p>
 <img src="/vpype_110/bad_rulers.gif"alt="animation of a rendering discrepancy"width="50%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>It took me a while to discover that this is due to drawing lines at a 0.5px offset with respect to the pixel grid, leading to unpredictable rounding behavior. This is basically what happens when drawing horizontal or vertical lines with integer coordinates, and I <a href="/articles/2022/04/05/til-aligning-horizontal-or-vertical-lines-to-the-pixel-grid-with-opengl/">wrote about it</a> a few days ago.</p>
 <p>You&rsquo;d think that not one soul would care about this, but some of my tests are based on comparing newly rendered images of the viewer with previously-generated reference images, and those tests would fail on my new M1 Mac.</p>
@@ -1001,7 +997,7 @@ New features and improvements   Improved support for layer pen width and opacity
 </p>
 </blockquote>
 
-<p>Walruses <a href="https://github.com/abey79/vpype/blob/0e01b45f6e8cef0352cd369a215aeaaeade97b48/vpype/model.py#L620">have appeared</a> already! 🦭</p>
+<p>Walruses <a href="https://github.com/abey79/vpype/blob/0e01b45f6e8cef0352cd369a215aeaaeade97b48/vpype/model.py#L620">have appeared</a> already! &#x1f9ad;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -1011,8 +1007,8 @@ New features and improvements   Improved support for layer pen width and opacity
 </blockquote>
 
 <p>I was this year old when I learned that you can use modern <a href="https://docs.python.org/3/library/typing.html">typing</a> syntax (such as <code>list[int] | None</code>) with older Python versions thanks to this statement:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">__future__</span> <span style="color:#000;font-weight:bold">import</span> annotations
-</code></pre></div><p>I swiftly ran <a href="https://github.com/asottile/pyupgrade">pyupgrade</a> on the entire code base to bring it up to date.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+</span></span></code></pre></div><p>I swiftly ran <a href="https://github.com/asottile/pyupgrade">pyupgrade</a> on the entire code base to bring it up to date.</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -1030,17 +1026,31 @@ New features and improvements   Improved support for layer pen width and opacity
 </p>
 </blockquote>
 
-<p>I have yet to get over how long it took me to realize this! 😳 I&rsquo;m sorry for everyone who has struggled with virtual environments to install <em>vpype</em>!</p>
+<p>I have yet to get over how long it took me to realize this! &#x1f633; I&rsquo;m sorry for everyone who has struggled with virtual environments to install <em>vpype</em>!</p>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>Annotated Release Notes: vpype 1.9</title>
       <link>https://bylr.info/articles/2022/03/03/annotated-release-notes-vpype-1.9/</link>
       <pubDate>Thu, 03 Mar 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/03/03/annotated-release-notes-vpype-1.9/</guid>
-      <description>vpype \ text -l1 -p 0 3.5cm &#34;Custom layer name/color/pen width&#34; \ text -l2 -p 5cm 4.5cm -s 24 &#34;Properties&#34; \ text -l2 -p 2cm 5.5cm -s 20 &#34;Expressions&#34; \ text -l1 -p 6cm 6.5cm -s 24 &#34;Better/new block processors&#34; \ text -l2 -p 3cm 8cm &#34;...and much more!&#34; \ layout -m 0.3cm -l 10x3.5cm \ penwidth -l2 0.5mm \ color -l2 &#34;%Color(226,200,0)%&#34; \ color -l1 &#34;%Color(3,118,207)%&#34; \ color -l1 blue \ show -- vpype 1.</description>
+      <description>&lt;!--
+&lt;img src=&#34;https://bylr.info/vpype_19/banner_ua.png&#34;width=&#34;60%&#34;style=&#34;display:block;margin-left:auto;margin-right:auto&#34;/&gt;
+
+vpype \
+text -l1 -p 0 3.5cm &#34;Custom layer name/color/pen width&#34; \
+text -l2 -p 5cm 4.5cm -s 24 &#34;Properties&#34; \
+text -l2 -p 2cm 5.5cm -s 20 &#34;Expressions&#34; \
+text -l1 -p 6cm 6.5cm -s 24 &#34;Better/new block processors&#34; \
+text -l2 -p 3cm 8cm &#34;...and much more!&#34; \
+layout -m 0.3cm -l 10x3.5cm \
+penwidth -l2 0.5mm \
+color -l2 &#34;%Color(226,200,0)%&#34; \
+color -l1 &#34;%Color(3,118,207)%&#34; \
+color -l1 blue \
+show
+--&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/abey79/vpype&#34;&gt;&lt;em&gt;vpype&lt;/em&gt;&lt;/a&gt; 1.9 is finally out! &amp;#x1f389;&lt;/p&gt;</description>
       <content:encoded><![CDATA[<!--
 <img src="/vpype_19/banner_ua.png"width="60%"style="display:block;margin-left:auto;margin-right:auto"/>
 
@@ -1057,8 +1067,8 @@ color -l1 "%Color(3,118,207)%" \
 color -l1 blue \
 show
 -->
-<p><a href="https://github.com/abey79/vpype"><em>vpype</em></a> 1.9 is finally out! 🎉</p>
-<p>I recently stumbled upon a <a href="https://simonwillison.net/2022/Jan/31/release-notes/">post</a> by <a href="https://twitter.com/simonw">Simon Willison</a> where he promotes the idea of <em>annotated release notes</em>. As it turns out, this release is, by any metric I can think of, the biggest and most transformative so far. The associated <a href="https://github.com/abey79/vpype/blob/master/CHANGELOG.md#19">change log</a> is consequently rather unwieldy and calls, you guessed it 💡, for the present annotated release notes.</p>
+<p><a href="https://github.com/abey79/vpype"><em>vpype</em></a> 1.9 is finally out! &#x1f389;</p>
+<p>I recently stumbled upon a <a href="https://simonwillison.net/2022/Jan/31/release-notes/">post</a> by <a href="https://twitter.com/simonw">Simon Willison</a> where he promotes the idea of <em>annotated release notes</em>. As it turns out, this release is, by any metric I can think of, the biggest and most transformative so far. The associated <a href="https://github.com/abey79/vpype/blob/master/CHANGELOG.md#19">change log</a> is consequently rather unwieldy and calls, you guessed it &#x1f4a1;, for the present annotated release notes.</p>
 <p>(Note: although the <a href="https://github.com/abey79/vpype/blob/master/CHANGELOG.md#19">original release notes</a> are extensively quoted in this article, I reshuffled and shortened the original material. Make sure to check the base material for an authoritative list of change.)</p>
 <h2 id="properties">Properties</h2>
 <h3 id="basics">Basics</h3>
@@ -1092,28 +1102,28 @@ show
 </blockquote>
 
 <p>Supporting arbitrary layer colors, pen widths, and names, has long been amongst the most requested features. Well, thanks to properties, here they are. It happens automagically when using <code>read</code>, and the new commands can further customise these values:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ vpype <span style="color:#d14">\
-</span><span style="color:#d14"></span>    rect --layer <span style="color:#099">1</span> <span style="color:#099">0</span> <span style="color:#099">0</span> 5cm 5cm <span style="color:#d14">\
-</span><span style="color:#d14"></span>    color --layer <span style="color:#099">1</span> purple <span style="color:#d14">\
-</span><span style="color:#d14"></span>    penwidth --layer <span style="color:#099">1</span> 0.5mm <span style="color:#d14">\
-</span><span style="color:#d14"></span>    circle --layer <span style="color:#099">2</span> 4cm 4cm 2cm <span style="color:#d14">\
-</span><span style="color:#d14"></span>    color --layer <span style="color:#099">2</span> orange <span style="color:#d14">\
-</span><span style="color:#d14"></span>    penwidth --layer <span style="color:#099">2</span> 5mm <span style="color:#d14">\
-</span><span style="color:#d14"></span>    show
-</code></pre></div><img src="/vpype_19/color_penwidth.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ vpype <span class="se">\
+</span></span></span><span class="line"><span class="cl">    rect --layer <span class="m">1</span> <span class="m">0</span> <span class="m">0</span> 5cm 5cm <span class="se">\
+</span></span></span><span class="line"><span class="cl">    color --layer <span class="m">1</span> purple <span class="se">\
+</span></span></span><span class="line"><span class="cl">    penwidth --layer <span class="m">1</span> 0.5mm <span class="se">\
+</span></span></span><span class="line"><span class="cl">    circle --layer <span class="m">2</span> 4cm 4cm 2cm <span class="se">\
+</span></span></span><span class="line"><span class="cl">    color --layer <span class="m">2</span> orange <span class="se">\
+</span></span></span><span class="line"><span class="cl">    penwidth --layer <span class="m">2</span> 5mm <span class="se">\
+</span></span></span><span class="line"><span class="cl">    show
+</span></span></code></pre></div><img src="/vpype_19/color_penwidth.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>The new, high-level <code>color</code>, <code>penwidth</code>, and <code>name</code> commands are simple wrappers which change the value of specific <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#system-properties">system properties</a> (i.e. <code>vp_color</code>, <code>vp_pen_width</code>, resp. <code>vp_name</code>):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype random name <span style="color:#d14">&#34;hello&#34;</span> color purple penwidth 0.1mm proplist --layer <span style="color:#099">1</span>
-<span style="color:#888">listing 3 properties for layer 1
-</span><span style="color:#888">  vp_color: (color) #800080
-</span><span style="color:#888">  vp_name: (str) hello
-</span><span style="color:#888">  vp_pen_width: (float) 0.37795275590551186
-</span></code></pre></div><p>System properties differ from &ldquo;regular&rdquo; properties only in the sense that they have special meaning to <em>vpype</em>. By convention, their name is prefixed with <code>vp_</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype random name <span class="s2">&#34;hello&#34;</span> color purple penwidth 0.1mm proplist --layer <span class="m">1</span>
+</span></span><span class="line"><span class="cl"><span class="go">listing 3 properties for layer 1
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_color: (color) #800080
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_name: (str) hello
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_pen_width: (float) 0.37795275590551186
+</span></span></span></code></pre></div><p>System properties differ from &ldquo;regular&rdquo; properties only in the sense that they have special meaning to <em>vpype</em>. By convention, their name is prefixed with <code>vp_</code>.</p>
 <p>Special mention for the new <code>pens</code> command, which is short for <em>here is the set of pens I intend to use for this plot</em>. It sets in bulk layer colors, pen widths and/or names all at once, based on a built-in or <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#creating-a-custom-pen-configuration">custom</a> configuration. For example, this produces a CMYK SVG using the <a href="https://github.com/serycjon/vpype-flow-imager">flow imager</a> plug-in:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ vpype <span style="color:#d14">\
-</span><span style="color:#d14"></span>    flow_img <span style="color:#000;font-weight:bold">[</span>...<span style="color:#000;font-weight:bold">]</span> --cmyk input.jpg <span style="color:#d14">\
-</span><span style="color:#d14"></span>    pens cmyk <span style="color:#d14">\
-</span><span style="color:#d14"></span>    write output.svg
-</code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ vpype <span class="se">\
+</span></span></span><span class="line"><span class="cl">    flow_img <span class="o">[</span>...<span class="o">]</span> --cmyk input.jpg <span class="se">\
+</span></span></span><span class="line"><span class="cl">    pens cmyk <span class="se">\
+</span></span></span><span class="line"><span class="cl">    write output.svg
+</span></span></code></pre></div>
 <blockquote class="extract">
   <p><ul>
 <li>
@@ -1126,8 +1136,7 @@ show
 <li><code>propclear</code>: removes all global and/or layer properties</li>
 </ul>
 </li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>These are low-level commands to interact with properties. Although they have limited use in real-world workflows, they come in handy when learning about properties or crafting complex pipelines.</p>
@@ -1142,8 +1151,7 @@ show
 <li>These behaviors can be disabled with the <code>--no-prop</code> option.</li>
 </ul>
 </li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>With properties, some of the layer manipulation commands became somewhat ambiguous. For example, what happens with properties when using <code>lmove all 1</code> (merges all layers into layer one) or <code>move --prob 0.5 1 2</code> (picks geometries from layer 1 with a 50% probability and moves them to layer 2)?</p>
@@ -1165,37 +1173,37 @@ show
 
 <p>As noted, the <code>read</code> command now tries to extract SVG attributes and store them as layer properties. There are two motivations for that. First, it enables the <code>write</code> command to optionally restore these attributes in the output file, in order to achieve a higher degree of fidelity. (This feature is experimental and opt-in for the time being.) Second, it enables future features or plug-ins to do neat things such as generating hatch fills when <code>fill</code> is set to a color, or cutting paths in bits to emulate <code>stroke-dasharray</code> if defined.</p>
 <p>Now, since properties are only available at the layer level (or globally), <code>read</code> discards SVG attributes that are not shared amongst <em>every</em> paths within a given layer. Let&rsquo;s take an example:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-svg" data-lang="svg"><span style="color:#000080">&lt;svg</span> <span style="color:#008080">xmlns=</span><span style="color:#d14">&#34;http://www.w3.org/2000/svg&#34;</span> <span style="color:#008080">width=</span><span style="color:#d14">&#34;650&#34;</span> <span style="color:#008080">height=</span><span style="color:#d14">&#34;650&#34;</span><span style="color:#000080">&gt;</span>
-    <span style="color:#000080">&lt;circle</span> <span style="color:#008080">cx=</span><span style="color:#d14">&#34;150&#34;</span> <span style="color:#008080">cy=</span><span style="color:#d14">&#34;150&#34;</span> <span style="color:#008080">r=</span><span style="color:#d14">&#34;100&#34;</span> <span style="color:#008080">stroke=</span><span style="color:#d14">&#34;red&#34;</span> <span style="color:#008080">stroke-width=</span><span style="color:#d14">&#34;0.5mm&#34;</span> <span style="color:#008080">fill=</span><span style="color:#d14">&#34;green&#34;</span> <span style="color:#000080">/&gt;</span>
-    <span style="color:#000080">&lt;rect</span> <span style="color:#008080">x=</span><span style="color:#d14">&#34;400&#34;</span> <span style="color:#008080">y=</span><span style="color:#d14">&#34;200&#34;</span> <span style="color:#008080">width=</span><span style="color:#d14">&#34;200&#34;</span> <span style="color:#008080">height=</span><span style="color:#d14">&#34;400&#34;</span> <span style="color:#008080">stroke=</span><span style="color:#d14">&#34;blue&#34;</span> <span style="color:#008080">stroke-width=</span><span style="color:#d14">&#34;0.5mm&#34;</span> <span style="color:#008080">fill=</span><span style="color:#d14">&#34;green&#34;</span> <span style="color:#000080">/&gt;</span>
-    <span style="color:#000080">&lt;path</span> <span style="color:#008080">d=</span><span style="color:#d14">&#34;M250,600 l-200,0 l0,-200 z&#34;</span> <span style="color:#008080">stroke=</span><span style="color:#d14">&#34;blue&#34;</span> <span style="color:#008080">stroke-width=</span><span style="color:#d14">&#34;0.1mm&#34;</span> <span style="color:#008080">fill=</span><span style="color:#d14">&#34;green&#34;</span> <span style="color:#000080">/&gt;</span>
-<span style="color:#000080">&lt;/svg&gt;</span>
-</code></pre></div><p>This SVG only contains top-level elements, which <em>vpype</em> loads in layer 1 by default. The <code>fill</code> property is common to all paths and thus stored as a layer property, but the <code>stroke</code> and <code>stroke-width</code> attributes are heterogeneous and thus discarded. As a result, the <code>show</code> command uses the default color and pen width.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype <span style="color:#0086b3">read</span> example.svg proplist --layer <span style="color:#099">1</span> show
-<span style="color:#888">listing 1 properties for layer 1
-</span><span style="color:#888">  svg_fill: (str) green
-</span></code></pre></div><img src="/vpype_19/read_example.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">width=</span><span class="s">&#34;650&#34;</span> <span class="na">height=</span><span class="s">&#34;650&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;circle</span> <span class="na">cx=</span><span class="s">&#34;150&#34;</span> <span class="na">cy=</span><span class="s">&#34;150&#34;</span> <span class="na">r=</span><span class="s">&#34;100&#34;</span> <span class="na">stroke=</span><span class="s">&#34;red&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;0.5mm&#34;</span> <span class="na">fill=</span><span class="s">&#34;green&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;rect</span> <span class="na">x=</span><span class="s">&#34;400&#34;</span> <span class="na">y=</span><span class="s">&#34;200&#34;</span> <span class="na">width=</span><span class="s">&#34;200&#34;</span> <span class="na">height=</span><span class="s">&#34;400&#34;</span> <span class="na">stroke=</span><span class="s">&#34;blue&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;0.5mm&#34;</span> <span class="na">fill=</span><span class="s">&#34;green&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M250,600 l-200,0 l0,-200 z&#34;</span> <span class="na">stroke=</span><span class="s">&#34;blue&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;0.1mm&#34;</span> <span class="na">fill=</span><span class="s">&#34;green&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span>
+</span></span></code></pre></div><p>This SVG only contains top-level elements, which <em>vpype</em> loads in layer 1 by default. The <code>fill</code> property is common to all paths and thus stored as a layer property, but the <code>stroke</code> and <code>stroke-width</code> attributes are heterogeneous and thus discarded. As a result, the <code>show</code> command uses the default color and pen width.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype <span class="nb">read</span> example.svg proplist --layer <span class="m">1</span> show
+</span></span><span class="line"><span class="cl"><span class="go">listing 1 properties for layer 1
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_fill: (str) green
+</span></span></span></code></pre></div><img src="/vpype_19/read_example.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>To address this issue, the <code>read</code> command has now the option to create layers based on SVG attributes instead of structure:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype <span style="color:#0086b3">read</span> --attr stroke --attr stroke-width example.svg proplist --layer all show
-<span style="color:#888">listing 5 properties for layer 1
-</span><span style="color:#888">  svg_fill: (str) green
-</span><span style="color:#888">  svg_stroke: (str) red
-</span><span style="color:#888">  svg_stroke-width: (str) 0.5mm
-</span><span style="color:#888">  vp_color: (color) #ff0000
-</span><span style="color:#888">  vp_pen_width: (float) 1.8897648
-</span><span style="color:#888">listing 5 properties for layer 2
-</span><span style="color:#888">  svg_fill: (str) green
-</span><span style="color:#888">  svg_stroke: (str) blue
-</span><span style="color:#888">  svg_stroke-width: (str) 0.5mm
-</span><span style="color:#888">  vp_color: (color) #0000ff
-</span><span style="color:#888">  vp_pen_width: (float) 1.8897648
-</span><span style="color:#888">listing 5 properties for layer 3
-</span><span style="color:#888">  svg_fill: (str) green
-</span><span style="color:#888">  svg_stroke: (str) blue
-</span><span style="color:#888">  svg_stroke-width: (str) 0.1mm
-</span><span style="color:#888">  vp_color: (color) #0000ff
-</span><span style="color:#888">  vp_pen_width: (float) 0.37795296000000006
-</span></code></pre></div><img src="/vpype_19/read_attr_example.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype <span class="nb">read</span> --attr stroke --attr stroke-width example.svg proplist --layer all show
+</span></span><span class="line"><span class="cl"><span class="go">listing 5 properties for layer 1
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_fill: (str) green
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke: (str) red
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke-width: (str) 0.5mm
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_color: (color) #ff0000
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_pen_width: (float) 1.8897648
+</span></span></span><span class="line"><span class="cl"><span class="go">listing 5 properties for layer 2
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_fill: (str) green
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke: (str) blue
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke-width: (str) 0.5mm
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_color: (color) #0000ff
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_pen_width: (float) 1.8897648
+</span></span></span><span class="line"><span class="cl"><span class="go">listing 5 properties for layer 3
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_fill: (str) green
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke: (str) blue
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke-width: (str) 0.1mm
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_color: (color) #0000ff
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_pen_width: (float) 0.37795296000000006
+</span></span></span></code></pre></div><img src="/vpype_19/read_attr_example.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>In this case, <code>read</code> creates one layer per unique combination of <code>stroke</code> and <code>stroke-width</code> attribute, resulting in a total of three layers, each assigned with the correct properties, and correctly displayed by <code>show</code>.</p>
 <h3 id="source-files">Source files</h3>
 
@@ -1208,40 +1216,40 @@ show
 
 <p>The idea of the <code>vp_source</code> and <code>vp_sources</code> properties is to keep track of the files from which the content of the pipeline originates from. The <code>vp_source</code> property is a single path, which is overwritten by the last command importing from a file. The <code>vp_sources</code> property is a <a href="https://docs.python.org/3/tutorial/datastructures.html#sets">set</a> of <em>all</em> source files encountered so far. Both properties are <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib.Path</code></a> instances.</p>
 <p>This is, for example, what happens when using <code>read</code> twice:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype <span style="color:#0086b3">read</span> machine_typography_01_3.svg <span style="color:#0086b3">read</span> machine_typography_02_3.svg proplist -g
-<span style="color:#888">listing 5 global properties
-</span><span style="color:#888">  svg_fill: (str) black
-</span><span style="color:#888">  svg_stroke: (str) none
-</span><span style="color:#888">  vp_page_size: (tuple) (396.850608, 559.3703808000001)
-</span><span style="color:#888">  vp_source: (PosixPath) /private/tmp/MT/machine_typography_02_3.svg
-</span><span style="color:#888">  vp_sources: (set) {PosixPath(&#39;/private/tmp/MT/machine_typography_01_3.svg&#39;), PosixPath(&#39;/private/tmp/MT/machine_typography_02_3.svg&#39;)}
-</span></code></pre></div><p>Here, <code>vp_source</code> points to the file read by the last <code>read</code> command, but <code>vp_sources</code> contains all two source files.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype <span class="nb">read</span> machine_typography_01_3.svg <span class="nb">read</span> machine_typography_02_3.svg proplist -g
+</span></span><span class="line"><span class="cl"><span class="go">listing 5 global properties
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_fill: (str) black
+</span></span></span><span class="line"><span class="cl"><span class="go">  svg_stroke: (str) none
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_page_size: (tuple) (396.850608, 559.3703808000001)
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_source: (PosixPath) /private/tmp/MT/machine_typography_02_3.svg
+</span></span></span><span class="line"><span class="cl"><span class="go">  vp_sources: (set) {PosixPath(&#39;/private/tmp/MT/machine_typography_01_3.svg&#39;), PosixPath(&#39;/private/tmp/MT/machine_typography_02_3.svg&#39;)}
+</span></span></span></code></pre></div><p>Here, <code>vp_source</code> points to the file read by the last <code>read</code> command, but <code>vp_sources</code> contains all two source files.</p>
 <p>Currently, <code>read</code> is the only command which sets these variables, but the idea is that any command involved with reading a file (SVG or otherwise) should set these properties, including plug-ins such as <a href="https://github.com/plottertools/hatched">hatched</a>, <a href="https://github.com/serycjon/vpype-flow-imager">flow imager</a>, or <a href="https://github.com/EmbroidePy/vpype-embroidery">vpype-embroidery</a>.</p>
 <p>One of the most common use case is to name the output file after the input file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype flow_img <span style="color:#000;font-weight:bold">[</span>...<span style="color:#000;font-weight:bold">]</span> my_image.png write <span style="color:#d14">&#34;{vp_name.stem}_converted.svg&#34;</span>
-</code></pre></div><p>Note the use of a property substitution pattern, which brings us to the next topic.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype flow_img <span class="o">[</span>...<span class="o">]</span> my_image.png write <span class="s2">&#34;{vp_name.stem}_converted.svg&#34;</span>
+</span></span></code></pre></div><p>Note the use of a property substitution pattern, which brings us to the next topic.</p>
 <h3 id="property-substitution">Property substitution</h3>
 
 <blockquote class="extract">
   <p><ul>
 <li>
 <p>Added <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#property-substitution">property substitution</a> to CLI user input (#395)</p>
-<p>The input provided to most commands' arguments and options may now contain substitution patterns which will be replaced by the corresponding property value. Property substitution patterns are marked with curly braces (e.g. <code>{property_name}</code>) and support the same formatting capabilities as the Python&rsquo;s <a href="https://docs.python.org/3/library/string.html#formatstrings"><code>format()</code> function</a>.</p>
+<p>The input provided to most commands&rsquo; arguments and options may now contain substitution patterns which will be replaced by the corresponding property value. Property substitution patterns are marked with curly braces (e.g. <code>{property_name}</code>) and support the same formatting capabilities as the Python&rsquo;s <a href="https://docs.python.org/3/library/string.html#formatstrings"><code>format()</code> function</a>.</p>
 </li>
 </ul>
 </p>
 </blockquote>
 
-<p>This is where things start becoming &ldquo;meta&rdquo;! 🤯</p>
+<p>This is where things start becoming &ldquo;meta&rdquo;! &#x1f92f;</p>
 <p>As shown in the previous example, the value of a property may now be used anywhere as input using property substitution patterns.</p>
 <p>Here is another example where the full path of the input file is drawn and displayed:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype <span style="color:#0086b3">read</span> example.svg text -p 0.5cm 0.5cm <span style="color:#d14">&#34;{vp_source}&#34;</span> show
-</code></pre></div><img src="/vpype_19/prop_subst.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype <span class="nb">read</span> example.svg text -p 0.5cm 0.5cm <span class="s2">&#34;{vp_source}&#34;</span> show
+</span></span></code></pre></div><img src="/vpype_19/prop_subst.png"width="40%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>Again, <code>vp_source</code> is a <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib.Path</code></a> instance, so <code>{vp_source.name}</code> (file name) or <code>{vp_source.stem}</code> (file name without extension) could be used instead.</p>
 <p>Multiple substitution patterns can be combined and mixed with regular text. For example, this creates an output file in the same directory as, and named after, the input file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ vpype <span style="color:#0086b3">read</span> example.svg linesort <span style="color:#d14">\
-</span><span style="color:#d14"></span>    write <span style="color:#d14">&#34;{vp_source.parent}/{vp_source.stem}_optimised.svg&#34;</span>
-</code></pre></div><p>Of course, when using <em>vpype</em> interactively, it&rsquo;s easier to simply spell out the output file name. Instead, this kind of mechanism makes it considerably easier to write generic, reusable <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#wrapping-a-vpype-pipeline-in-a-shell-script">shell scripts</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ vpype <span class="nb">read</span> example.svg linesort <span class="se">\
+</span></span></span><span class="line"><span class="cl">    write <span class="s2">&#34;{vp_source.parent}/{vp_source.stem}_optimised.svg&#34;</span>
+</span></span></code></pre></div><p>Of course, when using <em>vpype</em> interactively, it&rsquo;s easier to simply spell out the output file name. Instead, this kind of mechanism makes it considerably easier to write generic, reusable <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#wrapping-a-vpype-pipeline-in-a-shell-script">shell scripts</a>.</p>
 <p>Note that, since property substitution internally relies on Python&rsquo;s <a href="https://docs.python.org/3/library/string.html#formatstrings"><code>str.format()</code></a> function, the number formatting mini-language is available as well (e.g. <code>{vp_pen_width:.02f}</code>). See the <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#property-substitution">documentation</a> for some examples.</p>
 <p>Now, taking a step back, this feature is neat indeed, but its usefulness turns out to be limited in many non-trivial, real-world scenarios. I had hoped it would unlock several workflows I had in mind, but it just did not - or not elegantly enough. So much so that I even considered dropping the feature altogether.</p>
 <p>This was a bit frustrating, to say the least. And ultimately lead to what is the next big chapter of this release.</p>
@@ -1285,8 +1293,7 @@ show
 <li>Commands inside the block now have access to the current layer structure and its metadata.</li>
 </ul>
 </li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>Block processors hardly got any love since the first release of <em>vpype</em> and, as far as I can tell, weren&rsquo;t used much - if at all - due to their limitations. Properties and expressions completely reverse this situation and block processors are now where the magic happens. The changes above lay the ground work for this.</p>
@@ -1323,44 +1330,44 @@ show
 
 <p>That&rsquo;s two new block processor commands, and another two finally coming to life, plus a few changes to make them work better with real-world workflows.</p>
 <p>One of the key changes is that block processors now set temporary expression variables (prefixed with <code>_</code>) that can be used in the nested pipeline. They are listed in each command&rsquo;s help text:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype grid --help
-<span style="color:#888">Usage: vpype grid [OPTIONS] NX NY
-</span><span style="color:#888"></span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span><span style="color:#888">  Creates a NX by NY grid of geometry
-</span><span style="color:#888"></span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span><span style="color:#888">  [...]
-</span><span style="color:#888"></span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span><span style="color:#888">  The following variables are set by `grid` and available for expressions:
-</span><span style="color:#888"></span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span><span style="color:#888">      _nx: number of columns (NX)
-</span><span style="color:#888">      _ny: number of rows (NY)
-</span><span style="color:#888">      _n: total number of cells (NX*NY)
-</span><span style="color:#888">      _x: current column (0 to NX-1)
-</span><span style="color:#888">      _y: current row (0 to NY-1)
-</span><span style="color:#888">      _i: current cell (0 to _n-1)
-</span><span style="color:#888">  
-</span><span style="color:#888">  [...]
-</span></code></pre></div><p>Another novelty is the introduction of two new block processor commands:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype grid --help
+</span></span><span class="line"><span class="cl"><span class="go">Usage: vpype grid [OPTIONS] NX NY
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">  Creates a NX by NY grid of geometry
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">  [...]
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">  The following variables are set by `grid` and available for expressions:
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">      _nx: number of columns (NX)
+</span></span></span><span class="line"><span class="cl"><span class="go">      _ny: number of rows (NY)
+</span></span></span><span class="line"><span class="cl"><span class="go">      _n: total number of cells (NX*NY)
+</span></span></span><span class="line"><span class="cl"><span class="go">      _x: current column (0 to NX-1)
+</span></span></span><span class="line"><span class="cl"><span class="go">      _y: current row (0 to NY-1)
+</span></span></span><span class="line"><span class="cl"><span class="go">      _i: current cell (0 to _n-1)
+</span></span></span><span class="line"><span class="cl"><span class="go">  
+</span></span></span><span class="line"><span class="cl"><span class="go">  [...]
+</span></span></span></code></pre></div><p>Another novelty is the introduction of two new block processor commands:</p>
 <ul>
 <li>The <code>forfile</code> command accepts a pathname pattern (e.g. <code>*.svg</code>) and executes the nested pipeline for each of the paths it expends into. It makes things like <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#batch-processing-multiple-svgs-with-forfile">batch processing files</a>, <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#merge-multiple-svgs-into-a-multilayer-file">merging multiple SVGs into a multilayer file</a>, or <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#laying-out-multiple-svgs-on-a-grid">laying out multiple files on a grid</a> a breeze.</li>
 <li>The <code>forlayer</code> command executes the nested pipeline for each of the exising layers, which is useful, e.g., to <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#saving-each-layer-as-a-separate-file">export one file per layer</a>.</li>
 </ul>
 <p>Checks the related <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#blocks">documentation</a> for more details.</p>
 <p>This example, taken from the <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#laying-out-multiple-svgs-on-a-grid">grid layout recipe</a>, demonstrates best what <em>vpype</em> 1.9 is about:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ vpype <span style="color:#d14">\
-</span><span style="color:#d14"></span>   <span style="color:#0086b3">eval</span> <span style="color:#d14">&#34;files=glob(&#39;*.svg&#39;)&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>   <span style="color:#0086b3">eval</span> <span style="color:#d14">&#34;cols=6; rows=ceil(len(files)/cols)&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>   <span style="color:#0086b3">eval</span> <span style="color:#d14">&#34;names={};n=100&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>   grid -o 10cm 15cm <span style="color:#d14">&#34;%cols%&#34;</span> <span style="color:#d14">&#34;%rows%&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>       <span style="color:#0086b3">read</span> --no-fail <span style="color:#d14">&#34;%files[_i] if _i &lt; len(files) else &#39;&#39;%&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>       layout -m 0.5cm 10x15cm <span style="color:#d14">\
-</span><span style="color:#d14"></span>       forlayer <span style="color:#d14">\
-</span><span style="color:#d14"></span>           <span style="color:#0086b3">eval</span> <span style="color:#d14">&#34;%if _name not in names: names[_name] = n; n = n+1%&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>           lmove %_lid% <span style="color:#d14">&#34;%names[_name]%&#34;</span> <span style="color:#d14">\
-</span><span style="color:#d14"></span>       end <span style="color:#d14">\
-</span><span style="color:#d14"></span>   end <span style="color:#d14">\
-</span><span style="color:#d14"></span>   write combined.svg
-</code></pre></div><p>It creates a grid layout from multiple SVG files, combining layers using their name (e.g. all &ldquo;yellow&rdquo; layers in input files are merged in a single &ldquo;yellow&rdquo; layer in the output file). Check the <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#laying-out-multiple-svgs-on-a-grid">recipe</a> for a detailed explanation.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ vpype <span class="se">\
+</span></span></span><span class="line"><span class="cl">   <span class="nb">eval</span> <span class="s2">&#34;files=glob(&#39;*.svg&#39;)&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">   <span class="nb">eval</span> <span class="s2">&#34;cols=6; rows=ceil(len(files)/cols)&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">   <span class="nb">eval</span> <span class="s2">&#34;names={};n=100&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">   grid -o 10cm 15cm <span class="s2">&#34;%cols%&#34;</span> <span class="s2">&#34;%rows%&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">       <span class="nb">read</span> --no-fail <span class="s2">&#34;%files[_i] if _i &lt; len(files) else &#39;&#39;%&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">       layout -m 0.5cm 10x15cm <span class="se">\
+</span></span></span><span class="line"><span class="cl">       forlayer <span class="se">\
+</span></span></span><span class="line"><span class="cl">           <span class="nb">eval</span> <span class="s2">&#34;%if _name not in names: names[_name] = n; n = n+1%&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">           lmove %_lid% <span class="s2">&#34;%names[_name]%&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">       end <span class="se">\
+</span></span></span><span class="line"><span class="cl">   end <span class="se">\
+</span></span></span><span class="line"><span class="cl">   write combined.svg
+</span></span></code></pre></div><p>It creates a grid layout from multiple SVG files, combining layers using their name (e.g. all &ldquo;yellow&rdquo; layers in input files are merged in a single &ldquo;yellow&rdquo; layer in the output file). Check the <a href="https://vpype.readthedocs.io/en/latest/cookbook.html#laying-out-multiple-svgs-on-a-grid">recipe</a> for a detailed explanation.</p>
 <p>This pipeline has it all:</p>
 <ul>
 <li>extensive use of expressions,</li>
@@ -1375,7 +1382,7 @@ show
   <p><strong>Note</strong>: This is the last version of <em>vpype</em> to support Python 3.7.</p>
 </blockquote>
 
-<p>It&rsquo;s the year of the <a href="https://realpython.com/python-walrus-operator/">walrus</a> for <em>vpype</em>! 🦭</p>
+<p>It&rsquo;s the year of the <a href="https://realpython.com/python-walrus-operator/">walrus</a> for <em>vpype</em>! &#x1f9ad;</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -1385,8 +1392,8 @@ show
 </blockquote>
 
 <p>This command is useful for plotters without native support for both portrait and landscape orientations. Your plotter support only, say, landscape orientation and you want to plot a portrait-oriented file? This pipeline does the trick:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span>vpype <span style="color:#0086b3">read</span> portrait_input.svg pagerotate wrote landscape_output.svg
-</code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> vpype <span class="nb">read</span> portrait_input.svg pagerotate wrote landscape_output.svg
+</span></span></code></pre></div>
 <blockquote class="extract">
   <p><ul>
 <li>Added <code>--keep</code> option to the <code>ldelete</code> command (to delete all layers but those specified) (#383)</li>
@@ -1403,13 +1410,13 @@ show
 </p>
 </blockquote>
 
-<p><a href="https://python-poetry.org">Poetry</a> finally <a href="https://github.com/python-poetry/poetry/issues/34">supports</a> <a href="https://pip.pypa.io/en/stable/cli/pip_install/#editable-installs">editable installs</a> thanks to <a href="https://www.python.org/dev/peps/pep-0660/">PEP 660</a> 🎉</p>
+<p><a href="https://python-poetry.org">Poetry</a> finally <a href="https://github.com/python-poetry/poetry/issues/34">supports</a> <a href="https://pip.pypa.io/en/stable/cli/pip_install/#editable-installs">editable installs</a> thanks to <a href="https://www.python.org/dev/peps/pep-0660/">PEP 660</a> &#x1f389;</p>
 <p>This change is relevant when developing jointly on <em>vpype</em> and another project that depends on it (e.g. <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a>, or some plug-in). In such cases, <em>vpype</em> can now be installed in editable mode from a local checkout. Modifications made to it will immediately be available to the dependent project:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"><span style="color:#555">$ </span><span style="color:#0086b3">cd</span> my-plugin
-<span style="color:#555">$ </span><span style="color:#0086b3">source</span> venv/bin/activate
-<span style="color:#555">$ </span>git clone https://github.com/abey79/vpype ../vpype
-<span style="color:#555">$ </span>pip install -e ../vpype
-</code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> my-plugin
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">source</span> venv/bin/activate
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> git clone https://github.com/abey79/vpype ../vpype
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> pip install -e ../vpype
+</span></span></code></pre></div>
 <blockquote class="extract">
   <p><ul>
 <li>Fixed an issue with the <code>random</code> command when using non-square area (#395)</li>
@@ -1417,7 +1424,7 @@ show
 </p>
 </blockquote>
 
-<p>That&rsquo;s a two-year-old bug I can&rsquo;t believe I hadn&rsquo;t seen before 🙄 (I use <code>random</code> <em>a lot</em> when testing out stuff during development.)</p>
+<p>That&rsquo;s a two-year-old bug I can&rsquo;t believe I hadn&rsquo;t seen before &#x1f644; (I use <code>random</code> <em>a lot</em> when testing out stuff during development.)</p>
 
 <blockquote class="extract">
   <p><ul>
@@ -1434,16 +1441,15 @@ show
 <li>Moved all CLI-related APIs from <code>vpype</code> to <code>vpype_cli</code> (#388)</li>
 <li>Updated the block processor API (breaking change) (#395)</li>
 <li>&hellip;</li>
-</ul>
-</p>
+</ul></p>
 </blockquote>
 
 <p>This release comes with scores of changes at the API level (to many to list here). Two of these changes deserve a note though.</p>
 <p>First, a fair amount of infrastructure used by the <em>vpype</em> CLI (e.g. the <code>@generator</code> decorator and friends) used to reside in the <code>vpype</code> package instead of <code>vpype_cli</code>. This is not ideal for many reasons and I&rsquo;m moving away from it. <code>vpype</code> should be a &ldquo;pure&rdquo; library, whereas <code>vpype_cli</code> should contain everything needed for its CLI (and for plug-ins). These are not yet breaking changes but will generate deprecation warnings with most plug-ins. I will ensure that they are fixed ASAP.</p>
 <p>Secondly, as part of the block processor overhaul, the <code>@block_processor</code> decorator had breaking changes without backward-compatible deprecation. I am not aware of any third-party code actually using it, so this shouldn&rsquo;t cause any issue.</p>
 <h2 id="whats-next">What&rsquo;s next?</h2>
-<p>Congrats if you got this far! 😲🏆</p>
-<p>I hope you&rsquo;ll enjoy <em>vpype</em> 1.9 as much as I sweated preparing it. 😅</p>
+<p>Congrats if you got this far! &#x1f632;&#x1f3c6;</p>
+<p>I hope you&rsquo;ll enjoy <em>vpype</em> 1.9 as much as I sweated preparing it. &#x1f605;</p>
 <p>Feedback is welcome, via <a href="https://github.com/abey79/vpype/discussions">discussions</a> for support/suggestions or <a href="https://github.com/abey79/vpype/issues">issues</a> for bugs. As always, I hang out on the <a href="https://drawingbots.net">drawingbots.net</a>&rsquo;s <a href="https://discord.com/invite/XHP3dBg">Discord server</a> and am available for a chat.</p>
 <p>Contributions are most welcome too, and the documentation is one area where help is always beneficial. I&rsquo;ve gathered a few ideas of what can be done <a href="https://github.com/abey79/vpype/issues/400">here</a>.</p>
 <p>To conclude, here are my probable areas of focus for the coming weeks/months:</p>
@@ -1452,10 +1458,9 @@ show
 <li>Property-related stuff must be ported to <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a>, including a nice API to set layer name, color, pen-width, etc.</li>
 <li>The next big topic for <em>vpype</em> is its UX. At least, I want to improve the look and usability of the integrated help (using the brand new <a href="https://github.com/ewels/rich-click">rich-click</a> project), and add some visual feedback during execution.</li>
 <li>With support for Python 3.7 dropped, compatibility with Python 3.10 is now on the menu.</li>
-<li>Whatever user feedback might steer my attention to 😉</li>
+<li>Whatever user feedback might steer my attention to &#x1f609;</li>
 </ul>
 ]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

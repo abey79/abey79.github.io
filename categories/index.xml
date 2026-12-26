@@ -5,11 +5,13 @@
     <link>https://bylr.info/categories/</link>
     <description>Recent content in Categories on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright><atom:link href="https://bylr.info/categories/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <atom:link href="https://bylr.info/categories/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

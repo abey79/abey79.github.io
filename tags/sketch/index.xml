@@ -5,22 +5,24 @@
     <link>https://bylr.info/tags/sketch/</link>
     <description>Recent content in sketch on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Thu, 28 Apr 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/sketch/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <lastBuildDate>Thu, 28 Apr 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bylr.info/tags/sketch/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Sketch: fill test pattern generator</title>
       <link>https://bylr.info/articles/2022/04/28/sketch-fill-test/</link>
       <pubDate>Thu, 28 Apr 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/04/28/sketch-fill-test/</guid>
-      <description>Hatch fills or pixel art plotting requires a rather precise estimate of your particular pen/paper combo&amp;rsquo;s stroke width.
-For example, this test pixel art plot would benefit from a slightly thinner pitch to avoid the visible overlap between neighbouring lines:
-There is no way around experience to find the optimal pitch. I&amp;rsquo;ve created the fill_test sketch to create custom charts with test patterns precisely tuned to the pen of interest. There is indeed no point to testing a rotring isograph .</description>
+      <description>&lt;p&gt;Hatch fills or &lt;a href=&#34;https://github.com/abey79/vpype-pixelart&#34;&gt;pixel art&lt;/a&gt; plotting requires a rather precise estimate of your particular pen/paper combo&amp;rsquo;s stroke width.&lt;/p&gt;
+&lt;p&gt;For example, this test pixel art plot would benefit from a slightly thinner pitch to avoid the visible overlap between neighbouring lines:&lt;/p&gt;
+&lt;img src=&#34;https://bylr.info/sketch-fill-test/obama.jpg&#34;alt=&#34;plotted obama pixelart with visibly overlap between neighbouring lines&#34;width=&#34;450px&#34;style=&#34;display:block;margin-left:auto;margin-right:auto&#34;/&gt;
+&lt;p&gt;There is no way around experience to find the optimal pitch. I&amp;rsquo;ve created the &lt;a href=&#34;https://github.com/abey79/sketches/tree/master/fill_test&#34;&gt;&lt;code&gt;fill_test&lt;/code&gt;&lt;/a&gt; sketch to create custom charts with test patterns precisely tuned to the pen of interest. There is indeed no point to testing a rotring isograph .35mm pen with a generic 0.1mm to 1.0mm chart.&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p>Hatch fills or <a href="https://github.com/abey79/vpype-pixelart">pixel art</a> plotting requires a rather precise estimate of your particular pen/paper combo&rsquo;s stroke width.</p>
 <p>For example, this test pixel art plot would benefit from a slightly thinner pitch to avoid the visible overlap between neighbouring lines:</p>
 <img src="/sketch-fill-test/obama.jpg"alt="plotted obama pixelart with visibly overlap between neighbouring lines"width="450px"style="display:block;margin-left:auto;margin-right:auto"/>
@@ -31,9 +33,8 @@ There is no way around experience to find the optimal pitch. I&amp;rsquo;ve crea
 <p>Here is an example with a rotring isograph .35mm in my notebook, which has a slight propensity for ink soaking. For this combo, fills with .4mm pitch yield the best results:</p>
 <img src="/sketch-fill-test/example.jpg"alt="example of plotted fill test patterns"width="450px"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>To use the sketch, download or clone my <a href="https://github.com/abey79/sketches">sketches</a> repository and execute the sketch using your existing <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a> installation:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ vsk run path/to/sketchs/fill_test
-</code></pre></div>]]></content:encoded>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ vsk run path/to/sketchs/fill_test
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

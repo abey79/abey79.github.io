@@ -5,27 +5,27 @@
     <link>https://bylr.info/tags/doit/</link>
     <description>Recent content in doit on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Thu, 22 Dec 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/doit/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <lastBuildDate>Thu, 22 Dec 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bylr.info/tags/doit/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Project: the Automatic #plotloop Machine</title>
       <link>https://bylr.info/articles/2022/12/22/automatic-plotloop-machine/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/12/22/automatic-plotloop-machine/</guid>
       <description>Deep dive into the internals of my Automatic #plotloop Machine.</description>
       <content:encoded><![CDATA[<h2 id="whats-this">What&rsquo;s this?</h2>
 <p>I recently built an &ldquo;Automatic #plotloop Machine&rdquo;, named after the common <a href="https://mastodon.social/tags/plotloop">social</a> <a href="https://twitter.com/hashtag/plotloop">media</a> hashtag for these animations made of individually plotted frames. This article is a thorough description of the project, covering both hardware and software aspects.</p>
 <p>First, here is a video:</p>
-
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-  <iframe src="https://www.youtube.com/embed/w_PPPImmEN8" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allowfullscreen title="The Automatic #plotloop Machine"></iframe>
-</div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/w_PPPImmEN8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="The Automatic #plotloop Machine"></iframe>
+		</div>
 
 <br/>
 <p>So, this is all very nice, but why does this article need to be more than <em>six thousand five hundred word long</em>?! Sure, the machine&rsquo;s neat, but it&rsquo;s not like <em>everyone</em> wants to make one, right?</p>
@@ -52,7 +52,7 @@
 <li>An 80-mm paper feeder contraption made of <a href="https://www.lego.com/themes/technic">LEGO Technic</a> and a stepper motor.</li>
 <li>A Manfrotto <a href="https://www.bhphotovideo.com/c/product/761822-REG/Manfrotto_ML840H_Maxima_84_LED_Panel.htm">ML840H On-Camera LED light</a>, held by a couple of umbrella swivel adapters and a <a href="https://www.bhphotovideo.com/c/product/1175618-REG/phottix_ph86315_multi_clamp.html">Phottix Multi Clamp</a>.</li>
 </ol>
-<p>Clearly, having a bunch of photography-related gear around is convenient for this kind of project! 😄</p>
+<p>Clearly, having a bunch of photography-related gear around is convenient for this kind of project! &#x1f604;</p>
 <p>Here is a schematics view of the same setup:</p>
 <img src="/automatic-plotloop-machine/schematic.png"alt="schematic view of my automated plotloop setup"width="100%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>The most salient aspect is the use of two Raspberry Pis. This is entirely unnecessary&mdash;a single RPi would be entirely sufficient. This arrangement happened to be more convenient for me because my plotting station already includes a RPi (with hostname <code>axidraw.local</code>) for my day-to-day use of the AxiDraw.</p>
@@ -118,8 +118,8 @@
 <li>You computer must &ldquo;know&rdquo; which username to use when connecting to a given RPi.</li>
 </ol>
 <p>For key-based authentication, you must first generate a public/private key pair on your computer (if you haven&rsquo;t done so already). This is done using the following command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">ssh-keygen
-</code></pre></div><p>You&rsquo;ll need to answer a few questions, which can all be left as default. This will create two files in your home directory:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">ssh-keygen
+</span></span></code></pre></div><p>You&rsquo;ll need to answer a few questions, which can all be left as default. This will create two files in your home directory:</p>
 <ul>
 <li>The private key: <code>~/.ssh/id_rsa</code></li>
 <li>The public key: <code>~/.ssh/id_rsa.pub</code></li>
@@ -130,9 +130,9 @@
 <img src="/automatic-plotloop-machine/rpi-imager.png"width="60%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>Again, note that the content of your <em>public</em> key (<code>~/.ssh/id_rsa.pub</code>) should be pasted in the relevant field.</p>
 <p>Finally, you need to tell your computer&rsquo;s SSH that user <code>pi</code> (or whichever you chose) should be used by default when connecting to the given RPi. Create the <code>~/.ssh/config</code> file if needed, and add the following content:</p>
-<pre tabindex="0"><code class="language-ssh-config" data-lang="ssh-config">Host axidraw.local
-    User pi
-</code></pre><p>This tells your computer&rsquo;s SSH to default to the username <code>pi</code> whenever it connects to <code>axidraw.local</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ssh-config" data-lang="ssh-config"><span class="line"><span class="cl"><span class="k">Host</span> <span class="sr">axidraw.local</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">User</span> <span class="s">pi</span>
+</span></span></code></pre></div><p>This tells your computer&rsquo;s SSH to default to the username <code>pi</code> whenever it connects to <code>axidraw.local</code>.</p>
 <p>If you already have a working RPi image, and you don&rsquo;t want to recreate one from scratch, you can do the same configurations manually as follows:</p>
 <ul>
 <li>Check <a href="https://linuxhint.com/setup-wifi-raspberry-pi/">this article</a> for Wi-Fi configuration.</li>
@@ -141,98 +141,98 @@
 <li>Change the hostname by running <code>sudo raspi-config</code>. The configuration is in the Network Options menu.</li>
 </ul>
 <p>Here are the cool things that you can now do remotely without entering a password:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">scp file.svg axidraw.local:          <span style="color:#998;font-style:italic"># copy a local file to your remote user directory</span>
-scp file.svg axidraw.local:files/    <span style="color:#998;font-style:italic"># copy a local file the remote ~/files/ directory</span>
-scp axidraw.local:files/file.svg ./  <span style="color:#998;font-style:italic"># copy a remote file locally</span>
-
-ssh axidraw.local     <span style="color:#998;font-style:italic"># log to your remote RPi</span>
-ssh axidraw.local ls  <span style="color:#998;font-style:italic"># list the files in your home directory</span>
-
-cat my_file.svg | ssh axidraw.local axicli -L <span style="color:#099">2</span> -d <span style="color:#099">37</span> -u <span style="color:#099">60</span> -N -m plot   <span style="color:#998;font-style:italic"># plot a file!</span>
-</code></pre></div><p>This last one is particularly nice. SSH allows you to pipe the output of a local command (here <code>cat</code> just outputs the contents of <code>my_file.svg</code>) into a remote command&rsquo;s input. This is a very powerful combination that I use for this project.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">scp file.svg axidraw.local:          <span class="c1"># copy a local file to your remote user directory</span>
+</span></span><span class="line"><span class="cl">scp file.svg axidraw.local:files/    <span class="c1"># copy a local file the remote ~/files/ directory</span>
+</span></span><span class="line"><span class="cl">scp axidraw.local:files/file.svg ./  <span class="c1"># copy a remote file locally</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">ssh axidraw.local     <span class="c1"># log to your remote RPi</span>
+</span></span><span class="line"><span class="cl">ssh axidraw.local ls  <span class="c1"># list the files in your home directory</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">cat my_file.svg <span class="p">|</span> ssh axidraw.local axicli -L <span class="m">2</span> -d <span class="m">37</span> -u <span class="m">60</span> -N -m plot   <span class="c1"># plot a file!</span>
+</span></span></code></pre></div><p>This last one is particularly nice. SSH allows you to pipe the output of a local command (here <code>cat</code> just outputs the contents of <code>my_file.svg</code>) into a remote command&rsquo;s input. This is a very powerful combination that I use for this project.</p>
 <h3 id="controlling-the-camera-and-the-feeder">Controlling the camera and the feeder</h3>
 <p>The <code>campi.local</code> Raspberry Pi has two missions: taking a picture of the frame after it is drawn, and run the motor to feed blank paper for the next frame. One of the easiest ways to make these functionalities remote controllable is to run a small HTTP server with two end-points, one for each task.</p>
 <p>This is <em>really</em> easy to do with <a href="https://fastapi.tiangolo.com">FastAPI</a> (<a href="https://flask.palletsprojects.com/">Flask</a> would also work just as well). The corresponding code is available <a href="https://github.com/abey79/sketches/tree/master/world/campi">here</a>, along with a <code>requirements.txt</code> file listing the required packages.</p>
 <h4 id="taking-pictures">Taking pictures</h4>
 <p>For illustration, here is a shortened version with only the image acquisition part:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">fastapi</span> <span style="color:#000;font-weight:bold">import</span> FastAPI
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">fastapi.responses</span> <span style="color:#000;font-weight:bold">import</span> FileResponse
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">picamera2</span> <span style="color:#000;font-weight:bold">import</span> Picamera2
-
-<span style="color:#998;font-style:italic"># create a FastAPI server</span>
-app <span style="color:#000;font-weight:bold">=</span> FastAPI()
-
-<span style="color:#998;font-style:italic"># setup and start the Pi camera for still frame acquisition</span>
-picam2 <span style="color:#000;font-weight:bold">=</span> Picamera2()
-still_config <span style="color:#000;font-weight:bold">=</span> picam2<span style="color:#000;font-weight:bold">.</span>create_still_configuration(controls<span style="color:#000;font-weight:bold">=</span>{<span style="color:#d14">&#34;ExposureValue&#34;</span>: <span style="color:#099">0</span>})
-picam2<span style="color:#000;font-weight:bold">.</span>configure(still_config)
-picam2<span style="color:#000;font-weight:bold">.</span>start()
-
-<span style="color:#998;font-style:italic"># create a GET endpoint accepting a &#34;ev&#34; parameter and returning a JPG file</span>
-<span style="color:#3c5d5d;font-weight:bold">@app</span><span style="color:#000;font-weight:bold">.</span>get(<span style="color:#d14">&#34;/img/&#34;</span>)
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">get_picture</span>(ev: <span style="color:#0086b3">int</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0</span>):
-    picam2<span style="color:#000;font-weight:bold">.</span>set_controls({<span style="color:#d14">&#34;ExposureValue&#34;</span>: ev})
-    array <span style="color:#000;font-weight:bold">=</span> picam2<span style="color:#000;font-weight:bold">.</span>capture_file(<span style="color:#d14">&#34;/tmp/temp.jpg&#34;</span>)
-    <span style="color:#000;font-weight:bold">return</span> FileResponse(<span style="color:#d14">&#34;/tmp/temp.jpg&#34;</span>, media_type<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;image/jpeg&#34;</span>)
-</code></pre></div><p>All it takes to run the server is to the following command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">uvicorn campi:app --host campi.local --port <span style="color:#099">8000</span>
-</code></pre></div><p><a href="https://www.uvicorn.org">Uvicorn</a> is a web server implementation fo Python uses FastAPI (in our case) to handle web requests. Here, <code>campi:app</code> tells Uvicorn to use the <code>app</code> object in the <code>campi</code> module (assuming our file is named <code>campi.py</code>).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">fastapi</span> <span class="kn">import</span> <span class="n">FastAPI</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">fastapi.responses</span> <span class="kn">import</span> <span class="n">FileResponse</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">picamera2</span> <span class="kn">import</span> <span class="n">Picamera2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># create a FastAPI server</span>
+</span></span><span class="line"><span class="cl"><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># setup and start the Pi camera for still frame acquisition</span>
+</span></span><span class="line"><span class="cl"><span class="n">picam2</span> <span class="o">=</span> <span class="n">Picamera2</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">still_config</span> <span class="o">=</span> <span class="n">picam2</span><span class="o">.</span><span class="n">create_still_configuration</span><span class="p">(</span><span class="n">controls</span><span class="o">=</span><span class="p">{</span><span class="s2">&#34;ExposureValue&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="n">picam2</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">still_config</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">picam2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># create a GET endpoint accepting a &#34;ev&#34; parameter and returning a JPG file</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@app.get</span><span class="p">(</span><span class="s2">&#34;/img/&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_picture</span><span class="p">(</span><span class="n">ev</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">picam2</span><span class="o">.</span><span class="n">set_controls</span><span class="p">({</span><span class="s2">&#34;ExposureValue&#34;</span><span class="p">:</span> <span class="n">ev</span><span class="p">})</span>
+</span></span><span class="line"><span class="cl">    <span class="n">array</span> <span class="o">=</span> <span class="n">picam2</span><span class="o">.</span><span class="n">capture_file</span><span class="p">(</span><span class="s2">&#34;/tmp/temp.jpg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">FileResponse</span><span class="p">(</span><span class="s2">&#34;/tmp/temp.jpg&#34;</span><span class="p">,</span> <span class="n">media_type</span><span class="o">=</span><span class="s2">&#34;image/jpeg&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><p>All it takes to run the server is to the following command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">uvicorn campi:app --host campi.local --port <span class="m">8000</span>
+</span></span></code></pre></div><p><a href="https://www.uvicorn.org">Uvicorn</a> is a web server implementation fo Python uses FastAPI (in our case) to handle web requests. Here, <code>campi:app</code> tells Uvicorn to use the <code>app</code> object in the <code>campi</code> module (assuming our file is named <code>campi.py</code>).</p>
 <p>Note in passing how having ZeroConf setup with the RPi means that, once again, we don&rsquo;t need to mess with explicit IP addresses. (Here, specifying a <code>--host</code> other than the default <code>localhost</code> is required to allow another computer to access the server.)</p>
 <p>With the server running, any other computer on the local network can acquire a photo using the following command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">curl -s -o /tmp/test.png campi.local:8000/img/?ev<span style="color:#000;font-weight:bold">=</span><span style="color:#099">1</span>
-</code></pre></div><p>A couple of learnings from the field:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">curl -s -o /tmp/test.png campi.local:8000/img/?ev<span class="o">=</span><span class="m">1</span>
+</span></span></code></pre></div><p>A couple of learnings from the field:</p>
 <ul>
 <li>Like in the example above, I&rsquo;m using an exposure value of +1 with the #plotloop machine. This is because the white paper tend to lead to underexposure. With the code above, this parameter doesn&rsquo;t seem to have effect until after the second picture is taken. So, after starting the server, I always use the command above to have one picture taken with <code>ev=1</code> so the camera is primed when the machine actually uses it.</li>
 <li>The server can run for a long time, taking multiple hundreds of pictures (the rotating earth loop is 280-frame long). So it&rsquo;s pretty important that the <code>/img/</code> end-point doesn&rsquo;t leak any memory. Especially uncompressed-frame-sized buffers. I actually ran into this issue with the first implementation, which used a memory buffer instead of a temporary file. After messing with <a href="https://docs.python.org/3/library/tracemalloc.html"><code>tracemalloc</code></a> for a while to figure this out, it ended up being just easier to switch implementation. For my first loop with the machine, the leak would fill my RPi&rsquo;s memory and crash every 20 images or so&mdash;it was painful process to go through the whole loop!</li>
 </ul>
 <h4 id="paper-feed">Moving the motor</h4>
 <p>I use another end-point to control the feeder motor. This time, it includes a mandatory parameter in the URL: the approximate number of centimetre of paper to feed. Here is how it looks in the code:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#3c5d5d;font-weight:bold">@app</span><span style="color:#000;font-weight:bold">.</span>get(<span style="color:#d14">&#34;/motor/</span><span style="color:#d14">{cm}</span><span style="color:#d14">&#34;</span>)
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">run_motor</span>(cm: <span style="color:#0086b3">int</span>):
-	<span style="color:#000;font-weight:bold">...</span>
-</code></pre></div><p>Using this end-point is as easy as:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">curl -s campi.local:8000/motor/5
-</code></pre></div><p>The implementation is really boring. The gist of controlling a stepper motor is to toggle a GPIO up and down as many times as needed&mdash;one per step. This could easily be done manually, but I&rsquo;m using <a href="https://github.com/gavinlyonsrepo/RpiMotorLib">RpiMotorLib</a> to reduce the code to a single line. The conversion from centimetre to step count depends on your motor (mine has 400 steps per full rotation, which is fairly standard) and the feeder wheel size. I have a <a href="https://en.wikipedia.org/wiki/Magic_number_(programming)">magic number</a> in the code that I tuned by trial-and-error.</p>
-<p>It&rsquo;s worth noting that the accuracy of the feeder mechanisms is not critical for this machine because the paper isn&rsquo;t moved at all between the frame being drawn and the picture taken. The feeder has thus no impact on frame-to-frame alignment&mdash;only the plotter&rsquo;s repeatability matters here (which is a non-issue with the AxiDraw ❤️).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="nd">@app.get</span><span class="p">(</span><span class="s2">&#34;/motor/</span><span class="si">{cm}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">run_motor</span><span class="p">(</span><span class="n">cm</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">	<span class="o">...</span>
+</span></span></code></pre></div><p>Using this end-point is as easy as:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">curl -s campi.local:8000/motor/5
+</span></span></code></pre></div><p>The implementation is really boring. The gist of controlling a stepper motor is to toggle a GPIO up and down as many times as needed&mdash;one per step. This could easily be done manually, but I&rsquo;m using <a href="https://github.com/gavinlyonsrepo/RpiMotorLib">RpiMotorLib</a> to reduce the code to a single line. The conversion from centimetre to step count depends on your motor (mine has 400 steps per full rotation, which is fairly standard) and the feeder wheel size. I have a <a href="https://en.wikipedia.org/wiki/Magic_number_%28programming%29">magic number</a> in the code that I tuned by trial-and-error.</p>
+<p>It&rsquo;s worth noting that the accuracy of the feeder mechanisms is not critical for this machine because the paper isn&rsquo;t moved at all between the frame being drawn and the picture taken. The feeder has thus no impact on frame-to-frame alignment&mdash;only the plotter&rsquo;s repeatability matters here (which is a non-issue with the AxiDraw &#x2764;&#xfe0f;).</p>
 <p>Another couple of things I learned on the way:</p>
 <ul>
 <li>As mentioned earlier, the motor and the driver can generate quite a bit of heat and power consumption when active, even when not moving. That&rsquo;s why I manually toggle the ENABLE pin in the <code>motor</code> end-point. That way the motor is kept unpowered most of the time, and only activated when it must be moved.</li>
 <li>With the Raspberry Pi, it&rsquo;s important to properly shut down the GPIO sub-system when exiting your program. It avoids some errors and minimise the risk for the hardware<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>. The proper way to do this with FastAPI is to implement a shutdown event handler:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#3c5d5d;font-weight:bold">@app</span><span style="color:#000;font-weight:bold">.</span>on_event(<span style="color:#d14">&#34;shutdown&#34;</span>)
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">shutdown_event</span>():
-    GPIO<span style="color:#000;font-weight:bold">.</span>cleanup()
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="nd">@app.on_event</span><span class="p">(</span><span class="s2">&#34;shutdown&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">shutdown_event</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="n">GPIO</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</span></span></code></pre></div></li>
 </ul>
 <h3 id="using-vsketch-for-plot-loops">Using <em>vsketch</em> for plot loops</h3>
 <p>Unsurprisingly, I&rsquo;ve used <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a> to generate the animation frames. Before diving into the actual sketch I made for this article, I want to shortly digress on how to structure a sketch to produce SVGs suitable for plot loops.</p>
 <p>Here is a simple example of a plot loop sketch:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">math</span>
-<span style="color:#000;font-weight:bold">import</span> <span style="color:#555">vsketch</span>
-
-<span style="color:#000;font-weight:bold">class</span> <span style="color:#458;font-weight:bold">PlotloopSketch</span>(vsketch<span style="color:#000;font-weight:bold">.</span>SketchClass):
-    frame_count <span style="color:#000;font-weight:bold">=</span> vsketch<span style="color:#000;font-weight:bold">.</span>Param(<span style="color:#099">50</span>)
-    frame <span style="color:#000;font-weight:bold">=</span> vsketch<span style="color:#000;font-weight:bold">.</span>Param(<span style="color:#099">0</span>)
-
-    <span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">draw</span>(<span style="color:#999">self</span>, vsk: vsketch<span style="color:#000;font-weight:bold">.</span>Vsketch) <span style="color:#000;font-weight:bold">-&gt;</span> <span style="color:#000;font-weight:bold">None</span>:
-        vsk<span style="color:#000;font-weight:bold">.</span>size(<span style="color:#d14">&#34;5x5cm&#34;</span>, center<span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">False</span>)
-        vsk<span style="color:#000;font-weight:bold">.</span>scale(<span style="color:#d14">&#34;cm&#34;</span>)
-
-        radius <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">2</span>
-        vsk<span style="color:#000;font-weight:bold">.</span>circle(<span style="color:#099">2.5</span>, <span style="color:#099">2.5</span>, radius<span style="color:#000;font-weight:bold">=</span>radius)
-        angle <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">360</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>frame_count <span style="color:#000;font-weight:bold">*</span> <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>frame
-        vsk<span style="color:#000;font-weight:bold">.</span>circle(
-            <span style="color:#099">2.5</span> <span style="color:#000;font-weight:bold">+</span> radius <span style="color:#000;font-weight:bold">*</span> math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(angle)),
-            <span style="color:#099">2.5</span> <span style="color:#000;font-weight:bold">+</span> radius <span style="color:#000;font-weight:bold">*</span> math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(angle)),
-            radius<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.1</span>,
-        )
-
-    <span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">finalize</span>(<span style="color:#999">self</span>, vsk: vsketch<span style="color:#000;font-weight:bold">.</span>Vsketch) <span style="color:#000;font-weight:bold">-&gt;</span> <span style="color:#000;font-weight:bold">None</span>:
-        vsk<span style="color:#000;font-weight:bold">.</span>vpype(<span style="color:#d14">&#34;linemerge linesimplify reloop linesort&#34;</span>)
-</code></pre></div><p>This sketch (<a href="https://github.com/abey79/vsketch/tree/master/examples/basic_plotloop">available</a> in the <em>vsketch</em> <a href="https://github.com/abey79/vsketch">repository</a>) animates a small circle rotating around a larger circle<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">math</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">vsketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">PlotloopSketch</span><span class="p">(</span><span class="n">vsketch</span><span class="o">.</span><span class="n">SketchClass</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">frame_count</span> <span class="o">=</span> <span class="n">vsketch</span><span class="o">.</span><span class="n">Param</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">frame</span> <span class="o">=</span> <span class="n">vsketch</span><span class="o">.</span><span class="n">Param</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vsk</span><span class="p">:</span> <span class="n">vsketch</span><span class="o">.</span><span class="n">Vsketch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vsk</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">&#34;5x5cm&#34;</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vsk</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="s2">&#34;cm&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">radius</span> <span class="o">=</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vsk</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">radius</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">angle</span> <span class="o">=</span> <span class="mi">360</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame_count</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vsk</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">            <span class="mf">2.5</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">            <span class="mf">2.5</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">            <span class="n">radius</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">finalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vsk</span><span class="p">:</span> <span class="n">vsketch</span><span class="o">.</span><span class="n">Vsketch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">vsk</span><span class="o">.</span><span class="n">vpype</span><span class="p">(</span><span class="s2">&#34;linemerge linesimplify reloop linesort&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><p>This sketch (<a href="https://github.com/abey79/vsketch/tree/master/examples/basic_plotloop">available</a> in the <em>vsketch</em> <a href="https://github.com/abey79/vsketch">repository</a>) animates a small circle rotating around a larger circle<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>:</p>
 <img src="/automatic-plotloop-machine/demo_plotloop.gif"width="200px"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>The first noteworthy aspect is its use of the two parameters: <code>frame_count</code> and <code>frame</code>. This makes it super easy to control the animation length and generate all the frames. For example, the frames for this GIF were generated with the following command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">vsk save plotloop -m -p frame_count <span style="color:#099">13</span> -p frame 0..12
-</code></pre></div><p>(Note the use of <code>-m</code> to use all available CPU cores.)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">vsk save plotloop -m -p frame_count <span class="m">13</span> -p frame 0..12
+</span></span></code></pre></div><p>(Note the use of <code>-m</code> to use all available CPU cores.)</p>
 <p>Another key element is to use <code>center=False</code> in the initial <code>vsk.size()</code> call. Without this, <em>vsketch</em> would auto-centre every frame based on the geometry and this would result in the animation wobbling around. I actually made a similar mistake with one of my first plot loop<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>:</p>
 <img src="/automatic-plotloop-machine/columns_marie.gif"alt="plot loop of a pixelated 3d structure exhibiting wobbling due to inconsistent centring"width="200px"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>Last but not least, notice how the algorithm generates the exact same frame for <code>frame = 0</code> and <code>frame = frame_count</code><sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>. This is obviously necessary to obtain a properly looping behaviour&mdash;but is easier said than done for all but trivial examples.</p>
@@ -264,32 +264,32 @@ picam2<span style="color:#000;font-weight:bold">.</span>start()
 </ol>
 <p>For rotation, I first compute 3 angles around the X, Y, and Z axes. These angles can be manually set for testing, or generated by trigonometric functions with different frequencies. Naturally, I make sure that these function are periodic with the frame count for a properly looping behaviour.</p>
 <p>I then generate 3 rotation matrices:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">rot_x <span style="color:#000;font-weight:bold">=</span> np<span style="color:#000;font-weight:bold">.</span>array(
-    [
-        (<span style="color:#099">1</span>, <span style="color:#099">0</span>, <span style="color:#099">0</span>),
-        (<span style="color:#099">0</span>, math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_x_angle)), <span style="color:#000;font-weight:bold">-</span>math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_x_angle))),
-        (<span style="color:#099">0</span>, math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_x_angle)), math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_x_angle))),
-    ]
-)
-rot_y <span style="color:#000;font-weight:bold">=</span> np<span style="color:#000;font-weight:bold">.</span>array(
-    [
-        (math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_y_angle)), <span style="color:#099">0</span>, math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_y_angle))),
-        (<span style="color:#099">0</span>, <span style="color:#099">1</span>, <span style="color:#099">0</span>),
-        (<span style="color:#000;font-weight:bold">-</span>math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_y_angle)), <span style="color:#099">0</span>, math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_y_angle))),
-    ]
-)
-rot_z <span style="color:#000;font-weight:bold">=</span> np<span style="color:#000;font-weight:bold">.</span>array(
-    [
-        (math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_z_angle)), <span style="color:#000;font-weight:bold">-</span>math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_z_angle)), <span style="color:#099">0</span>),
-        (math<span style="color:#000;font-weight:bold">.</span>sin(math<span style="color:#000;font-weight:bold">.</span>radians(rot_z_angle)), math<span style="color:#000;font-weight:bold">.</span>cos(math<span style="color:#000;font-weight:bold">.</span>radians(rot_z_angle)), <span style="color:#099">0</span>),
-        (<span style="color:#099">0</span>, <span style="color:#099">0</span>, <span style="color:#099">1</span>),
-    ]
-)
-</code></pre></div><p>Finally, I combine them a single transformation matrix (did I mention I love NumPy?):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">rot <span style="color:#000;font-weight:bold">=</span> rot_x <span style="color:#000;font-weight:bold">@</span> rot_y <span style="color:#000;font-weight:bold">@</span> rot_z
-</code></pre></div><p>With that, rotating every single points of one of the land boundary line is just a matter of:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">rotated_line <span style="color:#000;font-weight:bold">=</span> (rot <span style="color:#000;font-weight:bold">@</span> line<span style="color:#000;font-weight:bold">.</span>T)<span style="color:#000;font-weight:bold">.</span>T
-</code></pre></div><p>Here, <code>.T</code> is used for transpose, and is needed for NumPy <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">broadcasting</a> rules to work. Remember that the actual calculation (3x3 matrix multiplication on every single points in <code>line</code>) happens in highly optimised C code, so this operation is <em>fast</em>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">rot_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_x_angle</span><span class="p">)),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_x_angle</span><span class="p">))),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_x_angle</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_x_angle</span><span class="p">))),</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">rot_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_y_angle</span><span class="p">)),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_y_angle</span><span class="p">))),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_y_angle</span><span class="p">)),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_y_angle</span><span class="p">))),</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">rot_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_z_angle</span><span class="p">)),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_z_angle</span><span class="p">)),</span> <span class="mi">0</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_z_angle</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">rot_z_angle</span><span class="p">)),</span> <span class="mi">0</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
+</span></span></code></pre></div><p>Finally, I combine them a single transformation matrix (did I mention I love NumPy?):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">rot</span> <span class="o">=</span> <span class="n">rot_x</span> <span class="o">@</span> <span class="n">rot_y</span> <span class="o">@</span> <span class="n">rot_z</span>
+</span></span></code></pre></div><p>With that, rotating every single points of one of the land boundary line is just a matter of:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">rotated_line</span> <span class="o">=</span> <span class="p">(</span><span class="n">rot</span> <span class="o">@</span> <span class="n">line</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</span></span></code></pre></div><p>Here, <code>.T</code> is used for transpose, and is needed for NumPy <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">broadcasting</a> rules to work. Remember that the actual calculation (3x3 matrix multiplication on every single points in <code>line</code>) happens in highly optimised C code, so this operation is <em>fast</em>.</p>
 <p>Cropping is actually a bit trickier because you have to account for lines that may go from the front side to the far side and back, possibly multiple times. The cropping operation on a single line may thus result in multiple &ldquo;sub-lines&rdquo;.</p>
 <p>Luckily, I had already sorted out most this for <em>vpype</em>&rsquo;s <code>crop</code> command. <em>vpype</em>&rsquo;s API includes the <code>crop_half_plane()</code> function, which crops a line at a give location along one of the X or Y axis<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup>. Adapting it to the 3rd dimension was trivial. While copy/pasting the function, I took along <code>_interpolate_crop()</code>, which deals specifically with computing the intersection of a line segment with the cropping plane.</p>
 <p>Once the land boundary lines are cropped along one dimension, it&rsquo;s a matter of drawing them using the other two dimensions using <code>vsk.polygons</code>. Which dimension is used for what is not very important since we&rsquo;re dealing with a sphere. I made it so that when rotation angles are set to 0, the (0°, 0°) lat/lon point (somewhere in the Atlantic ocean, off Ghana) is dead in the center of the rendered Earth.</p>
@@ -300,14 +300,14 @@ rot_z <span style="color:#000;font-weight:bold">=</span> np<span style="color:#0
 <p>Although <em>doit</em> is rather easy to use, it still has a tiny bit of a learning curve. If this is your first ever encounter with it, you might want to check the <a href="/articles/2022/11/10/batch-processing-doit-vpype/">introductory article</a> I recently wrote. This project takes this to a whole new level.</p>
 <p>Instead of looking at the <a href="https://github.com/abey79/sketches/blob/master/world/dodo.py"><code>dodo.py</code></a> file line by line, I&rsquo;ll first provide an overview of the workflows it implements (again, you might want to open the file in another window to follow along). Then, I&rsquo;ll go deeper into a few, hand-picked topics to highlight interesting techniques.</p>
 <h4 id="the-workflows">The workflows</h4>
-<p>The bulk of the <code>dodo.py</code> file implements two workflows using a bunch of tasks: one is to create a simulated animation based on the frames' SVG, and another to plot, photograph, post-process, and assemble the frames into the final animation.</p>
+<p>The bulk of the <code>dodo.py</code> file implements two workflows using a bunch of tasks: one is to create a simulated animation based on the frames&rsquo; SVG, and another to plot, photograph, post-process, and assemble the frames into the final animation.</p>
 <p>Here is a schematic of the workflows.</p>
 <img src="/automatic-plotloop-machine/workflows.svg"alt="box schematic illustrating the workflows implemented to run the plotloop machine"width="100%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>Let&rsquo;s review the tasks involved in creating the simulated animation:</p>
 <ul>
 <li>The <code>generate</code> task generates all the frame SVGs with a single call to <em>vsketch</em>. It is basically running some version of this command:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">vsk save . -m -p frame_count <span style="color:#099">280</span> -p frame 1..280
-</code></pre></div>The outcome of this task is one SVG file per frame, numbered from 1 to 280.</li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">vsk save . -m -p frame_count <span class="m">280</span> -p frame 1..280
+</span></span></code></pre></div>The outcome of this task is one SVG file per frame, numbered from 1 to 280.</li>
 <li>Each of the <code>simframe:XXXX</code> sub-task takes one frame SVG and convert it to a JPG with a <code>_simulated</code> prefix using <a href="https://gitlab.gnome.org/GNOME/librsvg">librsvg</a>&rsquo;s <code>rsvg-convert</code><sup id="fnref:7"><a href="#fn:7" class="footnote-ref" role="doc-noteref">7</a></sup>. The sub-tasks are named after their corresponding frame number, e.g. <code>simframe:0010</code> correspond to the frame number 10.</li>
 <li>Finally, the <code>simulate</code> task combines all the simulated frames into a single animated GIF, using <a href="https://imagemagick.org">ImageMagick</a>&rsquo;s <code>convert</code> command.</li>
 </ul>
@@ -330,9 +330,9 @@ rot_z <span style="color:#000;font-weight:bold">=</span> np<span style="color:#0
 </li>
 <li>
 <p>Each frame is then post-processed by the corresponding <code>postprocess:XXXX</code> sub-task using <code>convert</code>. It rotates the image in the correct orientation, crops it tightly around the earth, converts it to grayscale, and bumps its brightness and contrast a bit. This is the command used:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">convert frame_XXXX_plotted.jpg -rotate <span style="color:#099">270</span> -crop 1900x1900+605+785 <span style="color:#d14">\
-</span><span style="color:#d14"></span>  -colorspace Gray -brightness-contrast 5x15 frame_XXXX_postprocessed.jpg
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">convert frame_XXXX_plotted.jpg -rotate <span class="m">270</span> -crop 1900x1900+605+785 <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -colorspace Gray -brightness-contrast 5x15 frame_XXXX_postprocessed.jpg
+</span></span></code></pre></div></li>
 <li>
 <p>Finally, the <code>animation</code> task combines all post-processed frames into the final animated GIF using <code>convert</code>.</p>
 </li>
@@ -342,186 +342,184 @@ rot_z <span style="color:#000;font-weight:bold">=</span> np<span style="color:#0
 <p>Armed with this <code>dodo.py</code> file, we are now in complete control of our workflow.</p>
 <p>Here are a few example commands (I won&rsquo;t list all the output here, check my <a href="/articles/2022/11/10/batch-processing-doit-vpype/">other article</a> for a gentler introduction on how it behaves).</p>
 <p>First, <em>doit</em> always provides a list of available tasks with <code>doit list</code>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">animation     Make the animation.
-disable_xy    Disable X/Y motors
-generate      Generates golden master SVGs from the list of input files.
-plot          Plot the plotter-ready SVGs.
-postprocess   Post-process the plotted images.
-shutdown      Shutdown everything
-simframe      Simulate a frame.
-simulate      Make the simulated animation.
-toggle        Toggle pen up/down
-</code></pre></div><p>Generating the frame SVGs is a matter of:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">doit generate
-</code></pre></div><p>This is not needed though, as this task is automatically run when executing other tasks depending on it. For example, this executes <code>generate</code> (if needed) and all the <code>simframe:XXXX</code> sub-tasks to produce the simulated GIF:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">doit simulate
-</code></pre></div><p>A single simulated frame can be generated by specifying the frame number:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">doit simframe:0118
-</code></pre></div><p>This works because I chose to name sub-tasks after the corresponding (zero-padded) frame number.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">animation     Make the animation.
+</span></span><span class="line"><span class="cl">disable_xy    Disable X/Y motors
+</span></span><span class="line"><span class="cl">generate      Generates golden master SVGs from the list of input files.
+</span></span><span class="line"><span class="cl">plot          Plot the plotter-ready SVGs.
+</span></span><span class="line"><span class="cl">postprocess   Post-process the plotted images.
+</span></span><span class="line"><span class="cl">shutdown      Shutdown everything
+</span></span><span class="line"><span class="cl">simframe      Simulate a frame.
+</span></span><span class="line"><span class="cl">simulate      Make the simulated animation.
+</span></span><span class="line"><span class="cl">toggle        Toggle pen up/down
+</span></span></code></pre></div><p>Generating the frame SVGs is a matter of:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">doit generate
+</span></span></code></pre></div><p>This is not needed though, as this task is automatically run when executing other tasks depending on it. For example, this executes <code>generate</code> (if needed) and all the <code>simframe:XXXX</code> sub-tasks to produce the simulated GIF:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">doit simulate
+</span></span></code></pre></div><p>A single simulated frame can be generated by specifying the frame number:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">doit simframe:0118
+</span></span></code></pre></div><p>This works because I chose to name sub-tasks after the corresponding (zero-padded) frame number.</p>
 <p>All the frames can be generated at once by omitting the sub-task name:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">doit simframe
-</code></pre></div><p>Likewise, producing the final, plotted animation is just a matter of running the following command and waiting 9 hours 🕰:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">doit animation
-</code></pre></div><h4 id="executing-a-range-of-sub-tasks">Executing a range of sub-tasks</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">doit simframe
+</span></span></code></pre></div><p>Likewise, producing the final, plotted animation is just a matter of running the following command and waiting 9 hours 🕰:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">doit animation
+</span></span></code></pre></div><h4 id="executing-a-range-of-sub-tasks">Executing a range of sub-tasks</h4>
 <p>It is often useful to execute a range of sub-tasks. For example, early testing requires plotting, say, the first 10 frames to verify that everything works correctly. (Spoiler alert: it doesn&rsquo;t! The process must be repeated several times until all the glitches are worked out.)</p>
 <p>Thankfully, this is made very easy thanks to bash&rsquo;s <a href="https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html">brace expansion</a> syntax (it works the same with zsh and, probably, other shells<sup id="fnref:8"><a href="#fn:8" class="footnote-ref" role="doc-noteref">8</a></sup>).</p>
 <p>Here is an illustration to demonstrate the idea:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#0086b3">echo</span> <span style="color:#000;font-weight:bold">{</span>1..5<span style="color:#000;font-weight:bold">}</span>
-</code></pre></div><p>The braces with the <code>..</code> syntax are interpreted by bash as a range that needs expansion. Accordingly, the output of the above is:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell"><span style="color:#099">1</span> <span style="color:#099">2</span> <span style="color:#099">3</span> <span style="color:#099">4</span> <span style="color:#099">5</span>
-</code></pre></div><p>The good news is that it understands zero-padding:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#0086b3">echo</span> <span style="color:#000;font-weight:bold">{</span>0001..0015<span style="color:#000;font-weight:bold">}</span>
-</code></pre></div><p>This produces:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell"><span style="color:#099">0001</span> <span style="color:#099">0002</span> <span style="color:#099">0003</span> <span style="color:#099">0004</span> <span style="color:#099">0005</span> <span style="color:#099">0006</span> <span style="color:#099">0007</span> <span style="color:#099">0008</span> <span style="color:#099">0009</span> <span style="color:#099">0010</span> <span style="color:#099">0011</span> <span style="color:#099">0012</span> <span style="color:#099">0013</span> <span style="color:#099">0014</span> <span style="color:#099">0015</span>
-</code></pre></div><p>Knowing this, we can instruct <em>doit</em> to plot a specific frame range with the following command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">doit plot:<span style="color:#000;font-weight:bold">{</span>0005..0015<span style="color:#000;font-weight:bold">}</span>
-</code></pre></div><p>This expends to <code>doit plot:0005 plot:0006 plot:0007 ...</code>, which <em>doit</em> interprets as a list of tasks to be executed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">echo</span> <span class="o">{</span>1..5<span class="o">}</span>
+</span></span></code></pre></div><p>The braces with the <code>..</code> syntax are interpreted by bash as a range that needs expansion. Accordingly, the output of the above is:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="m">1</span> <span class="m">2</span> <span class="m">3</span> <span class="m">4</span> <span class="m">5</span>
+</span></span></code></pre></div><p>The good news is that it understands zero-padding:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">echo</span> <span class="o">{</span>0001..0015<span class="o">}</span>
+</span></span></code></pre></div><p>This produces:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="m">0001</span> <span class="m">0002</span> <span class="m">0003</span> <span class="m">0004</span> <span class="m">0005</span> <span class="m">0006</span> <span class="m">0007</span> <span class="m">0008</span> <span class="m">0009</span> <span class="m">0010</span> <span class="m">0011</span> <span class="m">0012</span> <span class="m">0013</span> <span class="m">0014</span> <span class="m">0015</span>
+</span></span></code></pre></div><p>Knowing this, we can instruct <em>doit</em> to plot a specific frame range with the following command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">doit plot:<span class="o">{</span>0005..0015<span class="o">}</span>
+</span></span></code></pre></div><p>This expends to <code>doit plot:0005 plot:0006 plot:0007 ...</code>, which <em>doit</em> interprets as a list of tasks to be executed.</p>
 <p>This syntax is beautifully consistent with both the single task form (<code>doit plot:0012</code>) and <em>vsketch</em>&rsquo;s <code>-p,--param</code> option (<code>vsk save -p frame 1..280</code>). It&rsquo;s also yet another shining example of how powerful terminals can be for automation.</p>
 <p>Note that, again, this is enabled by my choice of consistently naming sub-tasks after their zero-padded frame number.</p>
 <h4 id="path-management">Path management</h4>
 <p>This <code>dodo.py</code> file wrangles with a lot of different files. Each frame has up to 4 corresponding files (the original SVG, the simulated JPG, the plotted JPG, and the post-processed JPG), each with a specific suffix.</p>
 <p>A small helper class is useful to manage this complexity. Here is how it looks:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-PROJECT_DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-FRAME_COUNT <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">280</span>
-PIXELIZE <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
-PROJECT_NAME <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;world&#34;</span>
-BASENAME <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;</span><span style="color:#d14">{</span>PROJECT_NAME<span style="color:#d14">}</span><span style="color:#d14">_frame_count_</span><span style="color:#d14">{</span>FRAME_COUNT<span style="color:#d14">}</span><span style="color:#d14">_pixelize_</span><span style="color:#d14">{</span>PIXELIZE<span style="color:#d14">}</span><span style="color:#d14">&#34;</span>
-
-<span style="color:#000;font-weight:bold">class</span> <span style="color:#458;font-weight:bold">FileSpec</span>:
-    <span style="color:#000;font-weight:bold">def</span> __init__(<span style="color:#999">self</span>, frame: <span style="color:#0086b3">int</span>):
-        <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>frame <span style="color:#000;font-weight:bold">=</span> frame
-        directory <span style="color:#000;font-weight:bold">=</span> PROJECT_DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;output&#34;</span>
-
-        <span style="color:#998;font-style:italic"># vsketch doesn&#39;t add zero padding to frame number</span>
-        <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>source <span style="color:#000;font-weight:bold">=</span> directory <span style="color:#000;font-weight:bold">/</span> (BASENAME <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;_frame_</span><span style="color:#d14">{</span><span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>frame<span style="color:#d14">}</span><span style="color:#d14">.svg&#34;</span>)
-
-        <span style="color:#998;font-style:italic"># for the other file we add the zero padding to keep the order with CLI tools</span>
-        base_frame <span style="color:#000;font-weight:bold">=</span> BASENAME <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;_frame_</span><span style="color:#d14">{</span><span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>frame<span style="color:#d14">:</span><span style="color:#d14">04d</span><span style="color:#d14">}</span><span style="color:#d14">&#34;</span>
-        <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>simulated <span style="color:#000;font-weight:bold">=</span> directory <span style="color:#000;font-weight:bold">/</span> (base_frame <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_simulated.jpg&#34;</span>)
-        <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>plotted <span style="color:#000;font-weight:bold">=</span> directory <span style="color:#000;font-weight:bold">/</span> (base_frame <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_plotted.jpg&#34;</span>)
-        <span style="color:#999">self</span><span style="color:#000;font-weight:bold">.</span>postprocessed <span style="color:#000;font-weight:bold">=</span> directory <span style="color:#000;font-weight:bold">/</span> (base_frame <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_postprocessed.jpg&#34;</span>)
-
-
-FILE_SPECS <span style="color:#000;font-weight:bold">=</span> {i: FileSpec(i) <span style="color:#000;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#0086b3">range</span>(<span style="color:#099">1</span>, FRAME_COUNT <span style="color:#000;font-weight:bold">+</span> <span style="color:#099">1</span>)}
-</code></pre></div><p><code>FileSpec</code> instances are created based on a frame number, and contain all the paths related to the corresponding frame. This is easy to implement using the <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib</code></a> module from the standard library.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">PROJECT_DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">FRAME_COUNT</span> <span class="o">=</span> <span class="mi">280</span>
+</span></span><span class="line"><span class="cl"><span class="n">PIXELIZE</span> <span class="o">=</span> <span class="kc">False</span>
+</span></span><span class="line"><span class="cl"><span class="n">PROJECT_NAME</span> <span class="o">=</span> <span class="s2">&#34;world&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">BASENAME</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">PROJECT_NAME</span><span class="si">}</span><span class="s2">_frame_count_</span><span class="si">{</span><span class="n">FRAME_COUNT</span><span class="si">}</span><span class="s2">_pixelize_</span><span class="si">{</span><span class="n">PIXELIZE</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">FileSpec</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span>
+</span></span><span class="line"><span class="cl">        <span class="n">directory</span> <span class="o">=</span> <span class="n">PROJECT_DIR</span> <span class="o">/</span> <span class="s2">&#34;output&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="c1"># vsketch doesn&#39;t add zero padding to frame number</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="n">directory</span> <span class="o">/</span> <span class="p">(</span><span class="n">BASENAME</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&#34;_frame_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="si">}</span><span class="s2">.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="c1"># for the other file we add the zero padding to keep the order with CLI tools</span>
+</span></span><span class="line"><span class="cl">        <span class="n">base_frame</span> <span class="o">=</span> <span class="n">BASENAME</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&#34;_frame_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">simulated</span> <span class="o">=</span> <span class="n">directory</span> <span class="o">/</span> <span class="p">(</span><span class="n">base_frame</span> <span class="o">+</span> <span class="s2">&#34;_simulated.jpg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">plotted</span> <span class="o">=</span> <span class="n">directory</span> <span class="o">/</span> <span class="p">(</span><span class="n">base_frame</span> <span class="o">+</span> <span class="s2">&#34;_plotted.jpg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">postprocessed</span> <span class="o">=</span> <span class="n">directory</span> <span class="o">/</span> <span class="p">(</span><span class="n">base_frame</span> <span class="o">+</span> <span class="s2">&#34;_postprocessed.jpg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">FILE_SPECS</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">FileSpec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">FRAME_COUNT</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+</span></span></code></pre></div><p><code>FileSpec</code> instances are created based on a frame number, and contain all the paths related to the corresponding frame. This is easy to implement using the <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib</code></a> module from the standard library.</p>
 <p>Note that <em>vsketch</em> doesn&rsquo;t zero-pad the frame number in the SVGs it produces. This is a bit unfortunate as it messes up alphabetical ordering for most CLI tools (for example, this creates frame ordering issues when creating a GIF from a bunch of JPGs). All the other paths are constructed with zero-padding.</p>
-<p>Also notice the <code>PIXELIZE</code> global variable. Its value is forwarded as a parameter to <em>vsketch</em>, which controls whether <em>vpype-pixelize</em> should be used. As noted above, I&rsquo;ve decided against it for this project. In any case, I made sure to reflect this value in all the files' base name to avoid confusion by <em>doit</em> when changing the parameter&rsquo;s value.</p>
+<p>Also notice the <code>PIXELIZE</code> global variable. Its value is forwarded as a parameter to <em>vsketch</em>, which controls whether <em>vpype-pixelize</em> should be used. As noted above, I&rsquo;ve decided against it for this project. In any case, I made sure to reflect this value in all the files&rsquo; base name to avoid confusion by <em>doit</em> when changing the parameter&rsquo;s value.</p>
 <p>The <code>FILE_SPECS</code> global variable contains a dictionary which maps the <code>FileSpec</code> instance to the corresponding frame number. This simplifies a lot the task implementation.</p>
 <h4 id="task-dependencies">Task dependencies</h4>
 <p>As I explained in my <a href="/articles/2022/11/10/batch-processing-doit-vpype/">previous article</a>, proper handling of task targets and dependencies is key for <em>doit</em> to understand the structure of the workflows and be smart about which task must be executed when.</p>
 <p>Let&rsquo;s consider the <code>simframe:XXXX</code> sub-tasks as an example:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_simframe</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Simulate a frame.&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> frame, spec <span style="color:#000;font-weight:bold">in</span> FILE_SPECS<span style="color:#000;font-weight:bold">.</span>items():
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: <span style="color:#d14">f</span><span style="color:#d14">&#34;</span><span style="color:#d14">{</span>frame<span style="color:#d14">:</span><span style="color:#d14">04d</span><span style="color:#d14">}</span><span style="color:#d14">&#34;</span>,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;rsvg-convert -b white -h 200 </span><span style="color:#d14">{</span>spec<span style="color:#000;font-weight:bold">.</span>source<span style="color:#d14">}</span><span style="color:#d14"> &gt; </span><span style="color:#d14">{</span>spec<span style="color:#000;font-weight:bold">.</span>simulated<span style="color:#d14">}</span><span style="color:#d14">&#34;</span>,
-            ],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [spec<span style="color:#000;font-weight:bold">.</span>source],
-            <span style="color:#d14">&#34;targets&#34;</span>: [spec<span style="color:#000;font-weight:bold">.</span>simulated],
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-        }
-</code></pre></div><p>Each sub-task has the source SVG file set as <code>file_dep</code>, and the simulated JPG file as <code>targets</code>. Since this stage of the workflow is structured as sub-tasks&mdash;one sub-task per frame&mdash;each sub-task focuses on a single input and output file.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_simframe</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Simulate a frame.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">frame</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">FILE_SPECS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">frame</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;rsvg-convert -b white -h 200 </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">simulated</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">source</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">simulated</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Each sub-task has the source SVG file set as <code>file_dep</code>, and the simulated JPG file as <code>targets</code>. Since this stage of the workflow is structured as sub-tasks&mdash;one sub-task per frame&mdash;each sub-task focuses on a single input and output file.</p>
 <p>In contrast, the <code>simulate</code> task needs <em>all</em> the simulated frames to create a single animated GIF:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_simulate</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Make the simulated animation.&#34;&#34;&#34;</span>
-    file_list <span style="color:#000;font-weight:bold">=</span> [spec<span style="color:#000;font-weight:bold">.</span>simulated <span style="color:#000;font-weight:bold">for</span> spec <span style="color:#000;font-weight:bold">in</span> FILE_SPECS<span style="color:#000;font-weight:bold">.</span>values()]
-    paths <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34; &#34;</span><span style="color:#000;font-weight:bold">.</span>join(<span style="color:#0086b3">str</span>(file) <span style="color:#000;font-weight:bold">for</span> file <span style="color:#000;font-weight:bold">in</span> file_list)
-    target <span style="color:#000;font-weight:bold">=</span> PROJECT_DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;output&#34;</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;</span><span style="color:#d14">{</span>BASENAME<span style="color:#d14">}</span><span style="color:#d14">.gif&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> {
-        <span style="color:#d14">&#34;actions&#34;</span>: [<span style="color:#d14">f</span><span style="color:#d14">&#34;convert -delay 5 -loop 0 </span><span style="color:#d14">{</span>paths<span style="color:#d14">}</span><span style="color:#d14"> </span><span style="color:#d14">{</span>target<span style="color:#d14">}</span><span style="color:#d14">&#34;</span>],
-        <span style="color:#d14">&#34;file_dep&#34;</span>: file_list,
-        <span style="color:#d14">&#34;targets&#34;</span>: [target],
-        <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-    }
-</code></pre></div><p>In this case, <code>file_dep</code> contains all the simulated frames, while <code>targets</code> has the animated GIF.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_simulate</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Make the simulated animation.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">file_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">simulated</span> <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">FILE_SPECS</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">paths</span> <span class="o">=</span> <span class="s2">&#34; &#34;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">file_list</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">target</span> <span class="o">=</span> <span class="n">PROJECT_DIR</span> <span class="o">/</span> <span class="s2">&#34;output&#34;</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">BASENAME</span><span class="si">}</span><span class="s2">.gif&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&#34;convert -delay 5 -loop 0 </span><span class="si">{</span><span class="n">paths</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="n">file_list</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">target</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span></code></pre></div><p>In this case, <code>file_dep</code> contains all the simulated frames, while <code>targets</code> has the animated GIF.</p>
 <p>These snippets also illustrate how the <code>FileSpec</code> class and the <code>FILE_SPECS</code> global variable simplify the task implementation.</p>
 <h4 id="depending-on-dodopy">Depending on <code>dodo.py</code></h4>
 <p>Adding the <code>dodo.py</code> file to the dependency list might sound like a smart idea. Indeed, a modification of the <code>dodo.py</code> may potentially invalidate all generated files.</p>
 <p>In our case, this can be done in the <code>generate</code> task, on which all other tasks depend:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_generate</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Generates golden master SVGs from the list of input files.&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> {
-        <span style="color:#d14">&#34;actions&#34;</span>: [
-            (
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vsk save -n </span><span style="color:#d14">{</span>PROJECT_NAME<span style="color:#d14">}</span><span style="color:#d14"> -p frame_count </span><span style="color:#d14">{</span>FRAME_COUNT<span style="color:#d14">}</span><span style="color:#d14"> &#34;</span>
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;-p pixelize </span><span style="color:#d14">{</span>PIXELIZE<span style="color:#d14">}</span><span style="color:#d14"> -p frame 1..</span><span style="color:#d14">{</span>FRAME_COUNT<span style="color:#d14">}</span><span style="color:#d14"> -m .&#34;</span>
-            )
-        ],
-        <span style="color:#d14">&#34;file_dep&#34;</span>: [PROJECT_DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;sketch_</span><span style="color:#d14">{</span>PROJECT_NAME<span style="color:#d14">}</span><span style="color:#d14">.py&#34;</span>, __file__],  <span style="color:#998;font-style:italic"># &lt;-- LOOK HERE</span>
-        <span style="color:#d14">&#34;targets&#34;</span>: <span style="color:#0086b3">list</span>(spec<span style="color:#000;font-weight:bold">.</span>source <span style="color:#000;font-weight:bold">for</span> spec <span style="color:#000;font-weight:bold">in</span> FILE_SPECS<span style="color:#000;font-weight:bold">.</span>values()),
-        <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-    }
-</code></pre></div><p>The path of the <code>dodo.py</code> file is conveniently stored in the <code>__file__</code> global variable by the Python interpreter, so it is a matter of adding it to the <code>file_dep</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_generate</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Generates golden master SVGs from the list of input files.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="p">(</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vsk save -n </span><span class="si">{</span><span class="n">PROJECT_NAME</span><span class="si">}</span><span class="s2"> -p frame_count </span><span class="si">{</span><span class="n">FRAME_COUNT</span><span class="si">}</span><span class="s2"> &#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;-p pixelize </span><span class="si">{</span><span class="n">PIXELIZE</span><span class="si">}</span><span class="s2"> -p frame 1..</span><span class="si">{</span><span class="n">FRAME_COUNT</span><span class="si">}</span><span class="s2"> -m .&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">PROJECT_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&#34;sketch_</span><span class="si">{</span><span class="n">PROJECT_NAME</span><span class="si">}</span><span class="s2">.py&#34;</span><span class="p">,</span> <span class="vm">__file__</span><span class="p">],</span>  <span class="c1"># &lt;-- LOOK HERE</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">source</span> <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">FILE_SPECS</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span></code></pre></div><p>The path of the <code>dodo.py</code> file is conveniently stored in the <code>__file__</code> global variable by the Python interpreter, so it is a matter of adding it to the <code>file_dep</code>.</p>
 <p>(Notice, in passing, that the sketch file is also listed as <code>file_dep</code>. This triggers a complete rebuild whenever the sketch file is modified.)</p>
 <p>This technique is useful in the beginning to ensure that intermediate files potentially contaminated by bugs of an early, in-construction <code>dodo.py</code> file are properly rebuilt when the bug is fixed. It can, however, become an annoyance later on. Executing all of the <code>plot:XXXX</code> sub-tasks takes about 9 hours in total. You really don&rsquo;t want to repeat the whole thing just because of a code formatting fix or added comment in <code>dodo.py</code>! As such, the <code>dodo.py</code> is <em>not</em> listed as dependency in the file on GitHub.</p>
 <h4 id="helper-tasks">Helper tasks</h4>
 <p>In addition to the main workflows described so far, the <code>dodo.py</code> file includes a few helper tasks to toggle the pen up/down, disable the motor power (which is always better when the keeping the AxiDraw powered but unused for long periods of time), and shutdown everything (the RPis and the AxiDraw).</p>
 <p>The code is really straightforward, but very handy to have around. It&rsquo;s basically a thin wrapper over <code>axicli</code> functionalities:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_toggle</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Toggle pen up/down&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> {<span style="color:#d14">&#34;actions&#34;</span>: [<span style="color:#d14">f</span><span style="color:#d14">&#34;</span><span style="color:#d14">{</span>AXICLI<span style="color:#d14">}</span><span style="color:#d14"> -m toggle&#34;</span>]}
-
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_disable_xy</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Disable X/Y motors&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> {<span style="color:#d14">&#34;actions&#34;</span>: [<span style="color:#d14">f</span><span style="color:#d14">&#34;</span><span style="color:#d14">{</span>AXICLI<span style="color:#d14">}</span><span style="color:#d14"> -m manual -M disable_xy&#34;</span>]}
-
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_shutdown</span>():
-    <span style="color:#d14">&#34;&#34;&#34;Shutdown everything&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> {
-        <span style="color:#d14">&#34;actions&#34;</span>: [
-            <span style="color:#d14">&#34;ssh campi.local sudo poweroff&#34;</span>,
-            <span style="color:#d14">&#34;ssh axidraw.local sudo poweroff&#34;</span>,
-        ],
-        <span style="color:#d14">&#34;task_dep&#34;</span>: [<span style="color:#d14">&#34;disable_xy&#34;</span>],
-    }
-</code></pre></div><p>Notice the use of <code>task_dep</code> in the <code>shutdown</code> task. It basically says that <code>disable_xy</code> should be executed whenever <code>shutdown</code> is called.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_toggle</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Toggle pen up/down&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span><span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">AXICLI</span><span class="si">}</span><span class="s2"> -m toggle&#34;</span><span class="p">]}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_disable_xy</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Disable X/Y motors&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span><span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">AXICLI</span><span class="si">}</span><span class="s2"> -m manual -M disable_xy&#34;</span><span class="p">]}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_shutdown</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Shutdown everything&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;ssh campi.local sudo poweroff&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;ssh axidraw.local sudo poweroff&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;task_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&#34;disable_xy&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span></code></pre></div><p>Notice the use of <code>task_dep</code> in the <code>shutdown</code> task. It basically says that <code>disable_xy</code> should be executed whenever <code>shutdown</code> is called.</p>
 <h2 id="final-words">Final words</h2>
 <p>And that wraps up what I wanted to cover about this project. This was <em>waaay</em> longer than I anticipated! I hope you enjoyed it and, possibly, learned something.</p>
-<p>I must once again credit <a href="https://simonwillison.net">Simon Willison</a> for the inspiration and his <a href="https://simonwillison.net/2022/Nov/6/what-to-blog-about/">exhortation</a> to blog about projects. Here, I took the advice, and pushed it to the extreme! 😅 I don&rsquo;t expect to be as thorough every time, but will certainly continue to produce <em>some</em> coverage my future endeavours.</p>
-<p>Please hit me up in the comments or on <a href="https://mastodon.social/@abey79">social</a> <a href="https://twitter.com/abey79">medias</a> with any feedback you may have&mdash;or just to let me know you made it this far 🏆, it&rsquo;ll make my day! ❤️</p>
-<section class="footnotes" role="doc-endnotes">
+<p>I must once again credit <a href="https://simonwillison.net">Simon Willison</a> for the inspiration and his <a href="https://simonwillison.net/2022/Nov/6/what-to-blog-about/">exhortation</a> to blog about projects. Here, I took the advice, and pushed it to the extreme! &#x1f605; I don&rsquo;t expect to be as thorough every time, but will certainly continue to produce <em>some</em> coverage my future endeavours.</p>
+<p>Please hit me up in the comments or on <a href="https://mastodon.social/@abey79">social</a> <a href="https://twitter.com/abey79">medias</a> with any feedback you may have&mdash;or just to let me know you made it this far &#x1f3c6;, it&rsquo;ll make my day! &#x2764;&#xfe0f;</p>
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>I did wire MS1 and MS2 in my setup to run a few tests, since <a href="https://github.com/gavinlyonsrepo/RpiMotorLib">RpiMotorLib</a> supports this feature.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:2" role="doc-endnote">
+<li id="fn:2">
 <p>An I/O in output mode is at risk of having its driver damaged when short-circuited. For this reason, all I/Os are in input mode by default.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:3" role="doc-endnote">
+<li id="fn:3">
 <p>The fact that it resemble an orbiting planet is actually fortuitous!&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:4" role="doc-endnote">
+<li id="fn:4">
 <p>In this case, this was caused by using <em>vpype</em>&rsquo;s <code>layout</code> command on each frame. The effect is the same as <code>center=True</code> though.&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:5" role="doc-endnote">
+<li id="fn:5">
 <p>Or, more generally, for <code>frame = k</code> and <code>frame = k + n * frame_count</code>.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:6" role="doc-endnote">
+<li id="fn:6">
 <p>The <code>crop</code> command implementation basically consists of calling <code>crop_half_plane()</code> four times to cut away geometries outside the target rectangular area.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:7" role="doc-endnote">
+<li id="fn:7">
 <p>I found that <code>rsvg-convert</code> is more robust with SVG than ImageMagick.&#160;<a href="#fnref:7" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:8" role="doc-endnote">
+<li id="fn:8">
 <p>As a reminder, a &ldquo;shell&rdquo; (like bash, zsh, tcsh, etc.) is the program that prints the terminal prompt and interprets the commands you type, launching processes as required. If a terminal window is like a small computer&rsquo;s screen, then the shell is that computer&rsquo;s operating system.&#160;<a href="#fnref:8" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>
+</div>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>Batch processing SVGs with DoIt and vpype</title>
       <link>https://bylr.info/articles/2022/11/10/batch-processing-doit-vpype/</link>
       <pubDate>Thu, 10 Nov 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/11/10/batch-processing-doit-vpype/</guid>
       <description>&lt;p&gt;&lt;a href=&#34;https://pydoit.org&#34;&gt;&lt;em&gt;doit&lt;/em&gt;&lt;/a&gt; (a.k.a. PyDoIt) is a fantastic Python-based tool to automate repetitive workflows. It works particularly well alongside &lt;a href=&#34;https://vpype.readthedocs.io&#34;&gt;&lt;em&gt;vpype&lt;/em&gt;&lt;/a&gt; to address mundane plotting-related tasks. This article explains in details how to automate an SVG optimisation and conversion workflow.&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><a href="https://pydoit.org"><em>doit</em></a> (a.k.a. PyDoIt) is a fantastic Python-based tool to automate repetitive workflows. It works particularly well alongside <a href="https://vpype.readthedocs.io"><em>vpype</em></a> to address mundane plotting-related tasks. This article explains in details how to automate an SVG optimisation and conversion workflow.</p>
@@ -539,17 +537,17 @@ FILE_SPECS <span style="color:#000;font-weight:bold">=</span> {i: FileSpec(i) <s
 <p>You can do exactly that with <em>doit</em>&mdash;let&rsquo;s see how.</p>
 <h2 id="installing-doit">Installing <em>doit</em></h2>
 <p>Although <a href="https://pydoit.org/install.html">its documentation</a> sadly doesn&rsquo;t mention it, <a href="https://pypa.github.io/pipx/">pipx</a> is the best way to install <em>doit</em> (as for <a href="https://vpype.readthedocs.io/en/latest/install.html"><em>vpype</em></a>):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ pipx install doit
-</code></pre></div><p>You can check that the installation was successful by running this command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit --version
-0.36.0
-lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-packages/doit
-</code></pre></div><h2 id="basics">Basics</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ pipx install doit
+</span></span></code></pre></div><p>You can check that the installation was successful by running this command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit --version
+</span></span><span class="line"><span class="cl">0.36.0
+</span></span><span class="line"><span class="cl">lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-packages/doit
+</span></span></code></pre></div><h2 id="basics">Basics</h2>
 <p>As a starting point, let&rsquo;s assume you have a bunch of SVGs which need optimising before plotting, stored in a <code>originals</code> subdirectory. Save the optimisation commands in a <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#command-files">VPY file</a> named <code>optimize.vpy</code>, with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-perl" data-lang="perl">linemerge reloop linesort linesimplify
-</code></pre></div><p>Then, create a subdirectory named <code>processed</code>, which will contain the optimised SVGs:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ mkdir processed 
-</code></pre></div><p>Here is how your file hierarchy should look like:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-perl" data-lang="perl"><span class="line"><span class="cl"><span class="n">linemerge</span> <span class="n">reloop</span> <span class="n">linesort</span> <span class="n">linesimplify</span>
+</span></span></code></pre></div><p>Then, create a subdirectory named <code>processed</code>, which will contain the optimised SVGs:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ mkdir processed 
+</span></span></code></pre></div><p>Here is how your file hierarchy should look like:</p>
 <pre tabindex="0"><code>.
 ├── optimize.vpy
 ├── originals/
@@ -560,23 +558,23 @@ lib @ /Users/&lt;username&gt;/.local/pipx/venvs/doit/lib/python3.10/site-package
 </code></pre><p>Our goal is to have <em>doit</em> automate the optimisation of the source SVGs in <code>originals</code>, and store the result in <code>processed</code>.</p>
 <p><em>doit</em> operates by loading a description of the task(s) it must execute, typically in a file named <code>dodo.py</code><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. As the name suggests, the content of this file is Python code.</p>
 <p>Create a <code>dodo.py</code> file with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>                                                            <span style="color:#998;font-style:italic"># (1)</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent                                       <span style="color:#998;font-style:italic"># (2)</span>
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))                         <span style="color:#998;font-style:italic"># (3)</span>
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>                                                <span style="color:#998;font-style:italic"># (4)</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():                                                      <span style="color:#998;font-style:italic"># (5)</span>
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>                                                   <span style="color:#998;font-style:italic"># (6)</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:                                                <span style="color:#998;font-style:italic"># (7)</span>
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)  <span style="color:#998;font-style:italic"># (8)</span>
-        <span style="color:#000;font-weight:bold">yield</span> {                                                           <span style="color:#998;font-style:italic"># (9)</span>
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,                                          <span style="color:#998;font-style:italic"># (10)</span>
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>   <span style="color:#998;font-style:italic"># (11)</span>
-            ],
-        }
-</code></pre></div><p>Let&rsquo;s examine this code line-by-line.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>                                                            <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>                                       <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>                         <span class="c1"># (3)</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>                                                <span class="c1"># (4)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>                                                      <span class="c1"># (5)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>                                                   <span class="c1"># (6)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>                                                <span class="c1"># (7)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>  <span class="c1"># (8)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>                                                           <span class="c1"># (9)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>                                          <span class="c1"># (10)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>   <span class="c1"># (11)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Let&rsquo;s examine this code line-by-line.</p>
 <ol>
 <li>The <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib</code></a> built-in module is great at file wrangling. Check <a href="https://realpython.com/python-pathlib/">this Real Python article</a> for a gentle yet thorough introduction.</li>
 <li>Here we use it to find our project directory, which is the parent of the present file, whose path is stored in the <code>__file__</code> variable by the Python interpreter.</li>
@@ -594,11 +592,11 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
 <p>The function <code>task_optimize()</code> produces a task <em>description</em>&mdash;it does not actually <em>run</em> the task. When we run <em>doit</em> (using the <code>doit</code> command), it loads the <code>dodo.py</code> file, notices that it contains a task function, and calls it to learn about that task. It&rsquo;s only <em>then</em> that it can decide which action(s) to actually execute, based on the task description. In this case, the actions are the <em>vpype</em> pipelines stored in the <code>&quot;actions&quot;</code> entries.</p>
 <p>Although this <code>dodo.py</code> file is not overly complicated, it can still feel like quite some work compared to, you know, just calling <em>vpype</em> manually. I certainly felt so when first using <em>doit</em>. So let&rsquo;s see what we gained by going through this effort.</p>
 <p>First and foremost, we now have a potent batch processing system. We can optimise all of our source SVGs by telling <em>doit</em> to execute the <code>optimize</code> task:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit optimize
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>Here is the result after running this command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit optimize
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>Here is the result after running this command:</p>
 <pre tabindex="0"><code>.
 ├── dodo.py
 ├── optimize.vpy
@@ -610,105 +608,105 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
     ├── dots_optimized.svg
     ├── halftone_optimized.svg
     └── hline_optimized.svg
-</code></pre><p><em>doit</em> indeed created properly-named, optimised versions of the source SVGs in the <code>processed</code> directory! 🎉</p>
+</code></pre><p><em>doit</em> indeed created properly-named, optimised versions of the source SVGs in the <code>processed</code> directory! &#x1f389;</p>
 <p>Since we only have just one task defined, we don&rsquo;t even need to specify its name:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>You can also specify a specific sub-task to execute:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit optimize:halftone
-.  optimize:halftone
-</code></pre></div><p>Pretty neat already&mdash;but there is a lot more to gain with a little more effort!</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>You can also specify a specific sub-task to execute:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span></code></pre></div><p>Pretty neat already&mdash;but there is a lot more to gain with a little more effort!</p>
 <h2 id="handling-targets-and-dependencies">Handling targets and dependencies</h2>
 <p>Playing with the commands above, you may notice that each call of the <code>optimize</code> task triggers the processing of the corresponding SVGs&mdash;even if said SVGs were already processed before. The reason for this is that <em>doit</em> doesn&rsquo;t yet know what the task inputs and outputs are, so it cannot check whether that output exists or is outdated. So, to be on the safe side, it <em>always</em> executes <em>all specified tasks</em> every time.</p>
-<p>By letting <em>doit</em> know about tasks' inputs and outputs, <em>doit</em> can be much smarter about what it actually needs to do.</p>
+<p>By letting <em>doit</em> know about tasks&rsquo; inputs and outputs, <em>doit</em> can be much smarter about what it actually needs to do.</p>
 <p>In <em>doit</em> parlance, the file(s) a task uses as input are called <em>dependencies</em> (<code>&quot;file_dep&quot;</code> entry). Likewise, the file(s) created as output are called <em>targets</em> (<code>&quot;targets&quot;</code> entry). By specifying what these are in the <code>dodo.py</code> file, <em>doit</em> can decide whether the target of a given task needs to be generated or not, saving a lot of time when repeating the workflow.</p>
 <p>Update the <code>dodo.py</code> file as follows:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],         <span style="color:#998;font-style:italic"># (1)</span>
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],      <span style="color:#998;font-style:italic"># (2)</span>
-        }
-</code></pre></div><ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>         <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>      <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><ol>
 <li>The <code>&quot;targets&quot;</code> entry is a list of all the files generated by the sub-task. In our case, there is only one, whose path is stored in the <code>optimized</code> variable.</li>
 <li>The <code>&quot;file_dep&quot;</code> entry is a list of all the files the sub-task depends on. In our case, both the source SVG and the VPY file are involved to create an optimised SVG, so we list them both.</li>
 </ol>
 <p>It would be easy to forget the VPY file in the <code>&quot;file_dep&quot;</code> entry. That would be a mistake. All the optimised SVGs should be regenerated when the VPY file is modified. For <em>doit</em> to realise this, we must list the VPY file as a dependency.</p>
 <p>With the modification above, <em>doit</em> now knows when to run optimisation sub-tasks and when they can be skipped.</p>
 <p>Let&rsquo;s experiment with a clean slate by deleting all the processed files:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ rm processed/*.svg
-</code></pre></div><p><em>doit</em> must now execute all sub-tasks:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-</code></pre></div><p>Notice the dot (<code>.</code>) prefixing each line and how the execution is relatively slow.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ rm processed/*.svg
+</span></span></code></pre></div><p><em>doit</em> must now execute all sub-tasks:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span></code></pre></div><p>Notice the dot (<code>.</code>) prefixing each line and how the execution is relatively slow.</p>
 <p>Now, this is what happens if we run <em>doit</em> again:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit
--- optimize:dots
--- optimize:halftone
--- optimize:hline
-</code></pre></div><p>Execution time is now much faster and each line is now prefixed with <code>--</code>, indicating that <em>doit</em> skipped the corresponding sub-task.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span></code></pre></div><p>Execution time is now much faster and each line is now prefixed with <code>--</code>, indicating that <em>doit</em> skipped the corresponding sub-task.</p>
 <p>Let&rsquo;s see what happens if one of the source file is modified.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34; &#34;</span> &gt;&gt; originals/halftone.svg
-$ doit
--- optimize:dots
-.  optimize:halftone
--- optimize:hline
-</code></pre></div><p>We first append a single space to the <code>halftone.svg</code> (which is harmless on a valid SVG) to simulate a change<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. As expected, <em>doit</em> rebuilds the of <code>halftone.svg</code> without running the other tasks! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34; &#34;</span> &gt;&gt; originals/halftone.svg
+</span></span><span class="line"><span class="cl">$ doit
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span></code></pre></div><p>We first append a single space to the <code>halftone.svg</code> (which is harmless on a valid SVG) to simulate a change<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. As expected, <em>doit</em> rebuilds the of <code>halftone.svg</code> without running the other tasks! &#x1f389;</p>
 <p>We now have a setup able to automatically process large batches of files and be smart about if/when any sub-task must be repeated. You have a thousand SVGs to process? It&rsquo;s coffee time while the CPUs churn through them<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>. You add just one to the list? Instant results, thanks to <em>doit</em>!</p>
 <h2 id="cleaning-up">Cleaning up</h2>
 <p>The files created by the <code>optimize</code> task can be considered &ldquo;temporary&rdquo;. When missing, they are automatically recreated by <em>doit</em>, and are overwritten by a new version when the input file (or the VPY file) change. In that sense, they matter much less than the source SVGs and the <code>dodo.py</code> file, which collectively form the &ldquo;recipe&rdquo; to build the optimised SVGs<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>.</p>
 <p>The ability to delete these files may occasionally be useful. For example, to force a complete rebuild of the optimised files, to make an archive with only the true source files, or simply to free some disk space.</p>
 <p><em>doit</em> provides this feature with a single modification to the <code>dodo.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,                  <span style="color:#998;font-style:italic"># (1)</span>
-        }
-</code></pre></div><ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>                  <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><ol>
 <li>Tell <em>doit</em> that target files should be deleted when running <code>doit clean</code>.</li>
 </ol>
 <p>Let&rsquo;s see this in action:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit clean
-optimize:hline - removing file <span style="color:#d14">&#39;.../processed/hline_optimized.svg&#39;</span>
-optimize:halftone - removing file <span style="color:#d14">&#39;.../processed/halftone_optimized.svg&#39;</span>
-optimize:dots - removing file <span style="color:#d14">&#39;.../processed/dots_optimized.svg&#39;</span>
-</code></pre></div><p>Works as expected! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit clean
+</span></span><span class="line"><span class="cl">optimize:hline - removing file <span class="s1">&#39;.../processed/hline_optimized.svg&#39;</span>
+</span></span><span class="line"><span class="cl">optimize:halftone - removing file <span class="s1">&#39;.../processed/halftone_optimized.svg&#39;</span>
+</span></span><span class="line"><span class="cl">optimize:dots - removing file <span class="s1">&#39;.../processed/dots_optimized.svg&#39;</span>
+</span></span></code></pre></div><p>Works as expected! &#x1f389;</p>
 <h2 id="multiple-tasks">Multiple tasks</h2>
 <p>Although <em>doit</em> already shines dealing with a single task, it reveals its true power when multiple tasks are involved&mdash;even more so when they depend on each other.</p>
 <p>For the illustration purposes, let&rsquo;s imagine that we need to convert the optimised SVGs to HPGL, so that we may plot them on a shiny &lsquo;83 <a href="http://www.hpmuseum.net/display_item.php?hw=74">HP 7475a</a>. We&rsquo;ll add a second task for this<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup>.</p>
 <p>First, let&rsquo;s start by creating a new <code>hpgl</code> subdirectory to store the HPGL files:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ mkdir hpgl
-</code></pre></div><p>Since we cleaned the optimised SVGs in the previous steps, this how your project directory should look:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ mkdir hpgl
+</span></span></code></pre></div><p>Since we cleaned the optimised SVGs in the previous steps, this how your project directory should look:</p>
 <pre tabindex="0"><code>.
 ├── dodo.py
 ├── hpgl/
@@ -719,49 +717,49 @@ optimize:dots - removing file <span style="color:#d14">&#39;.../processed/dots_o
 │   └── hline.svg
 └── processed/
 </code></pre><p>Now, update the <code>dodo.py</code> file with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">pathlib</span>
-
-DIR <span style="color:#000;font-weight:bold">=</span> pathlib<span style="color:#000;font-weight:bold">.</span>Path(__file__)<span style="color:#000;font-weight:bold">.</span>parent
-SOURCES <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">list</span>((DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;originals&#34;</span>)<span style="color:#000;font-weight:bold">.</span>glob(<span style="color:#d14">&#34;*.svg&#34;</span>))
-VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;optimize.vpy&#34;</span>
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">optimized_path</span>(source: pathlib<span style="color:#000;font-weight:bold">.</span>Path):                              <span style="color:#998;font-style:italic"># (1)</span>
-    <span style="color:#d14">&#34;&#34;&#34;derive optimized path from source path&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;processed&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;_optimized.svg&#34;</span>)
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">hpgl_path</span>(source: pathlib<span style="color:#000;font-weight:bold">.</span>Path):                                   <span style="color:#998;font-style:italic"># (2)</span>
-    <span style="color:#d14">&#34;&#34;&#34;derive HPGL path from source path&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">return</span> DIR <span style="color:#000;font-weight:bold">/</span> <span style="color:#d14">&#34;hpgl&#34;</span> <span style="color:#000;font-weight:bold">/</span> (source<span style="color:#000;font-weight:bold">.</span>stem <span style="color:#000;font-weight:bold">+</span> <span style="color:#d14">&#34;.hpgl&#34;</span>)
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_optimize</span>():
-    <span style="color:#d14">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        optimized <span style="color:#000;font-weight:bold">=</span> optimized_path(source)                             <span style="color:#998;font-style:italic"># (3)</span>
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14">&#39; -I &#39;</span><span style="color:#d14">{</span>VPY<span style="color:#d14">}</span><span style="color:#d14">&#39; write &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [source, VPY],
-            <span style="color:#d14">&#34;targets&#34;</span>: [optimized],
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-        }
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_hpgl</span>():
-    <span style="color:#d14">&#34;&#34;&#34;convert to HPGL&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:                                             <span style="color:#998;font-style:italic"># (4)</span>
-        optimized <span style="color:#000;font-weight:bold">=</span> optimized_path(source)                             <span style="color:#998;font-style:italic"># (5)</span>
-        hpgl <span style="color:#000;font-weight:bold">=</span> hpgl_path(source)
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [
-                <span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read &#39;</span><span style="color:#d14">{</span>optimized<span style="color:#d14">}</span><span style="color:#d14">&#39; write -d hp7475a -p a4 -q -c &#39;</span><span style="color:#d14">{</span>hpgl<span style="color:#d14">}</span><span style="color:#d14">&#39;&#34;</span>
-            ],
-            <span style="color:#d14">&#34;file_dep&#34;</span>: [optimized],                                   <span style="color:#998;font-style:italic"># (6)</span>
-            <span style="color:#d14">&#34;targets&#34;</span>: [hpgl],                                         <span style="color:#998;font-style:italic"># (7)</span>
-            <span style="color:#d14">&#34;clean&#34;</span>: <span style="color:#000;font-weight:bold">True</span>,
-        }
-</code></pre></div><p>Let&rsquo;s examine the changes one-by-one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pathlib</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">DIR</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+</span></span><span class="line"><span class="cl"><span class="n">SOURCES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;originals&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&#34;*.svg&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">VPY</span> <span class="o">=</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;optimize.vpy&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">):</span>                              <span class="c1"># (1)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;derive optimized path from source path&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;processed&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;_optimized.svg&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">hpgl_path</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">):</span>                                   <span class="c1"># (2)</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;derive HPGL path from source path&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">DIR</span> <span class="o">/</span> <span class="s2">&#34;hpgl&#34;</span> <span class="o">/</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span> <span class="o">+</span> <span class="s2">&#34;.hpgl&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_optimize</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;optimize SVGs&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>                             <span class="c1"># (3)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&#39; -I &#39;</span><span class="si">{</span><span class="n">VPY</span><span class="si">}</span><span class="s2">&#39; write &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">VPY</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_hpgl</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;convert to HPGL&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>                                             <span class="c1"># (4)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">optimized</span> <span class="o">=</span> <span class="n">optimized_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>                             <span class="c1"># (5)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">hpgl</span> <span class="o">=</span> <span class="n">hpgl_path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                <span class="sa">f</span><span class="s2">&#34;vpype read &#39;</span><span class="si">{</span><span class="n">optimized</span><span class="si">}</span><span class="s2">&#39; write -d hp7475a -p a4 -q -c &#39;</span><span class="si">{</span><span class="n">hpgl</span><span class="si">}</span><span class="s2">&#39;&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;file_dep&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">optimized</span><span class="p">],</span>                                   <span class="c1"># (6)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;targets&#34;</span><span class="p">:</span> <span class="p">[</span><span class="n">hpgl</span><span class="p">],</span>                                         <span class="c1"># (7)</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;clean&#34;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Let&rsquo;s examine the changes one-by-one.</p>
 <ol>
 <li>To clean things up and avoid code duplication, we factored in <code>optimized_path()</code> the code to derive the path of an optimised SVG from a source SVG.</li>
 <li>We do the same to derive the path of an HPGL output from a source SVG in the <code>hpgl_path()</code> function. Note that neither of these function names start with <code>task_</code>, so they aren&rsquo;t interpreted as tasks by <em>doit</em>.</li>
@@ -773,89 +771,87 @@ VPY <span style="color:#000;font-weight:bold">=</span> DIR <span style="color:#0
 </ol>
 <p>These two tasks collectively form a &ldquo;pipeline&rdquo;. The output (or <em>target</em>) of the first task corresponds to the input (or <em>dependency</em>) of the second. <em>doit</em> understands that thanks to the <code>&quot;file_dep&quot;</code> and <code>&quot;targets&quot;</code> entries being properly populated&mdash;and can now be smart about it!</p>
 <p>Let&rsquo;s take it for a spin by executing the <code>hpgl</code> task:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit hpgl
-.  optimize:dots
-.  optimize:halftone
-.  optimize:hline
-.  hpgl:dots
-.  hpgl:halftone
-.  hpgl:hline
-</code></pre></div><p><em>doit</em> knows that it needs optimised SVGs to create HPGL file, so it automatically executes the <code>optimize</code> task.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">.  optimize:halftone
+</span></span><span class="line"><span class="cl">.  optimize:hline
+</span></span><span class="line"><span class="cl">.  hpgl:dots
+</span></span><span class="line"><span class="cl">.  hpgl:halftone
+</span></span><span class="line"><span class="cl">.  hpgl:hline
+</span></span></code></pre></div><p><em>doit</em> knows that it needs optimised SVGs to create HPGL file, so it automatically executes the <code>optimize</code> task.</p>
 <p>Let&rsquo;s remove a single HPGL file to test what happens. This can be done using the <code>doit clean</code> command:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit clean hpgl:hline
-hpgl:hline - removing file <span style="color:#d14">&#39;.../hpgl/hline.hpgl&#39;</span>
-</code></pre></div><p>This is what happens when we run the <code>hpgl</code> task again:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit hpgl
--- optimize:dots
--- optimize:halftone
--- optimize:hline
--- hpgl:dots
--- hpgl:halftone
-.  hpgl:hline
-</code></pre></div><p>The optimised version of <code>hline.svg</code> is still present and up-to-date, so the corresponding task is skipped. Only the HPGL conversion is executed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit clean hpgl:hline
+</span></span><span class="line"><span class="cl">hpgl:hline - removing file <span class="s1">&#39;.../hpgl/hline.hpgl&#39;</span>
+</span></span></code></pre></div><p>This is what happens when we run the <code>hpgl</code> task again:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">-- optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span><span class="line"><span class="cl">-- hpgl:dots
+</span></span><span class="line"><span class="cl">-- hpgl:halftone
+</span></span><span class="line"><span class="cl">.  hpgl:hline
+</span></span></code></pre></div><p>The optimised version of <code>hline.svg</code> is still present and up-to-date, so the corresponding task is skipped. Only the HPGL conversion is executed.</p>
 <p>Now, let&rsquo;s change one of the source files, like we did earlier:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34; &#34;</span> &gt;&gt; originals/dots.svg  
-$ doit hpgl
-.  optimize:dots
--- optimize:halftone
--- optimize:hline
-.  hpgl:dots
--- hpgl:halftone
--- hpgl:hline
-</code></pre></div><p><em>doit</em> correctly runs both the <code>optimize</code> and <code>hpgl</code> sub-tasks for the corresponding file! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34; &#34;</span> &gt;&gt; originals/dots.svg  
+</span></span><span class="line"><span class="cl">$ doit hpgl
+</span></span><span class="line"><span class="cl">.  optimize:dots
+</span></span><span class="line"><span class="cl">-- optimize:halftone
+</span></span><span class="line"><span class="cl">-- optimize:hline
+</span></span><span class="line"><span class="cl">.  hpgl:dots
+</span></span><span class="line"><span class="cl">-- hpgl:halftone
+</span></span><span class="line"><span class="cl">-- hpgl:hline
+</span></span></code></pre></div><p><em>doit</em> correctly runs both the <code>optimize</code> and <code>hpgl</code> sub-tasks for the corresponding file! &#x1f389;</p>
 <h2 id="helper-tasks">Helper tasks</h2>
 <p>Tasks don&rsquo;t <em>have</em> to be part of an intricate pipeline with carefully specified targets and dependencies. They can also be just a nice little helper that encapsulate a useful shell command.</p>
 <p>Consider for example this task, which can readily be added to our <code>dodo.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">task_show</span>():
-    <span style="color:#d14">&#34;&#34;&#34;display SVG&#34;&#34;&#34;</span>
-    <span style="color:#000;font-weight:bold">for</span> source <span style="color:#000;font-weight:bold">in</span> SOURCES:
-        <span style="color:#000;font-weight:bold">yield</span> {
-            <span style="color:#d14">&#34;name&#34;</span>: source<span style="color:#000;font-weight:bold">.</span>stem,
-            <span style="color:#d14">&#34;actions&#34;</span>: [<span style="color:#d14">f</span><span style="color:#d14">&#34;vpype read </span><span style="color:#d14">{</span>source<span style="color:#d14">}</span><span style="color:#d14"> show&#34;</span>],
-        }
-</code></pre></div><p>Its action consist of loading the source SVG and displaying it with <em>vpype</em>. This isn&rsquo;t necessarily part of your workflow, but is convenient to have handy:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ doit show:dots
-</code></pre></div><p>The corresponding SVG is displayed by the <em>vpype</em> viewer:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">task_show</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;display SVG&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">SOURCES</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">yield</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;actions&#34;</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&#34;vpype read </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> show&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span></code></pre></div><p>Its action consist of loading the source SVG and displaying it with <em>vpype</em>. This isn&rsquo;t necessarily part of your workflow, but is convenient to have handy:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ doit show:dots
+</span></span></code></pre></div><p>The corresponding SVG is displayed by the <em>vpype</em> viewer:</p>
 <img src="/batch-processing-doit-vpype/dots.png"alt="*vpype* viewer display a SVGs containing many dots arranged in a circle"width="80%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>This example is taken from <a href="https://github.com/abey79/vpype-perspective"><em>vpype-perspective</em></a>, where all the README&rsquo;s figures are made from VPYs files stored in the repository&rsquo;s <a href="https://github.com/abey79/vpype-perspective/tree/main/examples/figures"><code>examples/figures</code></a> subdirectory. The conversion of these VPYs into SVGs is handled by <em>doit</em> using this <a href="https://github.com/abey79/vpype-perspective/blob/main/examples/dodo.py"><code>dodo.py</code></a> file. It&rsquo;s a nice example of what can be done with <em>doit</em>.</p>
 <h2 id="final-words">Final words</h2>
 <p>If you made it that far, I hope you are convinced of how useful <em>doit</em> is for workflow automation.</p>
 <p>In this article, I focused on <em>vpype</em>, but <em>doit</em> can be used for entirely different things. As a matter of fact, I used it to automate my <a href="https://twitter.com/abey79/status/1528735353741484033">#plotloop machine</a>, which I&rsquo;ve described in my <a href="/articles/2022/12/22/automatic-plotloop-machine/">next article</a>.</p>
-
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-  <iframe src="https://www.youtube.com/embed/w_PPPImmEN8" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allowfullscreen title="The Automatic #plotloop Machine"></iframe>
-</div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/w_PPPImmEN8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="The Automatic #plotloop Machine"></iframe>
+		</div>
 
 <br/>
 <p>One of <em>doit</em> drawbacks is the fact that its <code>dodo.py</code> file is written in Python. Creating one requires at least <em>some</em> Python basics&mdash;or willingness to acquire them. This might put off people uninterested by code.</p>
-<p>But this is also its greatest strength. You wield the full power of Python when writing your <code>dodo.py</code> file, without any of the constraints of configuration languages such as <a href="https://yaml.org">YAML</a> or <a href="https://toml.io/en/">TOML</a>. This extends the possibilities <em>much</em> further than what was covered here, and makes learning <em>doit</em> a great investment! 🎯</p>
-<p>Ready to take the plunge? I&rsquo;m happy to help&mdash;just share details of your workflow in the comments 👇, on <a href="https://twitter.com/abey79">Twitter</a>/<a href="https://mastodon.social/@abey79">Mastodon</a>, or on the <a href="https://discord.com/invite/XHP3dBg">Drawingbots Discord</a>.</p>
-<p><em><strong>Edit</strong>: TIL what &ldquo;dolt&rdquo; (lowercase L) means 😅, and changed DoIt (uppercase i) into <em>doit</em>, consistently with their documentation.</em></p>
+<p>But this is also its greatest strength. You wield the full power of Python when writing your <code>dodo.py</code> file, without any of the constraints of configuration languages such as <a href="https://yaml.org">YAML</a> or <a href="https://toml.io/en/">TOML</a>. This extends the possibilities <em>much</em> further than what was covered here, and makes learning <em>doit</em> a great investment! &#x1f3af;</p>
+<p>Ready to take the plunge? I&rsquo;m happy to help&mdash;just share details of your workflow in the comments &#x1f447;, on <a href="https://twitter.com/abey79">Twitter</a>/<a href="https://mastodon.social/@abey79">Mastodon</a>, or on the <a href="https://discord.com/invite/XHP3dBg">Drawingbots Discord</a>.</p>
+<p><em><strong>Edit</strong>: TIL what &ldquo;dolt&rdquo; (lowercase L) means &#x1f605;, and changed DoIt (uppercase i) into <em>doit</em>, consistently with their documentation.</em></p>
 <p><em><strong>Edit</strong>: Added a link to the Automatic #plotloop Machine article and updated the video.</em></p>
-<section class="footnotes" role="doc-endnotes">
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>The file may also have a different name, or be located elsewhere, but then its path should be provided to <code>doit</code>. Using <code>dodo.py</code> is simpler because this file is automatically detected and loaded by <em>doit</em>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:2" role="doc-endnote">
+<li id="fn:2">
 <p>The code actually generates full paths.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:3" role="doc-endnote">
+<li id="fn:3">
 <p>If you are used to <code>make</code> and similar systems, you might be tempted to <code>touch originals/halftone.svg</code> to trigger a rebuild instead of modifying the file&rsquo;s content. This doesn&rsquo;t work with <em>doit</em> as it uses a local database and file hashes instead of modification date to track dependencies.&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:4" role="doc-endnote">
+<li id="fn:4">
 <p>By the way, you can parallelise the processing of large batches using <code>doit -n 8 optimize</code>, where <code>8</code> is the number of CPU cores to use.&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:5" role="doc-endnote">
+<li id="fn:5">
 <p>This bears strong similarities with software build systems, where compiled object files are created from source code by the compiler. As a matter of fact, <em>doit</em> can serve as a build system.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
-<li id="fn:6" role="doc-endnote">
+<li id="fn:6">
 <p>This example is slightly over-engineered. <em>vpype</em> can optimise and export to HPGL in one command, so technically a single <em>doit</em> task is needed. Even if multiple commands were required (<em>vpype</em> or otherwise), they can all be listed in a single <em>doit</em> task&mdash;the <code>&quot;actions&quot;</code> entry is a list which can contain multiple items. It is still a relevant illustration for the many instances were multiple <em>doit</em> tasks are indeed useful.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>]]></content:encoded>
+</div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

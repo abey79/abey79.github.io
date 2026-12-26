@@ -5,132 +5,98 @@
     <link>https://bylr.info/tags/</link>
     <description>Recent content in Tags on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Sat, 30 Dec 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <lastBuildDate>Sat, 30 Dec 2023 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bylr.info/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>til</title>
       <link>https://bylr.info/tags/til/</link>
       <pubDate>Sat, 30 Dec 2023 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/til/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>plotter</title>
       <link>https://bylr.info/tags/plotter/</link>
       <pubDate>Fri, 17 Mar 2023 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/plotter/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>vpype</title>
       <link>https://bylr.info/tags/vpype/</link>
       <pubDate>Fri, 17 Mar 2023 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/vpype/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>doit</title>
       <link>https://bylr.info/tags/doit/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/doit/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>project</title>
       <link>https://bylr.info/tags/project/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/project/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>python</title>
       <link>https://bylr.info/tags/python/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/python/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>raspberrypi</title>
       <link>https://bylr.info/tags/raspberrypi/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/raspberrypi/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>vsketch</title>
       <link>https://bylr.info/tags/vsketch/</link>
       <pubDate>Thu, 22 Dec 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/vsketch/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>textual</title>
       <link>https://bylr.info/tags/textual/</link>
       <pubDate>Sat, 29 Oct 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/textual/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>sphinx</title>
       <link>https://bylr.info/tags/sphinx/</link>
       <pubDate>Sun, 09 Oct 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/sphinx/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>sketch</title>
       <link>https://bylr.info/tags/sketch/</link>
       <pubDate>Thu, 28 Apr 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/sketch/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
     <item>
       <title>opengl</title>
       <link>https://bylr.info/tags/opengl/</link>
       <pubDate>Tue, 05 Apr 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/tags/opengl/</guid>
       <description></description>
-      <content:encoded><![CDATA[]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

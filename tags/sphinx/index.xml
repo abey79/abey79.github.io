@@ -5,131 +5,152 @@
     <link>https://bylr.info/tags/sphinx/</link>
     <description>Recent content in sphinx on bylr.info</description>
     <image>
+      <title>bylr.info</title>
       <url>https://bylr.info/android-chrome-512x512.png</url>
       <link>https://bylr.info/android-chrome-512x512.png</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Sun, 09 Oct 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/sphinx/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>2022-2026 Antoine Beyeler –</copyright>
+    <lastBuildDate>Sun, 09 Oct 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bylr.info/tags/sphinx/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>TIL: use Plausible.io with a Sphinx documentation hosted on RTD</title>
       <link>https://bylr.info/articles/2022/10/09/til-plausible-rtd/</link>
       <pubDate>Sun, 09 Oct 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/10/09/til-plausible-rtd/</guid>
-      <description>Although Google Analytics is very easy to setup on a Read the Docs-based documentation website, it requires a cookie banner to be GDPR-compliant and is otherwise questionable from a privacy-preservation point-of-view. As a result, I much prefer to use and support the excellent EU-based Plausible.io for traffic metrics instead.
-This article explains how to setup a Read the Docs-based documentation with Plausible.io such that metrics are enabled only on &amp;ldquo;production&amp;rdquo; builds — e.</description>
+      <description>&lt;p&gt;Although Google Analytics is very easy to setup on a &lt;a href=&#34;https://readthedocs.org&#34;&gt;&lt;em&gt;Read the Docs&lt;/em&gt;&lt;/a&gt;-based documentation website, it requires a cookie banner to be &lt;a href=&#34;https://en.wikipedia.org/wiki/General_Data_Protection_Regulation&#34;&gt;GDPR&lt;/a&gt;-compliant and is otherwise questionable from a privacy-preservation point-of-view. As a result, I much prefer to use and support the excellent EU-based &lt;a href=&#34;https://plausible.io/&#34;&gt;Plausible.io&lt;/a&gt; for traffic metrics instead.&lt;/p&gt;
+&lt;p&gt;This article explains how to setup a &lt;em&gt;Read the Docs&lt;/em&gt;-based documentation with Plausible.io such that metrics are enabled only on &amp;ldquo;production&amp;rdquo; builds — e.g. the &amp;ldquo;latest&amp;rdquo; builds from the main branch and the version-tagged builds. This minimises the contamination of traffic statistics by development-related activities.&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p>Although Google Analytics is very easy to setup on a <a href="https://readthedocs.org"><em>Read the Docs</em></a>-based documentation website, it requires a cookie banner to be <a href="https://en.wikipedia.org/wiki/General_Data_Protection_Regulation">GDPR</a>-compliant and is otherwise questionable from a privacy-preservation point-of-view. As a result, I much prefer to use and support the excellent EU-based <a href="https://plausible.io/">Plausible.io</a> for traffic metrics instead.</p>
 <p>This article explains how to setup a <em>Read the Docs</em>-based documentation with Plausible.io such that metrics are enabled only on &ldquo;production&rdquo; builds — e.g. the &ldquo;latest&rdquo; builds from the main branch and the version-tagged builds. This minimises the contamination of traffic statistics by development-related activities.</p>
 <p>To achieve this, the basic idea is to customise your Sphinx template such that the <a href="https://plausible.io/docs/plausible-script">Plausible.io script</a> is only included when a <code>conf.py</code>-defined flag is set to <code>True</code>. This flag is then set based on <a href="https://docs.readthedocs.io/en/stable/environment-variables.html">environment variables provided by <em>Read the Docs</em></a>.</p>
 <p>Let&rsquo;s dive in the details a step at a time.</p>
 <h2 id="enabling-templates">Enabling templates</h2>
 <p>If you haven&rsquo;t done so already (for example to <a href="https://bylr.info/articles/2022/05/10/api-doc-with-sphinx-autoapi/">customise your API documentation</a>), create a <code>_templates</code> sub-directory and let Sphinx know that this is where custom templates are to be found:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#998;font-style:italic"># conf.py</span>
-
-templates_path <span style="color:#000;font-weight:bold">=</span> [<span style="color:#d14">&#34;_templates&#34;</span>]
-</code></pre></div><h2 id="customising-the-template">Customising the template</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># conf.py</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">templates_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;_templates&#34;</span><span class="p">]</span>
+</span></span></code></pre></div><h2 id="customising-the-template">Customising the template</h2>
 <p>Then, a custom template can be created to include the Plausible.io script. Create a <code>_templates/base.html</code> file with the following content:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-html" data-lang="html"><span style="color:#998;font-style:italic">&lt;!-- _templates/base.html --&gt;</span>
-{% extends &#34;!base.html&#34; %}
-{% block extrahead %}
-    {% if enable_plausible %}
-        &lt;<span style="color:#000080">script</span> <span style="color:#008080">defer</span> <span style="color:#008080">data-domain</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;myproject.readthedocs.io&#34;</span>
-                <span style="color:#008080">src</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;https://plausible.io/js/script.js&#34;</span>&gt;&lt;/<span style="color:#000080">script</span>&gt;
-    {% endif %}
-    {{ super() }}
-{% endblock %}
-</code></pre></div><p>In <code>_templates/base.html</code>, replace <code>myproject.readthedocs.io</code> by the actual domain name of your documentation. This domain name must also be enabled in your Plausible.io account.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="c">&lt;!-- _templates/base.html --&gt;</span>
+</span></span><span class="line"><span class="cl">{% extends &#34;!base.html&#34; %}
+</span></span><span class="line"><span class="cl">{% block extrahead %}
+</span></span><span class="line"><span class="cl">    {% if enable_plausible %}
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">data-domain</span><span class="o">=</span><span class="s">&#34;myproject.readthedocs.io&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="na">src</span><span class="o">=</span><span class="s">&#34;https://plausible.io/js/script.js&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    {% endif %}
+</span></span><span class="line"><span class="cl">    {{ super() }}
+</span></span><span class="line"><span class="cl">{% endblock %}
+</span></span></code></pre></div><p>In <code>_templates/base.html</code>, replace <code>myproject.readthedocs.io</code> by the actual domain name of your documentation. This domain name must also be enabled in your Plausible.io account.</p>
 <p>Note that the <code>&lt;script&gt;</code> tag is added <em>only</em> if the template variable <code>enable_plausible</code> evaluates to <code>True</code>. This is how we can control whether or not metrics should be enabled for a given build.</p>
 <p><strong>Important</strong>: I&rsquo;m using the <a href="https://pradyunsg.me/furo/quickstart/">Furo</a> theme, which uses <code>base.html</code> as main HTML file. Other themes (including the default Sphinx theme) might be using <code>layout.html</code> instead, as indicated in <a href="https://www.sphinx-doc.org/en/master/development/html_themes/templating.html">Sphinx&rsquo;s documentation</a> on templating. This initially threw me off, so make sure to check which of your template&rsquo;s file must be extended.</p>
 <h2 id="enabling-metrics-on-production-build">Enabling metrics on production build</h2>
 <p>The <code>enable_plausible</code> variable must be defined for our template above to function. This is done in <code>conf.py</code> file using the <code>html_context</code> variable as follows:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#998;font-style:italic"># conf.py</span>
-<span style="color:#000;font-weight:bold">import</span> <span style="color:#555">os</span>
-
-<span style="color:#998;font-style:italic"># [...]</span>
-
-READTHEDOCS_VERSION_TYPE <span style="color:#000;font-weight:bold">=</span> os<span style="color:#000;font-weight:bold">.</span>environ<span style="color:#000;font-weight:bold">.</span>get(<span style="color:#d14">&#34;READTHEDOCS_VERSION_TYPE&#34;</span>, <span style="color:#000;font-weight:bold">None</span>)
-
-html_context <span style="color:#000;font-weight:bold">=</span> {
-    <span style="color:#d14">&#34;enable_plausible&#34;</span>: READTHEDOCS_VERSION_TYPE <span style="color:#000;font-weight:bold">in</span> [<span style="color:#d14">&#34;branch&#34;</span>, <span style="color:#d14">&#34;tag&#34;</span>],
-}
-</code></pre></div><p>I use the <code>READTHEDOCS_VERSION_TYPE</code> environment variable, which is <a href="https://docs.readthedocs.io/en/stable/environment-variables.html#envvar-READTHEDOCS_VERSION_TYPE">set by <em>Read the Docs</em></a>. Its value is <code>&quot;branch&quot;</code> when the docs are built from the main branch, and <code>&quot;tag&quot;</code> when they are built from a tagged release. We want <code>enable_plausible</code> to be set to <code>True</code> in those instances. In any other case, including when <code>READTHEDOCS_VERSION_TYPE</code> is undefined (as is the case for local builds), <code>enable_plausible</code> is set to <code>False</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># conf.py</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># [...]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">READTHEDOCS_VERSION_TYPE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&#34;READTHEDOCS_VERSION_TYPE&#34;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">html_context</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;enable_plausible&#34;</span><span class="p">:</span> <span class="n">READTHEDOCS_VERSION_TYPE</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&#34;branch&#34;</span><span class="p">,</span> <span class="s2">&#34;tag&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>I use the <code>READTHEDOCS_VERSION_TYPE</code> environment variable, which is <a href="https://docs.readthedocs.io/en/stable/environment-variables.html#envvar-READTHEDOCS_VERSION_TYPE">set by <em>Read the Docs</em></a>. Its value is <code>&quot;branch&quot;</code> when the docs are built from the main branch, and <code>&quot;tag&quot;</code> when they are built from a tagged release. We want <code>enable_plausible</code> to be set to <code>True</code> in those instances. In any other case, including when <code>READTHEDOCS_VERSION_TYPE</code> is undefined (as is the case for local builds), <code>enable_plausible</code> is set to <code>False</code>.</p>
 <p>And that&rsquo;s about it – these few steps are all it takes more compliant and privacy-friendly metrics thanks to <code>Plausible.io</code>. For a real-world example, you can check my <a href="https://vpype.readthedocs.io/en/latest/"><em>vpype</em></a> project (<a href="https://github.com/abey79/vpype/pull/546/files">relevant PR</a>).</p>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>TIL: using Sphinx substitutions to generate text snippets from code</title>
       <link>https://bylr.info/articles/2022/09/30/til-sphinx-substitutions/</link>
       <pubDate>Fri, 30 Sep 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/09/30/til-sphinx-substitutions/</guid>
-      <description>Often, technical documentations include lists or other snippets of text that are strongly related to some of the project&amp;rsquo;s code. vpype&amp;rsquo;s documentation is no exception to this.
-For instance, the Built-in symbols section lists the units available to expressions:
-These units are related to the following piece of code:
-# vpype/utils.py UNITS = { &amp;#34;px&amp;#34;: 1.0, &amp;#34;in&amp;#34;: 96.0, &amp;#34;inch&amp;#34;: 96.0, &amp;#34;ft&amp;#34;: 12.0 * 96.0, &amp;#34;yd&amp;#34;: 36.0 * 96.0, &amp;#34;mi&amp;#34;: 1760.0 * 36.</description>
+      <description>&lt;p&gt;Often, technical documentations include lists or other snippets of text that are strongly related to some of the project&amp;rsquo;s code. &lt;a href=&#34;https://github.com/abey79/vpype&#34;&gt;&lt;em&gt;vpype&lt;/em&gt;&lt;/a&gt;&amp;rsquo;s &lt;a href=&#34;https://vpype.readthedocs.io/&#34;&gt;documentation&lt;/a&gt; is no exception to this.&lt;/p&gt;
+&lt;p&gt;For instance, the &lt;a href=&#34;https://vpype.readthedocs.io/en/latest/fundamentals.html#built-in-symbols&#34;&gt;Built-in symbols&lt;/a&gt; section lists the units available to expressions:&lt;/p&gt;
+&lt;img src=&#34;https://bylr.info/til-sphinx-substitutions/doc_units.png&#34;alt=&#34;partial screenshot of vpype&amp;#39;s documentation showing a list of units related to code&#34;width=&#34;95%&#34;style=&#34;display:block;margin-left:auto;margin-right:auto&#34;/&gt;
+&lt;p&gt;These units are related to the following piece of code:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# vpype/utils.py&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;UNITS&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;px&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;1.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;in&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;inch&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;ft&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;12.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;yd&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;36.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;mi&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;1760.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;36.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;mm&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;25.4&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;cm&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;2.54&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;m&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;100.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;2.54&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;km&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;100_000.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;2.54&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;pc&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;16.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;s2&#34;&gt;&amp;#34;pt&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;96.0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;/&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;72.0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;I recently added &lt;a href=&#34;https://github.com/abey79/vpype/pull/541&#34;&gt;support for more units&lt;/a&gt; and, of course, the documentation was at risk of running out of sync. Obviously, generating the list of units based on the code would be a better solution. After some Googling, here is how I did it.&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p>Often, technical documentations include lists or other snippets of text that are strongly related to some of the project&rsquo;s code. <a href="https://github.com/abey79/vpype"><em>vpype</em></a>&rsquo;s <a href="https://vpype.readthedocs.io/">documentation</a> is no exception to this.</p>
 <p>For instance, the <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#built-in-symbols">Built-in symbols</a> section lists the units available to expressions:</p>
 <img src="/til-sphinx-substitutions/doc_units.png"alt="partial screenshot of vpype&#39;s documentation showing a list of units related to code"width="95%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>These units are related to the following piece of code:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#998;font-style:italic"># vpype/utils.py</span>
-
-UNITS <span style="color:#000;font-weight:bold">=</span> {
-    <span style="color:#d14">&#34;px&#34;</span>: <span style="color:#099">1.0</span>,
-    <span style="color:#d14">&#34;in&#34;</span>: <span style="color:#099">96.0</span>,
-    <span style="color:#d14">&#34;inch&#34;</span>: <span style="color:#099">96.0</span>,
-    <span style="color:#d14">&#34;ft&#34;</span>: <span style="color:#099">12.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">96.0</span>,
-    <span style="color:#d14">&#34;yd&#34;</span>: <span style="color:#099">36.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">96.0</span>,
-    <span style="color:#d14">&#34;mi&#34;</span>: <span style="color:#099">1760.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">36.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">96.0</span>,
-    <span style="color:#d14">&#34;mm&#34;</span>: <span style="color:#099">96.0</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#099">25.4</span>,
-    <span style="color:#d14">&#34;cm&#34;</span>: <span style="color:#099">96.0</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#099">2.54</span>,
-    <span style="color:#d14">&#34;m&#34;</span>: <span style="color:#099">100.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">96.0</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#099">2.54</span>,
-    <span style="color:#d14">&#34;km&#34;</span>: <span style="color:#099">100_000.0</span> <span style="color:#000;font-weight:bold">*</span> <span style="color:#099">96.0</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#099">2.54</span>,
-    <span style="color:#d14">&#34;pc&#34;</span>: <span style="color:#099">16.0</span>,
-    <span style="color:#d14">&#34;pt&#34;</span>: <span style="color:#099">96.0</span> <span style="color:#000;font-weight:bold">/</span> <span style="color:#099">72.0</span>,
-}
-</code></pre></div><p>I recently added <a href="https://github.com/abey79/vpype/pull/541">support for more units</a> and, of course, the documentation was at risk of running out of sync. Obviously, generating the list of units based on the code would be a better solution. After some Googling, here is how I did it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># vpype/utils.py</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">UNITS</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;px&#34;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;in&#34;</span><span class="p">:</span> <span class="mf">96.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;inch&#34;</span><span class="p">:</span> <span class="mf">96.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;ft&#34;</span><span class="p">:</span> <span class="mf">12.0</span> <span class="o">*</span> <span class="mf">96.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;yd&#34;</span><span class="p">:</span> <span class="mf">36.0</span> <span class="o">*</span> <span class="mf">96.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;mi&#34;</span><span class="p">:</span> <span class="mf">1760.0</span> <span class="o">*</span> <span class="mf">36.0</span> <span class="o">*</span> <span class="mf">96.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;mm&#34;</span><span class="p">:</span> <span class="mf">96.0</span> <span class="o">/</span> <span class="mf">25.4</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;cm&#34;</span><span class="p">:</span> <span class="mf">96.0</span> <span class="o">/</span> <span class="mf">2.54</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;m&#34;</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="mf">96.0</span> <span class="o">/</span> <span class="mf">2.54</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;km&#34;</span><span class="p">:</span> <span class="mf">100_000.0</span> <span class="o">*</span> <span class="mf">96.0</span> <span class="o">/</span> <span class="mf">2.54</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;pc&#34;</span><span class="p">:</span> <span class="mf">16.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;pt&#34;</span><span class="p">:</span> <span class="mf">96.0</span> <span class="o">/</span> <span class="mf">72.0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>I recently added <a href="https://github.com/abey79/vpype/pull/541">support for more units</a> and, of course, the documentation was at risk of running out of sync. Obviously, generating the list of units based on the code would be a better solution. After some Googling, here is how I did it.</p>
 <p>The basic idea is to use <a href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#substitutions">substitutions</a>. A substitution consists of assigning a text snippet to a keyword, and subsequently use said keyword (with the <code>|keyword|</code> syntax) in the documentation&rsquo;s body. The second insight is to use the <code>rst_prolog</code> variable (within the <code>conf.py</code> file) for the definition. This being regular Python, the definition can easily be auto-generated based on the original code.</p>
 <p>Here is how it looks for the case above:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#998;font-style:italic"># docs/conf.py</span>
-
-<span style="color:#000;font-weight:bold">import</span> <span style="color:#555">vpype</span> <span style="color:#000;font-weight:bold">as</span> <span style="color:#555">vp</span>
-
-<span style="color:#998;font-style:italic"># [...]</span>
-
-UNIT_STRINGS <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;, &#34;</span><span style="color:#000;font-weight:bold">.</span>join(<span style="color:#d14">f</span><span style="color:#d14">&#34;``</span><span style="color:#d14">{</span>s<span style="color:#d14">}</span><span style="color:#d14">``&#34;</span> <span style="color:#000;font-weight:bold">for</span> s <span style="color:#000;font-weight:bold">in</span> <span style="color:#0086b3">sorted</span>(vp<span style="color:#000;font-weight:bold">.</span>UNITS<span style="color:#000;font-weight:bold">.</span>keys()) <span style="color:#000;font-weight:bold">if</span> s <span style="color:#000;font-weight:bold">!=</span> <span style="color:#d14">&#34;in&#34;</span>)
-
-rst_prolog <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">f</span><span style="color:#d14">&#34;&#34;&#34;
-</span><span style="color:#d14">.. |units| replace:: </span><span style="color:#d14">{</span>UNIT_STRINGS<span style="color:#d14">}</span><span style="color:#d14">
-</span><span style="color:#d14">&#34;&#34;&#34;</span>
-</code></pre></div><p>(Note that <code>in</code> is explicitly excluded from the list because it is a reserved Python keyword and cannot be used in the context of <em>vpype</em> expressions.)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># docs/conf.py</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">vpype</span> <span class="k">as</span> <span class="nn">vp</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># [...]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">UNIT_STRINGS</span> <span class="o">=</span> <span class="s2">&#34;, &#34;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;``</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">``&#34;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vp</span><span class="o">.</span><span class="n">UNITS</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="n">s</span> <span class="o">!=</span> <span class="s2">&#34;in&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">rst_prolog</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">.. |units| replace:: </span><span class="si">{</span><span class="n">UNIT_STRINGS</span><span class="si">}</span><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></div><p>(Note that <code>in</code> is explicitly excluded from the list because it is a reserved Python keyword and cannot be used in the context of <em>vpype</em> expressions.)</p>
 <p>And this is how the substitution is used in the actual documentation file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rst" data-lang="rst"><span style="color:#999;font-weight:bold;font-style:italic">..
-</span><span style="color:#999;font-weight:bold;font-style:italic">  docs/fundamentals.rst
-</span><span style="color:#999;font-weight:bold;font-style:italic">
-</span><span style="color:#999;font-weight:bold;font-style:italic"></span><span style="color:#099">*</span> Units constants (|units|).<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>  These variables may be used to convert values to CSS pixels unit, which <span style="color:#000;font-style:italic">*vpype*</span> uses internally. For example, the expression <span style="color:#d14">``%(3+4)*cm%``</span> evaluates to the pixel equivalent of 7 centimeters (e.g. ~264.6 pixels). (Note that expressions may overwrite these variables, e.g. to use the <span style="color:#d14">``m``</span> variable for another purpose.)<span style="color:#a61717;background-color:#e3d2d2">
-</span></code></pre></div><p><em>Et voilà!</em> Nice and easy. I certainly expect to use this technique often in the future.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rst" data-lang="rst"><span class="line"><span class="cl"><span class="cp">..
+</span></span></span><span class="line"><span class="cl"><span class="cp">  docs/fundamentals.rst
+</span></span></span><span class="line"><span class="cl"><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="m">*</span> Units constants (|units|).
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  These variables may be used to convert values to CSS pixels unit, which <span class="ge">*vpype*</span> uses internally. For example, the expression <span class="s">``%(3+4)*cm%``</span> evaluates to the pixel equivalent of 7 centimeters (e.g. ~264.6 pixels). (Note that expressions may overwrite these variables, e.g. to use the <span class="s">``m``</span> variable for another purpose.)
+</span></span></code></pre></div><p><em>Et voilà!</em> Nice and easy. I certainly expect to use this technique often in the future.</p>
 ]]></content:encoded>
     </item>
-    
     <item>
       <title>Generating beautiful Python API documentation with Sphinx AutoAPI</title>
       <link>https://bylr.info/articles/2022/05/10/api-doc-with-sphinx-autoapi/</link>
       <pubDate>Tue, 10 May 2022 00:00:00 +0000</pubDate>
-      
       <guid>https://bylr.info/articles/2022/05/10/api-doc-with-sphinx-autoapi/</guid>
-      <description>Following a recent discussion on Twitter, I decided to take yet another deep dive in my Python projects&#39; documentation and fix once and for all the issues I had with it. I first focused on the automatically-generated API reference section and this article details the results of my finding. Specifically, I&amp;rsquo;m using vsketch&amp;rsquo;s API reference, which I recently updated, as an example (documentation source.
-This article addresses the following objectives:</description>
-      <content:encoded><![CDATA[<p>Following a recent <a href="https://twitter.com/abey79/status/1521484512596746246?s=20&amp;t=3kEAgQUDFiJDRzz77UdTgA">discussion</a> on Twitter, I decided to take yet another deep dive in my Python projects' documentation and fix once and for all the issues I had with it. I first focused on the automatically-generated API reference section and this article details the results of my finding. Specifically, I&rsquo;m using <em>vsketch</em>&rsquo;s <a href="https://vsketch.readthedocs.io/en/latest/autoapi/vsketch/index.html">API reference</a>, which I recently updated, as an example (<a href="https://github.com/abey79/vsketch/tree/master/docs">documentation source</a>.</p>
+      <description>&lt;p&gt;Following a recent &lt;a href=&#34;https://twitter.com/abey79/status/1521484512596746246?s=20&amp;amp;t=3kEAgQUDFiJDRzz77UdTgA&#34;&gt;discussion&lt;/a&gt; on Twitter, I decided to take yet another deep dive in my Python projects&amp;rsquo; documentation and fix once and for all the issues I had with it. I first focused on the automatically-generated API reference section and this article details the results of my finding. Specifically, I&amp;rsquo;m using &lt;em&gt;vsketch&lt;/em&gt;&amp;rsquo;s &lt;a href=&#34;https://vsketch.readthedocs.io/en/latest/autoapi/vsketch/index.html&#34;&gt;API reference&lt;/a&gt;, which I recently updated, as an example (&lt;a href=&#34;https://github.com/abey79/vsketch/tree/master/docs&#34;&gt;documentation source&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This article addresses the following objectives:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Produce a beautiful API documentation based on the code docstrings that is both nice to look at and easy to navigate.&lt;/li&gt;
+&lt;li&gt;Support for a proper table of content navigation down to each class/module&amp;rsquo;s member.&lt;/li&gt;
+&lt;li&gt;Nice looking summary tables listing modules&amp;rsquo; and classes&amp;rsquo; contents.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;img src=&#34;https://bylr.info/sphinx-autoapi/example_doc.png&#34;alt=&#34;Example of documentation generated with this article&amp;#39;s techniques&#34;width=&#34;80%&#34;style=&#34;display:block;margin-left:auto;margin-right:auto&#34;/&gt;
+&lt;p&gt;This article targets an audience of FOSS maintainers who are unhappy with the state of their project&amp;rsquo;s API documentation, and are frustrated with the process of improving it. A basic understanding of Sphinx as well as an existing documentation setup is assumed. This article basically contains everything I wish I was told when I first started on my API reference improvement journey. For the beginners, I&amp;rsquo;ll provide pointers to help setting up a basic Sphinx.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>Following a recent <a href="https://twitter.com/abey79/status/1521484512596746246?s=20&amp;t=3kEAgQUDFiJDRzz77UdTgA">discussion</a> on Twitter, I decided to take yet another deep dive in my Python projects&rsquo; documentation and fix once and for all the issues I had with it. I first focused on the automatically-generated API reference section and this article details the results of my finding. Specifically, I&rsquo;m using <em>vsketch</em>&rsquo;s <a href="https://vsketch.readthedocs.io/en/latest/autoapi/vsketch/index.html">API reference</a>, which I recently updated, as an example (<a href="https://github.com/abey79/vsketch/tree/master/docs">documentation source</a>.</p>
 <p>This article addresses the following objectives:</p>
 <ul>
 <li>Produce a beautiful API documentation based on the code docstrings that is both nice to look at and easy to navigate.</li>
 <li>Support for a proper table of content navigation down to each class/module&rsquo;s member.</li>
-<li>Nice looking summary tables listing modules' and classes' contents.</li>
+<li>Nice looking summary tables listing modules&rsquo; and classes&rsquo; contents.</li>
 </ul>
 <img src="/sphinx-autoapi/example_doc.png"alt="Example of documentation generated with this article&#39;s techniques"width="80%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>This article targets an audience of FOSS maintainers who are unhappy with the state of their project&rsquo;s API documentation, and are frustrated with the process of improving it. A basic understanding of Sphinx as well as an existing documentation setup is assumed. This article basically contains everything I wish I was told when I first started on my API reference improvement journey. For the beginners, I&rsquo;ll provide pointers to help setting up a basic Sphinx.</p>
@@ -144,66 +165,66 @@ This article addresses the following objectives:</description>
 <li>Finally, <a href="https://readthedocs.org">Read the Docs</a> is likely the best place to host your documentation. It&rsquo;s very simple to setup and free for open source projects.</li>
 </ul>
 <p>As for the theme, my preference goes for <a href="https://pradyunsg.me">Pradyun Gedam</a>&rsquo;s <a href="https://github.com/pradyunsg/furo">Furo</a>. I&rsquo;m using it with the default configuration, so the only requirement is to enable it in your <code>conf.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">html_theme <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;furo&#34;</span>
-</code></pre></div><p>Note that some of the CSS provided in this article may need adjustments should you opt for a different theme.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">html_theme</span> <span class="o">=</span> <span class="s2">&#34;furo&#34;</span>
+</span></span></code></pre></div><p>Note that some of the CSS provided in this article may need adjustments should you opt for a different theme.</p>
 <h2 id="autoapi-setup">Autoapi setup</h2>
 <p>After trying both autodoc/autosummary and Sphinx AutoAPI, I opted to use the latter. Here are the main reasons behind this choice:</p>
 <ul>
 <li>Autosummary does not generate TOC entries for API elements such as classes/modules and their members. This is due to a <a href="https://github.com/sphinx-doc/sphinx/issues/6316">long-standing Sphinx limitation</a>. Autoapi works around this limitation (albeit imperfectly, as we&rsquo;ll later note).</li>
 <li>Autosummary defaults to <a href="https://github.com/sphinx-doc/sphinx/issues/7912">not generating anything</a> and is in my experience frustrating to setup. In contrast, autoapi produces usable output out-of-the-box.</li>
-<li>Templates are easier to write thanks to the rich &ldquo;mapper&rdquo; objects AutoAPI provides after parsing your code (see the <a href="#autoapi-objects">AutoAPI objects</a> section below).</li>
+<li>Templates are easier to write thanks to the rich &ldquo;mapper&rdquo; objects AutoAPI provides after parsing your code (see the <a href="/articles/2022/05/10/api-doc-with-sphinx-autoapi/#autoapi-objects">AutoAPI objects</a> section below).</li>
 </ul>
 <p>Note that there are two things called &ldquo;autoapi&rdquo; floating on the Internet: the <a href="https://github.com/readthedocs/sphinx-autoapi">Sphinx AutoAPI</a> project (<a href="https://sphinx-autoapi.readthedocs.io/en/latest/">documentation</a>) is the good one. The <a href="https://autoapi.readthedocs.io">other one</a> is unmaintained and barely documented. Make sure you don&rsquo;t loose time dealing with the wrong one.</p>
 <h3 id="basics">Basics</h3>
 <p>Setting up Sphinx AutoAPI is covered in their <a href="https://sphinx-autoapi.readthedocs.io/en/latest/tutorials.html#python">documentation</a>. It boils down to the following steps.</p>
 <ol>
 <li>Install the <code>sphinx-autoapi</code> package:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ pip install sphinx-autoapi
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ pip install sphinx-autoapi
+</span></span></code></pre></div></li>
 <li>Add AutoAPI it to the Sphinx extension list:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">extensions <span style="color:#000;font-weight:bold">=</span> [
-    <span style="color:#000;font-weight:bold">...</span>,
-    <span style="color:#d14">&#39;autoapi.extension&#39;</span>,
-]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;autoapi.extension&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span></code></pre></div></li>
 <li>List your package directories (or the directory containing them) and set basic options:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">autoapi_dirs <span style="color:#000;font-weight:bold">=</span> [<span style="color:#d14">&#39;../mypackage&#39;</span>]
-autoapi_type <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;python&#34;</span>
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">autoapi_dirs</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;../mypackage&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoapi_type</span> <span class="o">=</span> <span class="s2">&#34;python&#34;</span>
+</span></span></code></pre></div></li>
 <li>Add the generated documentation to your <code>index.rst</code> toctree:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rst" data-lang="rst">.. <span style="color:#000;font-weight:bold">toctree</span>::<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:maxdepth:</span> <span style="color:#900;font-weight:bold">3</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span><span style="color:#999;font-weight:bold;font-style:italic">   ...
-</span><span style="color:#999;font-weight:bold;font-style:italic">   autoapi/index
-</span></code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rst" data-lang="rst"><span class="line"><span class="cl"><span class="p">..</span> <span class="ow">toctree</span><span class="p">::</span>
+</span></span><span class="line"><span class="cl">   <span class="nc">:maxdepth:</span> <span class="nf">3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">   ...
+</span></span></span><span class="line"><span class="cl"><span class="cp">   autoapi/index
+</span></span></span></code></pre></div></li>
 </ol>
 <h3 id="setting-up-templates">Setting up templates</h3>
 <p>We will customise Sphinx AutoAPI&rsquo;s default templates. The easiest is to copy Sphinx AutoAPI&rsquo;s default templates in your project to serve as a starting point.</p>
 <p>First, run the following commands (adjusting for your Python version) from your documentation directory:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ mkdir _templates
-$ mkdir _template/autoapi
-$ cp <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-packages/autoapi/templates/index.rst _templates/autoapi/
-$ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-packages/autoapi/templates/python _templates/autoapi/ 
-</code></pre></div><p>Then, tell Sphinx AutoAPI of its template directory in your <code>conf.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">autoapi_template_dir <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;_templates/autoapi&#34;</span>
-</code></pre></div><p>A useful tip is to make a Git commit just after copying the built-in templates, such that you can track (and revert) your modifications. I&rsquo;ve used this extensively while working on my templates.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ mkdir _templates
+</span></span><span class="line"><span class="cl">$ mkdir _template/autoapi
+</span></span><span class="line"><span class="cl">$ cp <span class="nv">$VIRTUAL_ENV</span>/lib/python3.10/site-packages/autoapi/templates/index.rst _templates/autoapi/
+</span></span><span class="line"><span class="cl">$ cp -r <span class="nv">$VIRTUAL_ENV</span>/lib/python3.10/site-packages/autoapi/templates/python _templates/autoapi/ 
+</span></span></code></pre></div><p>Then, tell Sphinx AutoAPI of its template directory in your <code>conf.py</code> file:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">autoapi_template_dir</span> <span class="o">=</span> <span class="s2">&#34;_templates/autoapi&#34;</span>
+</span></span></code></pre></div><p>A useful tip is to make a Git commit just after copying the built-in templates, such that you can track (and revert) your modifications. I&rsquo;ve used this extensively while working on my templates.</p>
 <p>At this point, I suggest spending some time to become acquainted with the built-in templates and how they are organised and implemented. If you haven&rsquo;t used it before, it is also useful to review the Jinja2 templating language <a href="https://jinja.palletsprojects.com">documentation</a>.</p>
 <h3 id="other-configuration-options">Other configuration options</h3>
 <h4 id="autoapi_options"><code>autoapi_options</code></h4>
 <p>The <code>autoapi_options</code> controls various aspect of the generated documentation, including the type of class/module members that are listed. Its default value is sensible but I still felt like customising it:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">autoapi_options <span style="color:#000;font-weight:bold">=</span> [
-    <span style="color:#d14">&#34;members&#34;</span>,
-    <span style="color:#d14">&#34;undoc-members&#34;</span>,
-    <span style="color:#d14">&#34;show-inheritance&#34;</span>,
-    <span style="color:#d14">&#34;show-module-summary&#34;</span>,
-    <span style="color:#d14">&#34;imported-members&#34;</span>,
-]
-</code></pre></div><p>In particular, I want the summary at the top of the module&rsquo;s documentation (<code>show-module-summary</code>), but we will heavily customise it. Check <a href="https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html#confval-autoapi_options">the documentation</a> for a list of available options and their descriptions.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">autoapi_options</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;members&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;undoc-members&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;show-inheritance&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;show-module-summary&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;imported-members&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span></code></pre></div><p>In particular, I want the summary at the top of the module&rsquo;s documentation (<code>show-module-summary</code>), but we will heavily customise it. Check <a href="https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html#confval-autoapi_options">the documentation</a> for a list of available options and their descriptions.</p>
 <h4 id="autoapi_keep_files"><code>autoapi_keep_files</code></h4>
 <p>Another useful option is <code>autoapi_keep_files</code>. Sphinx-autoapi generates .rst pages for the documentation during the build process, but defaults to deleting them after completion. It&rsquo;s often useful to keep them around for inspection and debugging purposes:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">autoapi_keep_files <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">True</span>
-</code></pre></div><h4 id="autodoc_typehints"><code>autodoc_typehints</code></h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">autoapi_keep_files</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span></code></pre></div><h4 id="autodoc_typehints"><code>autodoc_typehints</code></h4>
 <p>This is technically an autodoc setting, but Sphinx AutoAPI honours it. It controls if/where type hints are included in the documentation. The possible values are the following:</p>
 <ul>
 <li><code>&quot;signature&quot;</code>: type hints are included in the function signature, which appears first in the member&rsquo;s documentation</li>
@@ -212,8 +233,8 @@ $ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-pack
 <li><code>&quot;none&quot;</code>: type hints are not included</li>
 </ul>
 <p>My preference goes for <code>&quot;signature&quot;</code>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">autodoc_typehints <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;signature&#34;</span>
-</code></pre></div><h3 id="autoapi-objects">AutoAPI objects</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">autodoc_typehints</span> <span class="o">=</span> <span class="s2">&#34;signature&#34;</span>
+</span></span></code></pre></div><h3 id="autoapi-objects">AutoAPI objects</h3>
 <p>Understanding the Sphinx AutoAPI objects is key to customising templates. They are one of the major difference with respect to autodoc/autosummary.</p>
 <p>In order to generate the API documentation, the autodoc <em>loads</em> your actual code and uses Python&rsquo;s introspection capabilities to extract the required information from your module and class objects. In contrast, Sphinx AutoAPI <em>parses</em> your Python code and builds a collection of so-called &ldquo;mapper&rdquo; objects which describe your code and its structure. These objects are then passed on as context to the Jinja2 templating engine. Oddly, the documentation doesn&rsquo;t provide a reference about them, but their <a href="https://github.com/readthedocs/sphinx-autoapi/blob/v1.8.4/autoapi/mappers/python/objects.py">implementation</a> is easy to read.</p>
 <p>Here is a summary of some of the attributes that are useful when writing templates:</p>
@@ -236,14 +257,14 @@ $ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-pack
 <dd><em>(Functions and methods only)</em> List of 4-tuples describing the function&rsquo;s arguments. The first item is the star operator if any (<code>&quot;*&quot;</code>, <code>&quot;**&quot;</code>, or <code>None</code>), the second is the argument name, the third is the argument type or <code>None</code>, and the fourth is the argument default value or <code>None</code>. This key piece of data will enable us to recreate the signatures according to our needs.</dd>
 </dl>
 <p>When working on your documentation, it is often useful to inspect the contents of these mapper objects using a debugger. This can be achieved by adding an handler for the <code>autoapi-skip-member</code> event and setting a conditional breakpoint:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">skip_member</span>(app, what, name, obj, skip, options):
-    <span style="color:#998;font-style:italic"># conditional breakpoint here</span>
-    <span style="color:#000;font-weight:bold">return</span> skip
-
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">setup</span>(sphinx):
-    sphinx<span style="color:#000;font-weight:bold">.</span>connect(<span style="color:#d14">&#34;autoapi-skip-member&#34;</span>, skip_member)
-</code></pre></div><p>This event will be triggered for every single Python object parsed from your code. By breaking, for example, when <code>obj.name == &quot;my_module&quot;</code>, the <code>obj</code> argument and its children can be fully inspected. I use the following run configuration in my IDE for this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">skip_member</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">what</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">skip</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># conditional breakpoint here</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">skip</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">setup</span><span class="p">(</span><span class="n">sphinx</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphinx</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&#34;autoapi-skip-member&#34;</span><span class="p">,</span> <span class="n">skip_member</span><span class="p">)</span>
+</span></span></code></pre></div><p>This event will be triggered for every single Python object parsed from your code. By breaking, for example, when <code>obj.name == &quot;my_module&quot;</code>, the <code>obj</code> argument and its children can be fully inspected. I use the following run configuration in my IDE for this:</p>
 <ul>
 <li>Execute module: <code>sphinx.cmd.build</code></li>
 <li>Parameters: <code>-M html . _build</code></li>
@@ -261,44 +282,44 @@ $ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-pack
 <img src="/sphinx-autoapi/demo_class_doc.png"alt="Example of documentation generated with this article&#39;s techniques"width="80%"style="display:block;margin-left:auto;margin-right:auto"/>
 <h3 id="basic-macro-setup">Basic macro setup</h3>
 <p>The basic insight is that a summary table can be implemented using Sphinx&rsquo;s <a href="https://docutils.sourceforge.io/docs/ref/rst/directives.html#list-table"><code>list-table</code></a>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rst" data-lang="rst">.. <span style="color:#000;font-weight:bold">list-table</span>:: Title<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:header-rows:</span> <span style="color:#900;font-weight:bold">0</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:widths:</span> <span style="color:#900;font-weight:bold">auto</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   
-   <span style="color:#099">*</span> - Item 1<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>     <span style="color:#099">-</span> This is the description of the first item.<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#099">*</span> - Name 2<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>     - This is also a description, but this time for the second item.<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#099">*</span> - ...<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>     - ...<span style="color:#a61717;background-color:#e3d2d2">
-</span></code></pre></div><img src="/sphinx-autoapi/basic_table.png"alt="Example of basic table."width="60%"style="display:block;margin-left:auto;margin-right:auto"/>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rst" data-lang="rst"><span class="line"><span class="cl"><span class="p">..</span> <span class="ow">list-table</span><span class="p">::</span> Title
+</span></span><span class="line"><span class="cl">   <span class="nc">:header-rows:</span> <span class="nf">0</span>
+</span></span><span class="line"><span class="cl">   <span class="nc">:widths:</span> <span class="nf">auto</span>
+</span></span><span class="line"><span class="cl">   
+</span></span><span class="line"><span class="cl">   <span class="m">*</span> - Item 1
+</span></span><span class="line"><span class="cl">     <span class="m">-</span> This is the description of the first item.
+</span></span><span class="line"><span class="cl">   <span class="m">*</span> - Name 2
+</span></span><span class="line"><span class="cl">     - This is also a description, but this time for the second item.
+</span></span><span class="line"><span class="cl">   <span class="m">*</span> - ...
+</span></span><span class="line"><span class="cl">     - ...
+</span></span></code></pre></div><img src="/sphinx-autoapi/basic_table.png"alt="Example of basic table."width="60%"style="display:block;margin-left:auto;margin-right:auto"/>
 <p>Such a table can be generated with the following Jinja macro:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">macro</span> <span style="color:#008080">auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">objs</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;&#39;</span><span style="color:#000;font-weight:bold">)</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-.. list-table:: <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">title</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   :header-rows: 0
-   :widths: auto
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">obj</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">objs</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    * - obj.name
-      - obj.summary
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endfor</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endmacro</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>To test this, create a file named <code>_templates/autoapi/macros.rst</code> and add the code above. Then, make the following edits to the <code>_templates/autoapi/python/module.rst</code> file:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">auto_summary</span><span class="o">(</span><span class="nv">objs</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="o">)</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">.. list-table:: </span><span class="cp">{{</span> <span class="nv">title</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   :header-rows: 0
+</span></span></span><span class="line"><span class="cl"><span class="x">   :widths: auto
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">for</span> <span class="nv">obj</span> <span class="k">in</span> <span class="nv">objs</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    * - obj.name
+</span></span></span><span class="line"><span class="cl"><span class="x">      - obj.summary
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endmacro</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>To test this, create a file named <code>_templates/autoapi/macros.rst</code> and add the code above. Then, make the following edits to the <code>_templates/autoapi/python/module.rst</code> file:</p>
 <ul>
 <li>At the top of the file, import <code>macros.rst</code> to make it available for use:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">import</span> <span style="color:#d14">&#39;macros.rst&#39;</span> <span style="color:#000;font-weight:bold">as</span> <span style="color:#008080">macros</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">import</span> <span class="s1">&#39;macros.rst&#39;</span> <span class="k">as</span> <span class="nv">macros</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div></li>
 <li>Locate where the class summary is generated:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja">.. autoapisummary::
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">klass</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">visible_classes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">klass.id</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endfor</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="x">.. autoapisummary::
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">for</span> <span class="nv">klass</span> <span class="k">in</span> <span class="nv">visible_classes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{{</span> <span class="nv">klass.id</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div></li>
 <li>Replace the code above by a call to our macro:
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">visible_classes</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Classes&#34;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">visible_classes</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Classes&#34;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span></code></pre></div></li>
 </ul>
 <p>Here is the result I obtain with my project:</p>
 <img src="/sphinx-autoapi/basic_class_table.png"alt="Example of basic class table."width="70%"style="display:block;margin-left:auto;margin-right:auto"/>
@@ -306,87 +327,87 @@ $ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-pack
 <h3 id="custom-labels">Custom labels</h3>
 <p>Before fixing our macro, we must discuss these nice looking &ldquo;prop&rdquo;, &ldquo;static&rdquo;, and &ldquo;class&rdquo; tag-like labels in the example tables above. These are implemented using a custom <a href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html">role</a> with some CSS attached to it.</p>
 <p>This StackOverflow <a href="https://stackoverflow.com/a/9707879/229511">answer</a> explains how to create a custom role and make it globally available to your documentation. Basically, just add the following to your <code>conf.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">rst_prolog <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;&#34;&#34;
-</span><span style="color:#d14">.. role:: summarylabel
-</span><span style="color:#d14">&#34;&#34;&#34;</span>
-</code></pre></div><p>The <code>role</code> directive creates a new role which can then be used as follows:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rst" data-lang="rst"><span style="color:#008080">:summarylabel:</span><span style="color:#008080">`My Label`</span><span style="color:#a61717;background-color:#e3d2d2">
-</span></code></pre></div><p>Sphinx generates the corresponding HTML code:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-html" data-lang="html">&lt;<span style="color:#000080">span</span> <span style="color:#008080">class</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;summarylabel&#34;</span>&gt;My label&lt;/<span style="color:#000080">span</span>&gt;
-</code></pre></div><p>Since it sets an HTML class named after the role, it&rsquo;s easy to adjust the label appearance using some custom CSS. Create a file named <code>_static/css/custom.css</code> in your documentation directory and add the following CSS:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-css" data-lang="css"><span style="color:#000080">span</span>.<span style="color:#458;font-weight:bold">summarylabel</span> {
-    <span style="color:#000;font-weight:bold">background-color</span>: <span style="color:#900;font-weight:bold">var</span>(<span style="color:#000;font-weight:bold">--</span><span style="color:#000;font-weight:bold">color</span><span style="color:#000;font-weight:bold">-</span>foreground<span style="color:#000;font-weight:bold">-</span>secondary);
-    <span style="color:#000;font-weight:bold">color</span>: <span style="color:#900;font-weight:bold">var</span>(<span style="color:#000;font-weight:bold">--</span><span style="color:#000;font-weight:bold">color</span><span style="color:#000;font-weight:bold">-</span>background<span style="color:#000;font-weight:bold">-</span>secondary);
-    <span style="color:#000;font-weight:bold">font-size</span>: <span style="color:#099">70</span><span style="color:#458;font-weight:bold">%</span>;
-    <span style="color:#000;font-weight:bold">padding-left</span>: <span style="color:#099">2</span><span style="color:#458;font-weight:bold">px</span>;
-    <span style="color:#000;font-weight:bold">padding-right</span>: <span style="color:#099">2</span><span style="color:#458;font-weight:bold">px</span>;
-    <span style="color:#000;font-weight:bold">border-radius</span>: <span style="color:#099">3</span><span style="color:#458;font-weight:bold">px</span>;
-    <span style="color:#000;font-weight:bold">vertical-align</span>: <span style="color:#099">15</span><span style="color:#458;font-weight:bold">%</span>;
-    <span style="color:#000;font-weight:bold">padding-bottom</span>: <span style="color:#099">2</span><span style="color:#458;font-weight:bold">px</span>;
-    <span style="color:#000;font-weight:bold">filter</span>: <span style="color:#0086b3">opacity</span>(<span style="color:#099">40</span><span style="color:#458;font-weight:bold">%</span>);
-}
-</code></pre></div><p>Note the use of CSS variables in order to support Furo&rsquo;s dynamic night mode feature.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">rst_prolog</span> <span class="o">=</span> <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">.. role:: summarylabel
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></div><p>The <code>role</code> directive creates a new role which can then be used as follows:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rst" data-lang="rst"><span class="line"><span class="cl"><span class="na">:summarylabel:</span><span class="nv">`My Label`</span>
+</span></span></code></pre></div><p>Sphinx generates the corresponding HTML code:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;summarylabel&#34;</span><span class="p">&gt;</span>My label<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span></code></pre></div><p>Since it sets an HTML class named after the role, it&rsquo;s easy to adjust the label appearance using some custom CSS. Create a file named <code>_static/css/custom.css</code> in your documentation directory and add the following CSS:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="nt">span</span><span class="p">.</span><span class="nc">summarylabel</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">background-color</span><span class="p">:</span> <span class="nf">var</span><span class="p">(</span><span class="o">--</span><span class="kc">color</span><span class="o">-</span><span class="n">foreground</span><span class="o">-</span><span class="n">secondary</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">color</span><span class="p">:</span> <span class="nf">var</span><span class="p">(</span><span class="o">--</span><span class="kc">color</span><span class="o">-</span><span class="n">background</span><span class="o">-</span><span class="n">secondary</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">font-size</span><span class="p">:</span> <span class="mi">70</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">padding-left</span><span class="p">:</span> <span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">padding-right</span><span class="p">:</span> <span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">border-radius</span><span class="p">:</span> <span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vertical-align</span><span class="p">:</span> <span class="mi">15</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">padding-bottom</span><span class="p">:</span> <span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">filter</span><span class="p">:</span> <span class="nb">opacity</span><span class="p">(</span><span class="mi">40</span><span class="kt">%</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Note the use of CSS variables in order to support Furo&rsquo;s dynamic night mode feature.</p>
 <p>Finally, we must tell Sphinx about this CSS file in the <code>conf.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">html_css_files <span style="color:#000;font-weight:bold">=</span> [
-    <span style="color:#d14">&#34;css/custom.css&#34;</span>,
-]
-</code></pre></div><h3 id="customising-the-table-appearance">Customising the table appearance</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">html_css_files</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;css/custom.css&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span></code></pre></div><h3 id="customising-the-table-appearance">Customising the table appearance</h3>
 <p>A similar CSS approach can be used to customise the appearance of the summary table itself. By adding the <code>:class:</code> option to the <code>list-table</code> directive, we can tell Sphinx to attach an HTML class to the <code>&lt;table&gt;</code> element, which we can then customise with CSS:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-rst" data-lang="rst">.. <span style="color:#000;font-weight:bold">list-table</span>:: Title<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:header-rows:</span> <span style="color:#900;font-weight:bold">0</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:widths:</span> <span style="color:#900;font-weight:bold">auto</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   <span style="color:#458;font-weight:bold">:class:</span> <span style="color:#900;font-weight:bold">summarytable</span><span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>   
-   <span style="color:#099">*</span> - ...<span style="color:#a61717;background-color:#e3d2d2">
-</span><span style="color:#a61717;background-color:#e3d2d2"></span>     <span style="color:#099">-</span> ...<span style="color:#a61717;background-color:#e3d2d2">
-</span></code></pre></div><p>For my project, the only change I made to the default appearance is to force the table to span the entire width regardless of its contents. This can be done by adding the following code to our <code>custom.css</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-css" data-lang="css"><span style="color:#000080">table</span>.<span style="color:#458;font-weight:bold">summarytable</span> {
-    <span style="color:#000;font-weight:bold">width</span>: <span style="color:#099">100</span><span style="color:#458;font-weight:bold">%</span>;
-}
-</code></pre></div><h3 id="putting-it-all-together">Putting it all together</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rst" data-lang="rst"><span class="line"><span class="cl"><span class="p">..</span> <span class="ow">list-table</span><span class="p">::</span> Title
+</span></span><span class="line"><span class="cl">   <span class="nc">:header-rows:</span> <span class="nf">0</span>
+</span></span><span class="line"><span class="cl">   <span class="nc">:widths:</span> <span class="nf">auto</span>
+</span></span><span class="line"><span class="cl">   <span class="nc">:class:</span> <span class="nf">summarytable</span>
+</span></span><span class="line"><span class="cl">   
+</span></span><span class="line"><span class="cl">   <span class="m">*</span> - ...
+</span></span><span class="line"><span class="cl">     <span class="m">-</span> ...
+</span></span></code></pre></div><p>For my project, the only change I made to the default appearance is to force the table to span the entire width regardless of its contents. This can be done by adding the following code to our <code>custom.css</code> file:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="nt">table</span><span class="p">.</span><span class="nc">summarytable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">width</span><span class="p">:</span> <span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h3 id="putting-it-all-together">Putting it all together</h3>
 <p>We are now ready to put everything together and improve our <code>auto_summary()</code> macro to our liking. Here is the final code for <code>macros.rst</code>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">macro</span> <span style="color:#008080">_render_item_name</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">obj</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">sig</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">False</span><span style="color:#000;font-weight:bold">)</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-:py:obj:`<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">obj.name</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span> &lt;<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">obj.id</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>&gt;`
-     <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">sig</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-       \ (
-       <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">arg</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.obj.args</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-          <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">arg</span><span style="color:#000;font-weight:bold">[</span><span style="color:#099">0</span><span style="color:#000;font-weight:bold">]</span> <span style="color:#999;font-weight:bold;font-style:italic">%}{{</span> <span style="color:#008080">arg</span><span style="color:#000;font-weight:bold">[</span><span style="color:#099">0</span><span style="color:#000;font-weight:bold">]|</span><span style="color:#900;font-weight:bold">replace</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#39;*&#39;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#39;\*&#39;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}{%</span> <span style="color:#000;font-weight:bold">endif</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}{{</span>  <span style="color:#008080">arg</span><span style="color:#000;font-weight:bold">[</span><span style="color:#099">1</span><span style="color:#000;font-weight:bold">]</span> -<span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-          <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">if</span> <span style="color:#000;font-weight:bold">not</span> <span style="color:#0086b3">loop</span><span style="color:#008080">.last</span>  <span style="color:#999;font-weight:bold;font-style:italic">%}</span>, <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-       <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">endfor</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-       )<span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">endif</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">endmacro</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">macro</span> <span style="color:#008080">_item</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">obj</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">sig</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">False</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">label</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;&#39;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   * - <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">_render_item_name</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">obj</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">sig</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-     - <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">label</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>:summarylabel:`<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">label</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>` <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">obj.summary</span> <span style="color:#999;font-weight:bold;font-style:italic">%}{{</span> <span style="color:#008080">obj.summary</span> <span style="color:#999;font-weight:bold;font-style:italic">}}{%</span> <span style="color:#000;font-weight:bold">else</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>\-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#000;font-weight:bold">+</span><span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endmacro</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">macro</span> <span style="color:#008080">auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">objs</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;&#39;</span><span style="color:#000;font-weight:bold">)</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-.. list-table:: <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">title</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   :header-rows: 0
-   :widths: auto
-   :class: summarytable
-
-  <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">obj</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">objs</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">sig</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">(</span><span style="color:#008080">obj.type</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#000;font-weight:bold">[</span><span style="color:#d14">&#39;method&#39;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#39;function&#39;</span><span style="color:#000;font-weight:bold">]</span> <span style="color:#000;font-weight:bold">and</span> <span style="color:#000;font-weight:bold">not</span> <span style="color:#d14">&#39;property&#39;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.properties</span><span style="color:#000;font-weight:bold">)</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">if</span> <span style="color:#d14">&#39;property&#39;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.properties</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-      <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">label</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#39;prop&#39;</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">elif</span> <span style="color:#d14">&#39;classmethod&#39;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.properties</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-      <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">label</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#39;class&#39;</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">elif</span> <span style="color:#d14">&#39;abstractmethod&#39;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.properties</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-      <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">label</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#39;abc&#39;</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">elif</span> <span style="color:#d14">&#39;staticmethod&#39;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">obj.properties</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-      <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">label</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#39;static&#39;</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">else</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-      <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">label</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#39;&#39;</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-    <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">endif</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-    <span style="color:#999;font-weight:bold;font-style:italic">{{</span><span style="color:#000;font-weight:bold">-</span> <span style="color:#008080">_item</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">obj</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">sig</span><span style="color:#000;font-weight:bold">=</span><span style="color:#008080">sig</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">label</span><span style="color:#000;font-weight:bold">=</span><span style="color:#008080">label</span><span style="color:#000;font-weight:bold">)</span> -<span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-  <span style="color:#999;font-weight:bold;font-style:italic">{%</span>- <span style="color:#000;font-weight:bold">endfor</span> -<span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endmacro</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>The work is now split in three macros:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">_render_item_name</span><span class="o">(</span><span class="nv">obj</span><span class="o">,</span> <span class="nv">sig</span><span class="o">=</span><span class="kp">False</span><span class="o">)</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">:py:obj:`</span><span class="cp">{{</span> <span class="nv">obj.name</span> <span class="cp">}}</span><span class="x"> &lt;</span><span class="cp">{{</span> <span class="nv">obj.id</span> <span class="cp">}}</span><span class="x">&gt;`
+</span></span></span><span class="line"><span class="cl"><span class="x">     </span><span class="cp">{%</span>- <span class="k">if</span> <span class="nv">sig</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">       \ (
+</span></span></span><span class="line"><span class="cl"><span class="x">       </span><span class="cp">{%</span>- <span class="k">for</span> <span class="nv">arg</span> <span class="k">in</span> <span class="nv">obj.obj.args</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">          </span><span class="cp">{%</span>- <span class="k">if</span> <span class="nv">arg</span><span class="o">[</span><span class="m">0</span><span class="o">]</span> <span class="cp">%}{{</span> <span class="nv">arg</span><span class="o">[</span><span class="m">0</span><span class="o">]|</span><span class="nf">replace</span><span class="o">(</span><span class="s1">&#39;*&#39;</span><span class="o">,</span> <span class="s1">&#39;\*&#39;</span><span class="o">)</span> <span class="cp">}}{%</span> <span class="k">endif</span> -<span class="cp">%}{{</span>  <span class="nv">arg</span><span class="o">[</span><span class="m">1</span><span class="o">]</span> -<span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">          </span><span class="cp">{%</span>- <span class="k">if</span> <span class="k">not</span> <span class="nb">loop</span><span class="nv">.last</span>  <span class="cp">%}</span><span class="x">, </span><span class="cp">{%</span> <span class="k">endif</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">       </span><span class="cp">{%</span>- <span class="k">endfor</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">       )</span><span class="cp">{%</span>- <span class="k">endif</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span>- <span class="k">endmacro</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">_item</span><span class="o">(</span><span class="nv">obj</span><span class="o">,</span> <span class="nv">sig</span><span class="o">=</span><span class="kp">False</span><span class="o">,</span> <span class="nv">label</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="o">)</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   * - </span><span class="cp">{{</span> <span class="nv">_render_item_name</span><span class="o">(</span><span class="nv">obj</span><span class="o">,</span> <span class="nv">sig</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">     - </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">label</span> <span class="cp">%}</span><span class="x">:summarylabel:`</span><span class="cp">{{</span> <span class="nv">label</span> <span class="cp">}}</span><span class="x">` </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}{%</span> <span class="k">if</span> <span class="nv">obj.summary</span> <span class="cp">%}{{</span> <span class="nv">obj.summary</span> <span class="cp">}}{%</span> <span class="k">else</span> <span class="cp">%}</span><span class="x">\-</span><span class="cp">{%</span> <span class="k">endif</span> <span class="o">+</span><span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endmacro</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">auto_summary</span><span class="o">(</span><span class="nv">objs</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="o">)</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">.. list-table:: </span><span class="cp">{{</span> <span class="nv">title</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   :header-rows: 0
+</span></span></span><span class="line"><span class="cl"><span class="x">   :widths: auto
+</span></span></span><span class="line"><span class="cl"><span class="x">   :class: summarytable
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">obj</span> <span class="k">in</span> <span class="nv">objs</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">sig</span> <span class="o">=</span> <span class="o">(</span><span class="nv">obj.type</span> <span class="k">in</span> <span class="o">[</span><span class="s1">&#39;method&#39;</span><span class="o">,</span> <span class="s1">&#39;function&#39;</span><span class="o">]</span> <span class="k">and</span> <span class="k">not</span> <span class="s1">&#39;property&#39;</span> <span class="k">in</span> <span class="nv">obj.properties</span><span class="o">)</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">if</span> <span class="s1">&#39;property&#39;</span> <span class="k">in</span> <span class="nv">obj.properties</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">      </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">label</span> <span class="o">=</span> <span class="s1">&#39;prop&#39;</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">elif</span> <span class="s1">&#39;classmethod&#39;</span> <span class="k">in</span> <span class="nv">obj.properties</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">      </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">label</span> <span class="o">=</span> <span class="s1">&#39;class&#39;</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">elif</span> <span class="s1">&#39;abstractmethod&#39;</span> <span class="k">in</span> <span class="nv">obj.properties</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">      </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">label</span> <span class="o">=</span> <span class="s1">&#39;abc&#39;</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">elif</span> <span class="s1">&#39;staticmethod&#39;</span> <span class="k">in</span> <span class="nv">obj.properties</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">      </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">label</span> <span class="o">=</span> <span class="s1">&#39;static&#39;</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">else</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">      </span><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">label</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{%</span>- <span class="k">endif</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">    </span><span class="cp">{{</span><span class="o">-</span> <span class="nv">_item</span><span class="o">(</span><span class="nv">obj</span><span class="o">,</span> <span class="nv">sig</span><span class="o">=</span><span class="nv">sig</span><span class="o">,</span> <span class="nv">label</span><span class="o">=</span><span class="nv">label</span><span class="o">)</span> -<span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">  </span><span class="cp">{%</span>- <span class="k">endfor</span> -<span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endmacro</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>The work is now split in three macros:</p>
 <dl>
 <dt><code>auto_summary()</code></dt>
 <dd>This is the &ldquo;public&rdquo; macro. It generates a table based on a list of mapper objects, with an optional title. It iterates over the list of objects, and, for each of them, determines if the signature should be generated (functions and non-property methods) and if some label should be attached. It then uses <code>_item()</code> to generate each object&rsquo;s code.</dd>
@@ -398,120 +419,120 @@ $ cp -r <span style="color:#008080">$VIRTUAL_ENV</span>/lib/python3.10/site-pack
 <h2 id="improving-the-default-templates">Improving the default templates</h2>
 <p>With our <code>auto_summary()</code> macro completed, we are now ready to customise our templates, but we still have one issue to resolve before we do so.</p>
 <h3 id="categorising-objects-with-a-custom-jinja2-test">Categorising objects with a custom Jinja2 test</h3>
-<p>As we saw in the <a href="#autoapi-objects">AutoAPI objects</a> section, mapper objects representing modules or classes have a <code>children</code> attribute which lists the objects it contains. For example, a module&rsquo;s <code>children</code> attribute lists all the classes, functions and attributes defined within it.</p>
+<p>As we saw in the <a href="/articles/2022/05/10/api-doc-with-sphinx-autoapi/#autoapi-objects">AutoAPI objects</a> section, mapper objects representing modules or classes have a <code>children</code> attribute which lists the objects it contains. For example, a module&rsquo;s <code>children</code> attribute lists all the classes, functions and attributes defined within it.</p>
 <p>In order to categorise these children into separate sub-lists, the built-in templates heavily use the <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#jinja-filters.selectattr"><code>selectattr()</code></a> and <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#jinja-filters.rejectattr"><code>rejectattr()</code></a> filters. For example, a list of classes in a module can be obtained as follows:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">visible_children</span> <span style="color:#000;font-weight:bold">=</span>
-    <span style="color:#008080">module_object.children</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;display&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">rejectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;imported&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">visible_classes</span> <span style="color:#000;font-weight:bold">=</span>
-    <span style="color:#008080">visible_children</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;type&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;equalto&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;class&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>This code selects the visible (but not imported) children from <code>module_object</code>, and then further selects children which have their <code>type</code> set to <code>&quot;class&quot;</code>. In the code above, <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#jinja-tests.eq"><code>&quot;equalto&quot;</code></a> is known as a Jinja <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#tests">test</a>. There are many such <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#builtin-tests">built-in tests</a> in Jinja2.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">set</span> <span class="nv">visible_children</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">module_object.children</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;display&#34;</span><span class="o">)|</span><span class="nf">rejectattr</span><span class="o">(</span><span class="s2">&#34;imported&#34;</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">set</span> <span class="nv">visible_classes</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">visible_children</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;type&#34;</span><span class="o">,</span> <span class="s2">&#34;equalto&#34;</span><span class="o">,</span> <span class="s2">&#34;class&#34;</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>This code selects the visible (but not imported) children from <code>module_object</code>, and then further selects children which have their <code>type</code> set to <code>&quot;class&quot;</code>. In the code above, <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#jinja-tests.eq"><code>&quot;equalto&quot;</code></a> is known as a Jinja <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#tests">test</a>. There are many such <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/#builtin-tests">built-in tests</a> in Jinja2.</p>
 <p>As stated before, we aim to categorise properties as attributes instead of methods. To that end, we will have to filter methods whose <code>properties</code> attribute contains <code>&quot;property&quot;</code>. Intuition dictates that the following code achieves this:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">property_methods</span> <span style="color:#000;font-weight:bold">=</span>
-    <span style="color:#008080">all_methods</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;properties&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;contains&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;property&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>The bad news is that no such <code>&quot;contains&quot;</code> test exists by default in Jinja2. The good news is that it is trivial to add one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">set</span> <span class="nv">property_methods</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">all_methods</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;properties&#34;</span><span class="o">,</span> <span class="s2">&#34;contains&#34;</span><span class="o">,</span> <span class="s2">&#34;property&#34;</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>The bad news is that no such <code>&quot;contains&quot;</code> test exists by default in Jinja2. The good news is that it is trivial to add one.</p>
 <p>First, the actual test must be written. Add the following code to your <code>conf.py</code> file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">contains</span>(seq, item):
-    <span style="color:#000;font-weight:bold">return</span> item <span style="color:#000;font-weight:bold">in</span> seq
-</code></pre></div><p>Then, we just need to add this test to the Jinja <a href="https://jinja.palletsprojects.com/en/3.1.x/api/#jinja2.Environment">environment</a>. Sphinx AutoAPI provides a hook for that:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">prepare_jinja_env</span>(jinja_env) <span style="color:#000;font-weight:bold">-&gt;</span> <span style="color:#000;font-weight:bold">None</span>:
-    jinja_env<span style="color:#000;font-weight:bold">.</span>tests[<span style="color:#d14">&#34;contains&#34;</span>] <span style="color:#000;font-weight:bold">=</span> contains
-
-autoapi_prepare_jinja_env <span style="color:#000;font-weight:bold">=</span> prepare_jinja_env
-</code></pre></div><p>With this in your <code>conf.py</code> file, the template code above will work as expected.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">contains</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">seq</span>
+</span></span></code></pre></div><p>Then, we just need to add this test to the Jinja <a href="https://jinja.palletsprojects.com/en/3.1.x/api/#jinja2.Environment">environment</a>. Sphinx AutoAPI provides a hook for that:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">prepare_jinja_env</span><span class="p">(</span><span class="n">jinja_env</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">jinja_env</span><span class="o">.</span><span class="n">tests</span><span class="p">[</span><span class="s2">&#34;contains&#34;</span><span class="p">]</span> <span class="o">=</span> <span class="n">contains</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">autoapi_prepare_jinja_env</span> <span class="o">=</span> <span class="n">prepare_jinja_env</span>
+</span></span></code></pre></div><p>With this in your <code>conf.py</code> file, the template code above will work as expected.</p>
 <h3 id="updating-templates">Updating templates</h3>
-<p>We previously replaced one of <code>module.rst</code>&rsquo;s use of <code>autoapisummary</code> by our <code>auto_summary()</code> macro (see <a href="#basic-macro-setup">Basic macro setup</a>). It is now time to generalise the use of our macro. At this stage, the details of how this is done is to a large extent up to reader&rsquo;s taste. The <a href="https://github.com/abey79/vsketch/tree/master/docs/_templates/autoapi">templates</a> of <a href="https://github.com/abey79/vsketch">vsketch</a> can serve as fully-functional example and can readily be used in another projects.</p>
+<p>We previously replaced one of <code>module.rst</code>&rsquo;s use of <code>autoapisummary</code> by our <code>auto_summary()</code> macro (see <a href="/articles/2022/05/10/api-doc-with-sphinx-autoapi/#basic-macro-setup">Basic macro setup</a>). It is now time to generalise the use of our macro. At this stage, the details of how this is done is to a large extent up to reader&rsquo;s taste. The <a href="https://github.com/abey79/vsketch/tree/master/docs/_templates/autoapi">templates</a> of <a href="https://github.com/abey79/vsketch">vsketch</a> can serve as fully-functional example and can readily be used in another projects.</p>
 <p>For the <code>module.rst</code> template, I have opted to simplify the overview&rsquo;s structure by just generating tables (without headings) for classes, functions, and attributes:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#d14">&#34;show-module-summary&#34;</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">autoapi_options</span> <span style="color:#000;font-weight:bold">and</span> <span style="color:#000;font-weight:bold">(</span><span style="color:#008080">visible_classes</span> <span style="color:#000;font-weight:bold">or</span> <span style="color:#008080">visible_functions</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">block</span> <span style="color:#008080">classes</span> <span style="color:#000;font-weight:bold">scoped</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">visible_classes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">visible_classes</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Classes&#34;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endblock</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">block</span> <span style="color:#008080">functions</span> <span style="color:#000;font-weight:bold">scoped</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">visible_functions</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">visible_functions</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Functions&#34;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endblock</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">block</span> <span style="color:#008080">attributes</span> <span style="color:#000;font-weight:bold">scoped</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">visible_attributes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">visible_attributes</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Attributes&#34;</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endblock</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-<span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>For the <code>class.rst</code> template, I chose to rework the structure of the documentation into two <a href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-rubric">rubrics</a>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja">   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">visible_methods</span> <span style="color:#000;font-weight:bold">or</span> <span style="color:#008080">visible_attributes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   .. rubric:: Overview
-
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">summary_methods</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#008080">visible_methods</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">rejectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;properties&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;contains&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;property&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">summary_attributes</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#008080">visible_attributes</span> <span style="color:#000;font-weight:bold">+</span> <span style="color:#008080">visible_methods</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;properties&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;contains&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;property&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">summary_attributes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">summary_attributes</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Attributes&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">indent</span><span style="color:#000;font-weight:bold">(</span><span style="color:#099">3</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">if</span> <span style="color:#008080">summary_methods</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">macros.auto_summary</span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">summary_methods</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">title</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;Methods&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">indent</span><span style="color:#000;font-weight:bold">(</span><span style="color:#099">3</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-
-   .. rubric:: Members
-
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">attribute</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">visible_attributes</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">attribute.render</span><span style="color:#000;font-weight:bold">()|</span><span style="color:#900;font-weight:bold">indent</span><span style="color:#000;font-weight:bold">(</span><span style="color:#099">3</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endfor</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">for</span> <span style="color:#008080">method</span> <span style="color:#000;font-weight:bold">in</span> <span style="color:#008080">visible_methods</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{{</span> <span style="color:#008080">method.render</span><span style="color:#000;font-weight:bold">()|</span><span style="color:#900;font-weight:bold">indent</span><span style="color:#000;font-weight:bold">(</span><span style="color:#099">3</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#999;font-weight:bold;font-style:italic">}}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endfor</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-   <span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">endif</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>Note the use of the custom <code>&quot;contains&quot;</code> Jinja2 test we implemented earlier.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">if</span> <span class="s2">&#34;show-module-summary&#34;</span> <span class="k">in</span> <span class="nv">autoapi_options</span> <span class="k">and</span> <span class="o">(</span><span class="nv">visible_classes</span> <span class="k">or</span> <span class="nv">visible_functions</span><span class="o">)</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">block</span> <span class="nv">classes</span> <span class="k">scoped</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">if</span> <span class="nv">visible_classes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">visible_classes</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Classes&#34;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">block</span> <span class="nv">functions</span> <span class="k">scoped</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">if</span> <span class="nv">visible_functions</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">visible_functions</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Functions&#34;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">block</span> <span class="nv">attributes</span> <span class="k">scoped</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">if</span> <span class="nv">visible_attributes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">visible_attributes</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Attributes&#34;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>For the <code>class.rst</code> template, I chose to rework the structure of the documentation into two <a href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-rubric">rubrics</a>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">visible_methods</span> <span class="k">or</span> <span class="nv">visible_attributes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   .. rubric:: Overview
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">set</span> <span class="nv">summary_methods</span> <span class="o">=</span> <span class="nv">visible_methods</span><span class="o">|</span><span class="nf">rejectattr</span><span class="o">(</span><span class="s2">&#34;properties&#34;</span><span class="o">,</span> <span class="s2">&#34;contains&#34;</span><span class="o">,</span> <span class="s2">&#34;property&#34;</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">set</span> <span class="nv">summary_attributes</span> <span class="o">=</span> <span class="nv">visible_attributes</span> <span class="o">+</span> <span class="nv">visible_methods</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;properties&#34;</span><span class="o">,</span> <span class="s2">&#34;contains&#34;</span><span class="o">,</span> <span class="s2">&#34;property&#34;</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">summary_attributes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">summary_attributes</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Attributes&#34;</span><span class="o">)|</span><span class="nf">indent</span><span class="o">(</span><span class="m">3</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">summary_methods</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{{</span> <span class="nv">macros.auto_summary</span><span class="o">(</span><span class="nv">summary_methods</span><span class="o">,</span> <span class="nv">title</span><span class="o">=</span><span class="s2">&#34;Methods&#34;</span><span class="o">)|</span><span class="nf">indent</span><span class="o">(</span><span class="m">3</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   .. rubric:: Members
+</span></span></span><span class="line"><span class="cl"><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">attribute</span> <span class="k">in</span> <span class="nv">visible_attributes</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{{</span> <span class="nv">attribute.render</span><span class="o">()|</span><span class="nf">indent</span><span class="o">(</span><span class="m">3</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">method</span> <span class="k">in</span> <span class="nv">visible_methods</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{{</span> <span class="nv">method.render</span><span class="o">()|</span><span class="nf">indent</span><span class="o">(</span><span class="m">3</span><span class="o">)</span> <span class="cp">}}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span><span class="x">
+</span></span></span><span class="line"><span class="cl"><span class="x">   </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>Note the use of the custom <code>&quot;contains&quot;</code> Jinja2 test we implemented earlier.</p>
 <h3 id="hiding-submodules">Hiding submodules</h3>
-<p>Sphinx AutoAPI include all subpackages and submodules recursively, unless those are marked as private by prefixing their name with an underscore. In my packages' <code>__init__.py</code> file, I carefully import from submodules the objects which are meant to be public, but haven&rsquo;t necessarily marked the submodules as private. Sphinx AutoAPI has no option to control whether or not to add them (I <a href="https://github.com/readthedocs/sphinx-autoapi/issues/339">suggested</a> adding one), so I had to filter them out manually. This is done with the <code>autoapi-skip-member</code> event handler we mentioned earlier:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">skip_member</span>(app, what, name, obj, skip, options):
-    <span style="color:#998;font-style:italic"># skip submodules</span>
-    <span style="color:#000;font-weight:bold">if</span> what <span style="color:#000;font-weight:bold">==</span> <span style="color:#d14">&#34;module&#34;</span>:
-        skip <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">True</span>
-    <span style="color:#000;font-weight:bold">return</span> skip
-
-<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">setup</span>(sphinx):
-    sphinx<span style="color:#000;font-weight:bold">.</span>connect(<span style="color:#d14">&#34;autoapi-skip-member&#34;</span>, skip_member)
-</code></pre></div><h3 id="hiding-members">Hiding members</h3>
+<p>Sphinx AutoAPI include all subpackages and submodules recursively, unless those are marked as private by prefixing their name with an underscore. In my packages&rsquo; <code>__init__.py</code> file, I carefully import from submodules the objects which are meant to be public, but haven&rsquo;t necessarily marked the submodules as private. Sphinx AutoAPI has no option to control whether or not to add them (I <a href="https://github.com/readthedocs/sphinx-autoapi/issues/339">suggested</a> adding one), so I had to filter them out manually. This is done with the <code>autoapi-skip-member</code> event handler we mentioned earlier:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">skip_member</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">what</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">skip</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># skip submodules</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">what</span> <span class="o">==</span> <span class="s2">&#34;module&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">skip</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">skip</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">setup</span><span class="p">(</span><span class="n">sphinx</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphinx</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&#34;autoapi-skip-member&#34;</span><span class="p">,</span> <span class="n">skip_member</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="hiding-members">Hiding members</h3>
 <p>Likewise, it may happen that you want to hide specific members from the documentation without marking them as private. Again, the <code>autoapi-skip-member</code> event handler can do that. The following example is based from <a href="https://github.com/abey79/vsketch/blob/0d937c851ac528bf182d0b71eb42ead525848c60/docs/conf.py#L116">actual code</a> in <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a>:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">skip_member</span>(app, what, name, obj, skip, options):
-    <span style="color:#000;font-weight:bold">if</span> <span style="color:#d14">&#34;vsketch.SketchClass&#34;</span> <span style="color:#000;font-weight:bold">in</span> name:
-        <span style="color:#000;font-weight:bold">if</span> obj<span style="color:#000;font-weight:bold">.</span>name <span style="color:#000;font-weight:bold">in</span> [
-            <span style="color:#d14">&#34;vsk&#34;</span>,
-            <span style="color:#d14">&#34;param_set&#34;</span>,
-            <span style="color:#d14">&#34;execute_draw&#34;</span>,
-            <span style="color:#d14">&#34;ensure_finalized&#34;</span>,
-            <span style="color:#d14">&#34;execute&#34;</span>,
-            <span style="color:#d14">&#34;get_params&#34;</span>,
-            <span style="color:#d14">&#34;set_param_set&#34;</span>,
-        ]:
-            skip <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">True</span>
-    <span style="color:#000;font-weight:bold">return</span> skip
-</code></pre></div><p>Note that <code>name</code> is the fully qualified name of the object, so the <code>vsk</code> member has <code>name</code> set to <code>vsketch.SketchClass.vsk</code>. In contrast, <code>obj.name</code> is just the base name.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">skip_member</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">what</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">skip</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="s2">&#34;vsketch.SketchClass&#34;</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;vsk&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;param_set&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;execute_draw&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;ensure_finalized&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;execute&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;get_params&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;set_param_set&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="p">]:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">skip</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">skip</span>
+</span></span></code></pre></div><p>Note that <code>name</code> is the fully qualified name of the object, so the <code>vsk</code> member has <code>name</code> set to <code>vsketch.SketchClass.vsk</code>. In contrast, <code>obj.name</code> is just the base name.</p>
 <p>Also, for this to work as expected for modules, I had to change the following line in <code>module.rst</code></p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">visible_children</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#008080">obj.children</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;short_name&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;in&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">obj.all</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>into</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-jinja" data-lang="jinja"><span style="color:#999;font-weight:bold;font-style:italic">{%</span> <span style="color:#000;font-weight:bold">set</span> <span style="color:#008080">visible_children</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#008080">obj.children</span><span style="color:#000;font-weight:bold">|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;display&#34;</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">selectattr</span><span style="color:#000;font-weight:bold">(</span><span style="color:#d14">&#34;short_name&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#d14">&#34;in&#34;</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#008080">obj.all</span><span style="color:#000;font-weight:bold">)|</span><span style="color:#900;font-weight:bold">list</span> <span style="color:#999;font-weight:bold;font-style:italic">%}</span>
-</code></pre></div><p>Without this modification, objects marked as skipped would show up in the summary tables.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">set</span> <span class="nv">visible_children</span> <span class="o">=</span> <span class="nv">obj.children</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;short_name&#34;</span><span class="o">,</span> <span class="s2">&#34;in&#34;</span><span class="o">,</span> <span class="nv">obj.all</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>into</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-jinja" data-lang="jinja"><span class="line"><span class="cl"><span class="cp">{%</span> <span class="k">set</span> <span class="nv">visible_children</span> <span class="o">=</span> <span class="nv">obj.children</span><span class="o">|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;display&#34;</span><span class="o">)|</span><span class="nf">selectattr</span><span class="o">(</span><span class="s2">&#34;short_name&#34;</span><span class="o">,</span> <span class="s2">&#34;in&#34;</span><span class="o">,</span> <span class="nv">obj.all</span><span class="o">)|</span><span class="nf">list</span> <span class="cp">%}</span><span class="x">
+</span></span></span></code></pre></div><p>Without this modification, objects marked as skipped would show up in the summary tables.</p>
 <h3 id="ordering">Ordering</h3>
 <p>By default, Sphinx AutoAPI generates the documentation in the same order as the code. This can be <a href="https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html?highlight=ordering#confval-autoapi_member_order">changed</a> to alphabetical order, I like being in control from the code.</p>
 <p>In <a href="https://github.com/abey79/vsketch"><em>vsketch</em></a>, the top level content is determined by the imports in my package&rsquo;s <code>__init__.py</code> file, so the <code>import</code> statements themself matter. Since I&rsquo;m using <a href="https://pycqa.github.io/isort/">isort</a>, I had to short-circuit it in this particular case:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#998;font-style:italic"># vsketch/__init__.py</span>
-
-<span style="color:#998;font-style:italic"># isort: skip_file</span>
-
-<span style="color:#998;font-style:italic"># Ordered for the documentation</span>
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">.vsketch</span> <span style="color:#000;font-weight:bold">import</span> Vsketch
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">.shape</span> <span style="color:#000;font-weight:bold">import</span> Shape
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">.sketch_class</span> <span style="color:#000;font-weight:bold">import</span> SketchClass, Param, ParamType
-
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">.easing</span> <span style="color:#000;font-weight:bold">import</span> EASING_FUNCTIONS
-<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">.utils</span> <span style="color:#000;font-weight:bold">import</span> working_directory
-</code></pre></div><h2 id="conclusion">Conclusion</h2>
-<p>Well, this ended up being much longer than anticipated 😅 – if you made it this far, congratulations! 🎉</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># vsketch/__init__.py</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># isort: skip_file</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Ordered for the documentation</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">.vsketch</span> <span class="kn">import</span> <span class="n">Vsketch</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">.shape</span> <span class="kn">import</span> <span class="n">Shape</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">.sketch_class</span> <span class="kn">import</span> <span class="n">SketchClass</span><span class="p">,</span> <span class="n">Param</span><span class="p">,</span> <span class="n">ParamType</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">.easing</span> <span class="kn">import</span> <span class="n">EASING_FUNCTIONS</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">working_directory</span>
+</span></span></code></pre></div><h2 id="conclusion">Conclusion</h2>
+<p>Well, this ended up being much longer than anticipated &#x1f605; – if you made it this far, congratulations! &#x1f389;</p>
 <p>Here is what we covered:</p>
 <ul>
 <li>We built on a basic Sphinx project and added AutoAPI to generate an API reference documentation.</li>
@@ -528,16 +549,15 @@ autoapi_prepare_jinja_env <span style="color:#000;font-weight:bold">=</span> pre
 <p>Like any software project, improving the documentation is a never-ending endeavour. As it turns out, there is one remaining issue that has been bugging me and is yet unresolved. Due to a limitation in Sphinx, AutoAPI has a tendency to mangle the TOC ordering, especially when section headings are emitted from the templates. Check these <a href="https://github.com/readthedocs/sphinx-autoapi/issues/283">two</a> <a href="https://github.com/sphinx-doc/sphinx/issues/6316#issuecomment-1066195555">issues</a> for more information. Hopefully they&rsquo;ll get solved in the future.</p>
 <p>I shall conclude by stating that, by all means, I do not consider myself a Sphinx expert — much to the contrary. I <em>did</em> spend a lot of time improving my API documentation, and figured it would be wasteful not to share my findings, especially given the relative scarcity of information on advanced Sphinx usage patterns. As a result, it is rather likely that I made mistakes and sub-optimal choices. If so, please do provide feedback, and I&rsquo;ll update this article to improve it.</p>
 <p><em>Edit: updated title and intro to clarify the nature of the API discussed, i.e. Python API (2022-05-11).</em></p>
-<section class="footnotes" role="doc-endnotes">
+<div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn:1" role="doc-endnote">
+<li id="fn:1">
 <p>Ideally, these shortcomings would be addressed using an extension and a custom directive, or even by contributing the improvement back to the Sphinx or AutoAPI projects. This is sadly beyond my skills. Also, the template method is anyway useful for highly specific requirements where writing an extension wouldn&rsquo;t be warranted.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
-</section>
+</div>
 ]]></content:encoded>
     </item>
-    
   </channel>
 </rss>
