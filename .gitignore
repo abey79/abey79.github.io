@@ -6,3 +6,4 @@
 /.hugo_build.lock
 /.vscode
 /sandbox
+/.pixi/

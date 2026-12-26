@@ -1,0 +1,12 @@
+[workspace]
+name = "homepage"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+requires-pixi = ">=0.68"
+
+[dependencies]
+hugo = "0.173.*"
+
+[tasks]
+serve = { cmd = "hugo server --buildDrafts --buildFuture", description = "Live preview, including drafts and future articles" }
+build = { cmd = "hugo --minify --gc", description = "Production build into public/" }

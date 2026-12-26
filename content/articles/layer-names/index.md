@@ -5,6 +5,7 @@ summary: "This article explores the topic of layers, their name, and how they ca
 date: 2023-03-17
 cover:
     image: banner.jpg
+    relative: true
 tags:
   - vpype
   - plotter

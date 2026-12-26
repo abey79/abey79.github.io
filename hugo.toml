@@ -1,8 +1,8 @@
 baseURL = 'https://bylr.info/'
 defaultContentLanguage = "en"
-languageCode = 'en'
+locale = 'en'
 title = 'bylr.info'
-theme = ["hugo-video", "PaperMod"]
+theme = "PaperMod"
 copyright = "&copy; 2022-2026 Antoine Beyeler –"
 
 enableRobotsTXT = true
@@ -11,6 +11,7 @@ buildFuture = false
 buildExpired = false
 #googleAnalytics = "G-D1H30VS7VK"
 enableEmoji = true
+capitalizeListTitles = false
 
 [minify]
 disableXML = true
@@ -44,8 +45,9 @@ tocopen = false
 [markup.goldmark.renderer]
 unsafe = true
 
+# colors come from assets/css/extended/chroma.css
 [markup.highlight]
-style = "github"
+noClasses = false
 
 [params.assets]
 favicon ="/favicon.ico"
@@ -53,7 +55,6 @@ favicon16x16 = "/favicon-16x16.png"
 favicon32x32 = "/favicon-32x32.png"
 apple_touch_icon = "/apple-touch-icon.png"
 #safari_pinned_tab = "/safari-pinned-tab.svg"
-disableHLJS = false
 
 [params.label]
 text = "bylr.info"

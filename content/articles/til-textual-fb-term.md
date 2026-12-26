@@ -12,7 +12,7 @@ cover:
   alt: "close-up of a small Raspberry Pi screen showing the Textual demo"
 ---
 
-Excuse me... Running a what on what terminal what? :thinking_face:
+Excuse me... Running a what on what terminal what? 🤔
 
 So, here is the thing. A [Raspberry PI](https://www.raspberrypi.org) paired with a touch-screen can serve as a touch-based, human-machine interface (HMI) for things like DIY projects, robots, and whatnot. For example, this is how I control my [Axidraw](https://axidraw.com) plotter. The current implementation of my HMI software – named [taxi](https://github.com/plottertools/taxi) – uses [Kivy](https://kivy.org). Here it is in action:
 
@@ -154,4 +154,4 @@ As I mentioned before, this approach has many limitations:
 
 [^2]: Extending Textual to support a touch-screen on Linux can be done with [`python-evdev`](https://python-evdev.readthedocs.io)
 
-For my purposes, I'll likely move on to a bare-bone X11 setup without windows manager nor Desktop environment (basically `startx` + fullscreen `xterm`), since it addresses most of these limitations. Still, it was a fun niche to dig into! :nerd:
+For my purposes, I'll likely move on to a bare-bone X11 setup without windows manager nor Desktop environment (basically `startx` + fullscreen `xterm`), since it addresses most of these limitations. Still, it was a fun niche to dig into! 🤓

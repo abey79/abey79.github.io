@@ -7,7 +7,7 @@ hidemeta: true
 comments: false
 ---
 
-My name is **Antoine Beyeler**. I am a multidisciplinary engineer and entrepreneur with a PhD in flying robotics and interests in software, aviation, photography, generative art, plotters, and home automation. I live in Lausanne, Switzerland :flag_ch:.
+My name is **Antoine Beyeler**. I am a multidisciplinary engineer and entrepreneur with a PhD in flying robotics and interests in software, aviation, photography, generative art, plotters, and home automation. I live in Lausanne, Switzerland 🇨🇭.
 
 I recently joined [Rerun.io](https://www.rerun.io) as software engineer to learn Rust :crab: while developing visualisation frameworks and products for computer vision and robotics practitioners.
 

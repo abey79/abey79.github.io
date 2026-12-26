@@ -560,7 +560,7 @@ All the frames can be generated at once by omitting the sub-task name:
 doit simframe
 ```
 
-Likewise, producing the final, plotted animation is just a matter of running the following command and waiting 9 hours :clock::
+Likewise, producing the final, plotted animation is just a matter of running the following command and waiting 9 hours 🕰:
 
 ```shell
 doit animation

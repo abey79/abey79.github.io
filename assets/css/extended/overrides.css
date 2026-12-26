@@ -13,11 +13,11 @@ main {
 }
 
 /* footnotes */
-.post-content .footnote-ref {
+.md-content .footnote-ref {
     font-size: smaller;
 }
 
-.post-content .footnotes {
+.md-content .footnotes {
     font-size: smaller;
 }
 
@@ -27,25 +27,25 @@ main {
 }
 
 /* img: disable round corners by setting square-corner class */
-.post-content img.square-corner {
+.md-content img.square-corner {
     border-radius: unset;
 }
 
 /* figure: disable round corners by setting square-corner class */
-.post-content figure img {
+.md-content figure img {
     margin: 0;
 }
 
-.post-content figure.square-corner img {
+.md-content figure.square-corner img {
     border-radius: unset;
 }
 
-.post-content figure figcaption {
+.md-content figure figcaption {
     margin: 0;
     padding: 0;
 }
 
-.post-content figure figcaption p {
+.md-content figure figcaption p {
     margin: 0;
     padding: 0;
 }
@@ -53,24 +53,24 @@ main {
 
 /* code block: light background */
 :root {
-    --hljs-bg: var(--code-bg);
+    --code-block-bg: var(--code-bg);
 }
 
-.post-content pre code {
+.md-content pre code {
     color: var(--content);
 }
 
 /* better spacing after code blocks */
-.post-content .highlight {
+.md-content .highlight {
     margin-bottom: 20px !important;
 }
 
-.post-content table tbody tr td {
+.md-content table tbody tr td {
     vertical-align: top;
 }
 
 /* fix definition lists */
-.post-content dl {
+.md-content dl {
     margin-bottom: 20px;
 }
 
@@ -80,13 +80,13 @@ blockquote.extract {
 }
 
 /* tweet shortcode */
-.post-content blockquote.twitter-tweet {
+.md-content blockquote.twitter-tweet {
     font-size: smaller;
     margin-left: 60px;
     margin-right: 60px;
 }
 
 /* better spacing after vidoe */
-.post-content .html-video {
+.md-content .html-video {
     margin-bottom: 20px !important;
 }

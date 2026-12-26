@@ -69,7 +69,7 @@ This change doesn't directly benefits *vpype* as the page size cannot change whi
 * Updated [svgelements](https://github.com/meerk40t/svgelements) to 1.8.4, which fixes issue with some SVG constructs used by Matplotlib exports (#549)
 {{< /extract >}}
 
-Supporting all of the SVG standard subtleties is *hard*. Not only [svgelements](https://github.com/meerk40t/svgelements) does a great job at it, but [@tatarize](https://github.com/tatarize)'s reactivity when edge cases appear is unmatched. In this instance, [Drawingbots](https://drawingbots.net)' Discord user *apur* wanted to plot [Matplotlib](https://matplotlib.org)-generated SVGs of [LaTeX](https://www.latex-project.org) equations. They included unusual `<use>` elements, which didn't import properly. This is now fixed and I eagerly await the next niche corner case! :hugging_face:
+Supporting all of the SVG standard subtleties is *hard*. Not only [svgelements](https://github.com/meerk40t/svgelements) does a great job at it, but [@tatarize](https://github.com/tatarize)'s reactivity when edge cases appear is unmatched. In this instance, [Drawingbots](https://drawingbots.net)' Discord user *apur* wanted to plot [Matplotlib](https://matplotlib.org)-generated SVGs of [LaTeX](https://www.latex-project.org) equations. They included unusual `<use>` elements, which didn't import properly. This is now fixed and I eagerly await the next niche corner case! 🤗
 
 
 {{< extract >}}
