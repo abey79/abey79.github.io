@@ -46,7 +46,8 @@ jobs:
         if: ${{ env.PREVIEW == 'true' }}
         env:
           HUGO_PARAMS_ENV: preview
-        run: hugo --minify --environment preview --baseURL / --destination preview
+          HUGO_PARAMS_COMMENTS: false  # Would post to the live comment threads
+        run: hugo --minify --environment preview --baseURL / --buildFuture --destination preview
 
       - name: Create the Cloudflare Pages project if needed
         if: ${{ env.PREVIEW == 'true' }}
@@ -74,4 +75,4 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           gh pr comment ${{ github.event.number }} --edit-last --create-if-none \
-            --body "🔍 Preview: $URL (built from $SHA)"
+            --body "🔍 Preview: $URL (for $SHA, merged into the base branch)"
