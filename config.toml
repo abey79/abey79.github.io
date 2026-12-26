@@ -3,7 +3,7 @@ defaultContentLanguage = "en"
 languageCode = 'en'
 title = 'bylr.info'
 theme = ["hugo-video", "PaperMod"]
-copyright = "&copy; 2022-2023 Antoine Beyeler –"
+copyright = "&copy; 2022-2026 Antoine Beyeler –"
 
 enableRobotsTXT = true
 buildDrafts = false

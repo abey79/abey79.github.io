@@ -49,7 +49,7 @@ In `_templates/base.html`, replace `myproject.readthedocs.io` by the actual doma
 
 Note that the `<script>` tag is added *only* if the template variable `enable_plausible` evaluates to `True`. This is how we can control whether or not metrics should be enabled for a given build.
 
-**Important**: I'm using the [Furo](https://pradyunsg.me/furo/quickstart/) theme, which uses `base.html` as main HTML file. Other themes (including the default Sphinx theme) might be using `layout.html` instead, as indicated in [Sphinx's documentation](https://www.sphinx-doc.org/en/master/templating.html) on templating. This initially threw me off, so make sure to check which of your template's file must be extended.
+**Important**: I'm using the [Furo](https://pradyunsg.me/furo/quickstart/) theme, which uses `base.html` as main HTML file. Other themes (including the default Sphinx theme) might be using `layout.html` instead, as indicated in [Sphinx's documentation](https://www.sphinx-doc.org/en/master/development/html_themes/templating.html) on templating. This initially threw me off, so make sure to check which of your template's file must be extended.
 
 
 ## Enabling metrics on production build

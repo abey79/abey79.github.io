@@ -32,7 +32,7 @@ Note that although this article is structured as a tutorial, it covers tips and 
 As stated above, the basic steps to setup a Sphinx-based documentation project are outside the scope of the present article. I suggest reviewing the following resources to get started:
 
 * [@Mariatta](https://twitter.com/mariatta) made a *brilliant* [tutorial](https://sphinx-intro-tutorial.readthedocs.io/) on how to kick-start a Sphinx documentation project.
-* [Thomas Cokelaer](https://thomas-cokelaer.info) has a very nice reStructuredText [cheat sheet](https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html).
+* [Thomas Cokelaer](https://thomas-cokelaer.info) has a very nice reStructuredText [cheat sheet](https://web.archive.org/web/20220519044019/http://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html).
 * [Simon Willison](https://simonwillison.net) wrote another [cheat sheet](https://simonwillison.net/2018/Aug/25/restructuredtext/) which covers "the subset of reStructuredText worth committing to memory".
 * Obviously, Sphinx's [documentation](https://www.sphinx-doc.org/en/master/) is an important resource. Although it is somewhat arid for the newcomer, I strongly suggest not giving up on it. I had multiple "oh there it is!" moments with it in the process of writing this article.
 * Finally, [Read the Docs](https://readthedocs.org) is likely the best place to host your documentation. It's very simple to setup and free for open source projects.
@@ -152,7 +152,7 @@ autodoc_typehints = "signature"
 
 Understanding the Sphinx AutoAPI objects is key to customising templates. They are one of the major difference with respect to autodoc/autosummary.
 
-In order to generate the API documentation, the autodoc *loads* your actual code and uses Python's introspection capabilities to extract the required information from your module and class objects. In contrast, Sphinx AutoAPI *parses* your Python code and builds a collection of so-called "mapper" objects which describe your code and its structure. These objects are then passed on as context to the Jinja2 templating engine. Oddly, the documentation doesn't provide a reference about them, but their [implementation](https://github.com/readthedocs/sphinx-autoapi/blob/master/autoapi/mappers/python/objects.py) is easy to read.
+In order to generate the API documentation, the autodoc *loads* your actual code and uses Python's introspection capabilities to extract the required information from your module and class objects. In contrast, Sphinx AutoAPI *parses* your Python code and builds a collection of so-called "mapper" objects which describe your code and its structure. These objects are then passed on as context to the Jinja2 templating engine. Oddly, the documentation doesn't provide a reference about them, but their [implementation](https://github.com/readthedocs/sphinx-autoapi/blob/v1.8.4/autoapi/mappers/python/objects.py) is easy to read.
 
 Here is a summary of some of the attributes that are useful when writing templates:
 
