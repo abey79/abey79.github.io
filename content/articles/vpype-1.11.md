@@ -20,7 +20,7 @@ Thanks a lot to [Andee Collard](https://www.andeecollard.com/) for his useful fe
 * Added the `splitdist` command to split layers by drawing distance (thanks to @LoicGoulefert) (#487, #501)
 {{< /extract >}}
 
-The new [`splitdist`](https://vpype.readthedocs.io/en/latest/reference.html#splitdist) command, contributed by [Loïc Goulefert](https://compotedeplot.bigcartel.com) (thanks a lot!), is the core of the paint plotting use-case. It splits each layer into newly created layers such that their respective drawing distance is each below the specified limit.
+The new [`splitdist`](https://vpype.readthedocs.io/en/latest/reference.html#splitdist) command, contributed by [Loïc Goulefert](https://web.archive.org/web/20220316040741/https://compotedeplot.bigcartel.com/) (thanks a lot!), is the core of the paint plotting use-case. It splits each layer into newly created layers such that their respective drawing distance is each below the specified limit.
 
 This command could readily be used with a clever [vpype-gcode](https://github.com/plottertools/vpype-gcode) profile that implements the dipping mechanism at the beginning of each layer. Alternatively, it can be combined with the `forlayer` block command to insert dipping patterns into the line work. We'll see an example of such a pipeline below.
 
