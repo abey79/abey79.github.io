@@ -14,6 +14,8 @@ Source of [bylr.info](https://bylr.info), a personal blog built with [Hugo](http
 
 Pushing to `main` publishes the site: GitHub Actions builds it and pushes the result to `gh-pages`, which GitHub Pages serves. Never edit `gh-pages` by hand. Pull requests run the build but skip the deploy step.
 
+Pull requests from branches of this repository also get a public preview on Cloudflare Pages, linked in a comment. Previews include future-dated articles, but leave out drafts, comments and analytics. They need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets, and are skipped without the token.
+
 ## Layout
 
 - `content/articles/`: articles, either `name.md` or a page bundle (`name/index.md` with its images alongside).

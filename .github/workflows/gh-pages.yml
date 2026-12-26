@@ -9,6 +9,12 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write       # Push to gh-pages
+      pull-requests: write  # Comment with the preview link
+    env:
+      # Forks and Dependabot have no access to secrets, so they get no preview
+      PREVIEW: ${{ github.event_name == 'pull_request' && secrets.CLOUDFLARE_API_TOKEN != '' }}
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
@@ -16,6 +22,7 @@ jobs:
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          persist-credentials: false
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -32,3 +39,40 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
+
+      # The root-relative base URL makes the preview work on any host. The "preview"
+      # environment disables analytics and search engine indexing.
+      - name: Build preview
+        if: ${{ env.PREVIEW == 'true' }}
+        env:
+          HUGO_PARAMS_ENV: preview
+          HUGO_PARAMS_COMMENTS: false  # Would post to the live comment threads
+        run: hugo --minify --environment preview --baseURL / --buildFuture --destination preview
+
+      - name: Create the Cloudflare Pages project if needed
+        if: ${{ env.PREVIEW == 'true' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # Fails when the project already exists; real problems surface in the next step
+        run: npx --yes wrangler@4 pages project create bylr-info --production-branch main || true
+
+      - name: Deploy preview
+        id: preview
+        if: ${{ env.PREVIEW == 'true' }}
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages deploy preview --project-name=bylr-info --branch=pr-${{ github.event.number }}
+
+      - name: Comment with the preview link
+        if: ${{ env.PREVIEW == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.preview.outputs.pages-deployment-alias-url || steps.preview.outputs.deployment-url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh pr comment ${{ github.event.number }} --edit-last --create-if-none \
+            --body "🔍 Preview: $URL (for $SHA, merged into the base branch)"
