@@ -93,7 +93,7 @@ templates_path <span style=color:#000;font-weight:700>=</span> [<span style=colo
 {% endblock %}
 </code></pre></div><p>In <code>_templates/base.html</code>, replace <code>myproject.readthedocs.io</code> by the actual domain name of your documentation. This domain name must also be enabled in your Plausible.io account.</p>
 <p>Note that the <code>&lt;script></code> tag is added <em>only</em> if the template variable <code>enable_plausible</code> evaluates to <code>True</code>. This is how we can control whether or not metrics should be enabled for a given build.</p>
-<p><strong>Important</strong>: I&rsquo;m using the <a href=https://pradyunsg.me/furo/quickstart/>Furo</a> theme, which uses <code>base.html</code> as main HTML file. Other themes (including the default Sphinx theme) might be using <code>layout.html</code> instead, as indicated in <a href=https://www.sphinx-doc.org/en/master/templating.html>Sphinx&rsquo;s documentation</a> on templating. This initially threw me off, so make sure to check which of your template&rsquo;s file must be extended.</p>
+<p><strong>Important</strong>: I&rsquo;m using the <a href=https://pradyunsg.me/furo/quickstart/>Furo</a> theme, which uses <code>base.html</code> as main HTML file. Other themes (including the default Sphinx theme) might be using <code>layout.html</code> instead, as indicated in <a href=https://www.sphinx-doc.org/en/master/development/html_themes/templating.html>Sphinx&rsquo;s documentation</a> on templating. This initially threw me off, so make sure to check which of your template&rsquo;s file must be extended.</p>
 <h2 id=enabling-metrics-on-production-build>Enabling metrics on production build<a hidden class=anchor aria-hidden=true href=#enabling-metrics-on-production-build>#</a></h2>
 <p>The <code>enable_plausible</code> variable must be defined for our template above to function. This is done in <code>conf.py</code> file using the <code>html_context</code> variable as follows:</p>
 <div class=highlight><pre tabindex=0 style=background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-python data-lang=python><span style=color:#998;font-style:italic># conf.py</span>
@@ -119,7 +119,7 @@ html_context <span style=color:#000;font-weight:700>=</span> {
 </article>
 </main>
 <footer class=footer>
-<span>© 2022-2023 Antoine Beyeler –</span>
+<span>© 2022-2026 Antoine Beyeler –</span>
 <span>
 Powered by
 <a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &

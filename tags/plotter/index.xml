@@ -10,7 +10,7 @@
     </image>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <copyright>&amp;copy; 2022-2023 Antoine Beyeler –</copyright>
+    <copyright>&amp;copy; 2022-2026 Antoine Beyeler –</copyright>
     <lastBuildDate>Fri, 17 Mar 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://bylr.info/tags/plotter/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>On vpype layers, their names, and the AxiDraw</title>
@@ -845,7 +845,7 @@ Thanks a lot to Andee Collard for his useful feedback and providing this article
 </p>
 </blockquote>
 
-<p>The new <a href="https://vpype.readthedocs.io/en/latest/reference.html#splitdist"><code>splitdist</code></a> command, contributed by <a href="https://compotedeplot.bigcartel.com">Loïc Goulefert</a> (thanks a lot!), is the core of the paint plotting use-case. It splits each layer into newly created layers such that their respective drawing distance is each below the specified limit.</p>
+<p>The new <a href="https://vpype.readthedocs.io/en/latest/reference.html#splitdist"><code>splitdist</code></a> command, contributed by <a href="https://web.archive.org/web/20220316040741/https://compotedeplot.bigcartel.com/">Loïc Goulefert</a> (thanks a lot!), is the core of the paint plotting use-case. It splits each layer into newly created layers such that their respective drawing distance is each below the specified limit.</p>
 <p>This command could readily be used with a clever <a href="https://github.com/plottertools/vpype-gcode">vpype-gcode</a> profile that implements the dipping mechanism at the beginning of each layer. Alternatively, it can be combined with the <code>forlayer</code> block command to insert dipping patterns into the line work. We&rsquo;ll see an example of such a pipeline below.</p>
 
 <blockquote class="extract">
@@ -1323,7 +1323,7 @@ show
 <blockquote class="extract">
   <p><ul>
 <li>
-<p>Added support for global and per-layer <a href="(https://vpype.readthedocs.io/en/latest/fundamentals.html#properties)">properties</a> (#359)</p>
+<p>Added support for global and per-layer <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#properties">properties</a> (#359)</p>
 <p>This feature introduces metadata to the pipeline in the form of properties which may either be attached to specific layers (layer property) or all of them (global property). Properties are identified by a name and may be of arbitrary type (e.g. integer, floating point, color, etc.). A number of <a href="https://vpype.readthedocs.io/en/latest/fundamentals.html#system-properties">system properties</a> with a specific name (prefixed with <code>vp_</code>) and type are introduced to support some of the new features.</p>
 </li>
 </ul>

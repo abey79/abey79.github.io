@@ -144,7 +144,7 @@ Generating beautiful Python API documentation with Sphinx AutoAPI
 <p>As stated above, the basic steps to setup a Sphinx-based documentation project are outside the scope of the present article. I suggest reviewing the following resources to get started:</p>
 <ul>
 <li><a href=https://twitter.com/mariatta>@Mariatta</a> made a <em>brilliant</em> <a href=https://sphinx-intro-tutorial.readthedocs.io/>tutorial</a> on how to kick-start a Sphinx documentation project.</li>
-<li><a href=https://thomas-cokelaer.info>Thomas Cokelaer</a> has a very nice reStructuredText <a href=https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html>cheat sheet</a>.</li>
+<li><a href=https://thomas-cokelaer.info>Thomas Cokelaer</a> has a very nice reStructuredText <a href=https://web.archive.org/web/20220519044019/http://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html>cheat sheet</a>.</li>
 <li><a href=https://simonwillison.net>Simon Willison</a> wrote another <a href=https://simonwillison.net/2018/Aug/25/restructuredtext/>cheat sheet</a> which covers &ldquo;the subset of reStructuredText worth committing to memory&rdquo;.</li>
 <li>Obviously, Sphinx&rsquo;s <a href=https://www.sphinx-doc.org/en/master/>documentation</a> is an important resource. Although it is somewhat arid for the newcomer, I strongly suggest not giving up on it. I had multiple &ldquo;oh there it is!&rdquo; moments with it in the process of writing this article.</li>
 <li>Finally, <a href=https://readthedocs.org>Read the Docs</a> is likely the best place to host your documentation. It&rsquo;s very simple to setup and free for open source projects.</li>
@@ -221,7 +221,7 @@ $ cp -r <span style=color:teal>$VIRTUAL_ENV</span>/lib/python3.10/site-packages/
 <div class=highlight><pre tabindex=0 style=background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-python data-lang=python>autodoc_typehints <span style=color:#000;font-weight:700>=</span> <span style=color:#d14>&#34;signature&#34;</span>
 </code></pre></div><h3 id=autoapi-objects>AutoAPI objects<a hidden class=anchor aria-hidden=true href=#autoapi-objects>#</a></h3>
 <p>Understanding the Sphinx AutoAPI objects is key to customising templates. They are one of the major difference with respect to autodoc/autosummary.</p>
-<p>In order to generate the API documentation, the autodoc <em>loads</em> your actual code and uses Python&rsquo;s introspection capabilities to extract the required information from your module and class objects. In contrast, Sphinx AutoAPI <em>parses</em> your Python code and builds a collection of so-called &ldquo;mapper&rdquo; objects which describe your code and its structure. These objects are then passed on as context to the Jinja2 templating engine. Oddly, the documentation doesn&rsquo;t provide a reference about them, but their <a href=https://github.com/readthedocs/sphinx-autoapi/blob/master/autoapi/mappers/python/objects.py>implementation</a> is easy to read.</p>
+<p>In order to generate the API documentation, the autodoc <em>loads</em> your actual code and uses Python&rsquo;s introspection capabilities to extract the required information from your module and class objects. In contrast, Sphinx AutoAPI <em>parses</em> your Python code and builds a collection of so-called &ldquo;mapper&rdquo; objects which describe your code and its structure. These objects are then passed on as context to the Jinja2 templating engine. Oddly, the documentation doesn&rsquo;t provide a reference about them, but their <a href=https://github.com/readthedocs/sphinx-autoapi/blob/v1.8.4/autoapi/mappers/python/objects.py>implementation</a> is easy to read.</p>
 <p>Here is a summary of some of the attributes that are useful when writing templates:</p>
 <dl>
 <dt><code>obj.name</code></dt>
@@ -552,7 +552,7 @@ autoapi_prepare_jinja_env <span style=color:#000;font-weight:700>=</span> prepar
 </article>
 </main>
 <footer class=footer>
-<span>© 2022-2023 Antoine Beyeler –</span>
+<span>© 2022-2026 Antoine Beyeler –</span>
 <span>
 Powered by
 <a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &
