@@ -12,27 +12,27 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Sat, 30 Dec 2023 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://bylr.info/tags/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>til</title>
-      <link>https://bylr.info/tags/til/</link>
-      <pubDate>Sat, 30 Dec 2023 00:00:00 +0000</pubDate>
-      <guid>https://bylr.info/tags/til/</guid>
-      <description></description>
-    </item>
     <item>
       <title>plotter</title>
       <link>https://bylr.info/tags/plotter/</link>
-      <pubDate>Fri, 17 Mar 2023 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://bylr.info/tags/plotter/</guid>
       <description></description>
     </item>
     <item>
       <title>vpype</title>
       <link>https://bylr.info/tags/vpype/</link>
-      <pubDate>Fri, 17 Mar 2023 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://bylr.info/tags/vpype/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>til</title>
+      <link>https://bylr.info/tags/til/</link>
+      <pubDate>Sat, 30 Dec 2023 00:00:00 +0000</pubDate>
+      <guid>https://bylr.info/tags/til/</guid>
       <description></description>
     </item>
     <item>

@@ -12,8 +12,46 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>2022-2026 Antoine Beyeler –</copyright>
-    <lastBuildDate>Sat, 30 Dec 2023 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://bylr.info/articles/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Seven years of vpype</title>
+      <link>https://bylr.info/articles/2026/12/27/vpype-7-years/</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://bylr.info/articles/2026/12/27/vpype-7-years/</guid>
+      <description>vpype just reached 1000 stars on GitHub. I&amp;rsquo;ll use that as an excuse to write a few reflections.</description>
+      <content:encoded><![CDATA[<p><em>AI disclosure: these are my words. I used an agent as an editor, to correct the many typos and flag the more clumsy constructs. English is not my first language.</em></p>
+<p><em>vpype</em> just reached 1000 stars on GitHub. It&rsquo;s stupid internet points, but it still kind of blows my mind. I&rsquo;ll use that as an excuse to write a few reflections.</p>
+<p>The project started just about 7 years ago, in a fairly special period of my life:
+a sizable sabbatical following an intense decade of entrepreneurship, where management duties ended up replacing technical work.
+When I finally quit the start-up I had co-founded, I was eager to dive right back into tech, and used generative art and drawing robots as the playground.
+I&rsquo;m far more of an engineer than an artist though, so it comes as a surprise to no one that I produce more tools than actual art.
+Even then, as I started <em>vpype</em>, I certainly did not anticipate its eventual significance for our community.
+This happened thanks to all the users and contributors, and I&rsquo;m very grateful to them.</p>
+<p>In mid-2023, I took on a full-time software engineering job while my wife was expecting our now 3yo daughter.
+My activity on <em>vpype</em> and related projects strongly reflects these life changes: only two <em>vpype</em> releases, the last one 16 months ago 😬<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>.</p>
+<p>This brings me to the topic of AI, a touchy subject in artistic circles.</p>
+<p>For more than a year now, I&rsquo;ve used AI for all my development work.
+Like it or not, this is how most software is professionally done today.
+I have yet to make peace with this change, though.
+As a former entrepreneur and early team member of a fast-moving start-up, I&rsquo;m very sympathetic to the multiplicative effect of AI on productivity.
+Yet I continue to grieve the craft, which I loved and which has been taken away from me.
+Not to mention the environmental and societal challenges, which are far from being properly addressed.</p>
+<p>The fact remains that my OSS time budget is limited and maintenance duties are far more efficiently done with the help of AI.
+For better or worse, and as my GitHub activity over the last few days indicates, I will make use of AI to help me with <em>vpype</em>, <em>vsketch</em>, and other related projects (starting with a 1.16 release some time next week).
+There is just no other way for me to keep these projects alive.
+With a year of usage burdened with doubt and cautious adoption of more automated workflows, I like to think that I&rsquo;m able to &ldquo;vibe responsibly&rdquo; and avoid the pitfalls of excessive AI usage. Time will tell.</p>
+<p>I wish you all happy holidays, and happy plotting!</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Thanks to Paul Butler and #ptpx for the yearly plotter undusting push.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+]]></content:encoded>
+    </item>
     <item>
       <title>TIL: displaying contributor avatars in GitHub changelogs</title>
       <link>https://bylr.info/articles/2023/12/30/til-displaying-contributor-avatars-in-github-changelogs/</link>
