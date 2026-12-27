@@ -23,6 +23,7 @@ title = "Antoine Beyeler"
 description = ""
 keywords = [ "Blog", "Python" ]
 # author = "ab"  # don't show author
+images = ["/android-chrome-512x512.png" ]  # for the RSS feeds; link previews use generated cards
 DateFormat = "January 2, 2006"
 defaultTheme = "light"
 disableThemeToggle = true
