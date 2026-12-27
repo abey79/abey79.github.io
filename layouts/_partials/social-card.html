@@ -1,0 +1,28 @@
+{{- /* Draws the social card of a page: its title over assets/social-card/background.png. Returns an image resource. */ -}}
+{{- $background := resources.Get "social-card/background.png" -}}
+{{- $bold := resources.Get "social-card/NotoSans-SemiBold.ttf" -}}
+{{- $regular := resources.Get "social-card/NotoSans-Regular.ttf" -}}
+
+{{- $title := site.Params.title -}}
+{{- if not .IsHome }}{{ $title = .Title | default $title }}{{ end -}}
+{{- $title = $title | plainify | htmlUnescape -}}
+{{- $label := site.Title -}}
+{{- if and .IsPage (eq .Section "articles") -}}
+  {{- $label = printf "%s  ·  %s" $label (.Date | time.Format site.Params.DateFormat) -}}
+{{- end -}}
+
+{{- $size := 76 -}}
+{{- if gt (strings.RuneCount $title) 50 }}{{ $size = 64 }}{{ end -}}
+{{- if gt (strings.RuneCount $title) 90 }}{{ $size = 50 }}{{ end -}}
+
+{{- /* images.Text wraps at the edge of the image. To get a right margin, draw the title on the
+       x=70..1150 slice of the background, then put that slice back in place. */ -}}
+{{- $slice := ($background.Crop "1130x630 Right").Crop "1080x630 Left" -}}
+{{- $slice = $slice | images.Filter (images.Text $title (dict
+  "font" $bold "size" $size "color" "#f0f0f0" "linespacing" 12
+  "x" 0 "y" 270 "aligny" "center")) -}}
+
+{{- $card := $background | images.Filter
+  (images.Overlay $slice 70 0)
+  (images.Text $label (dict "font" $regular "size" 30 "color" "#a8a8ac" "x" 178 "y" 88)) -}}
+{{- return $card -}}
