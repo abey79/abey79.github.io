@@ -23,7 +23,7 @@ Pull requests from branches of this repository also get a public preview on Clou
 - `content/articles/`: articles, either `name.md` or a page bundle (`name/index.md` with its images alongside).
 - `static/`: files served from the site root. Articles that aren't bundles keep their images in `static/<article>/`.
 - `layouts/`: theme overrides (comments, analytics, KaTeX, post metadata) and shortcodes.
-- `assets/social-card/`: background and fonts of the link preview images (`og:image`), which `layouts/_partials/social-card.html` generates for every page without a `cover`.
+- `assets/social-card/`: background and fonts of the link preview images (`og:image`), which `layouts/_partials/social-card.html` generates for pages without a `cover` or other image of their own. Preview builds leave out these tags, so check them in a production build.
 - `assets/css/extended/`: CSS customisations (`overrides.css`) and code highlighting colours (`chroma.css`).
 - `graphics/`: source files for banners and figures. Not part of the site, often large, and mostly untracked on purpose; don't add them to commits.
 
