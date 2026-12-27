@@ -3,3 +3,9 @@
 {{- if hugo.IsProduction -}}
 <script defer data-domain="bylr.info" data-api="https://sta.abeyeler.workers.dev/sta/event" src="https://sta.abeyeler.workers.dev/sta/script.js"></script>
 {{- end -}}
+
+{{- /* The theme only adds these to production builds. Add them to pull request previews too. */ -}}
+{{- if not (or hugo.IsProduction (eq site.Params.env "production")) -}}
+{{ partial "templates/opengraph.html" . }}
+{{ partial "templates/twitter_cards.html" . }}
+{{- end -}}

@@ -39,14 +39,15 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
 
-      # The root-relative base URL makes the preview work on any host. The "preview"
-      # environment disables analytics and search engine indexing.
+      # Link previews (og:image) need absolute URLs, so the base URL is the address that
+      # Cloudflare gives to the branch deployed below. The "preview" environment disables
+      # analytics and search engine indexing.
       - name: Build preview
         if: ${{ env.PREVIEW == 'true' }}
         env:
           HUGO_PARAMS_ENV: preview
           HUGO_PARAMS_COMMENTS: false  # Would post to the live comment threads
-        run: pixi run build --environment preview --baseURL / --buildFuture --destination preview
+        run: pixi run build --environment preview --baseURL "https://pr-${{ github.event.number }}.bylr-info.pages.dev/" --buildFuture --destination preview
 
       - name: Create the Cloudflare Pages project if needed
         if: ${{ env.PREVIEW == 'true' }}
