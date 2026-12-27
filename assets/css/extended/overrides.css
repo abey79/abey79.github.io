@@ -12,6 +12,12 @@ main {
     font-weight: normal;
 }
 
+/* don't let superscripts and subscripts (e.g. footnote refs) increase line spacing */
+.md-content sup,
+.md-content sub {
+    line-height: 0;
+}
+
 /* footnotes */
 .md-content .footnote-ref {
     font-size: smaller;
